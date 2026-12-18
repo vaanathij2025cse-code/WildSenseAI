@@ -17,3 +17,13 @@ WildSense AI is structured as a modular multimodal wildlife intelligence platfor
 
 3. **Relative Paths & Environment-Driven Config**  
    All workspace paths (`models/`, `datasets/`, `sample_inputs/`, `data/wildsense.db`) resolve relative to the repository root unless overridden via environment variables.
+
+## Phase 2 & Phase 3 Modality Separation
+
+- **Computer Vision (`backend/engines/yolo_engine.py`, `backend/engines/species_adapter.py`)**:  
+  Pretrained YOLO11n (`models/yolo11n.pt`) emits coarse COCO classes with `species=None`; fine-grained species classification is isolated behind `SpeciesClassifierAdapter`.
+- **Acoustic Intelligence (`backend/preprocessing/audio.py`, `backend/engines/acoustic_engine.py`, `backend/engines/yamnet_adapter.py`)**:  
+  Audio preprocessing decodes WAV/MP3/FLAC, converts to mono, resamples to 16 kHz, computes silence and absolute RMS energy on the unnormalized waveform (`raw_samples`), and extracts segment-level MFCC, Mel spectrogram, RMS, ZCR, and spectral centroid features.
+  - **YAMNet Classifier Mode (`yamnet-tflite`)**: Uses official Google `models/yamnet/yamnet.tflite` + `yamnet_class_map.csv` via `ai-edge-litert` on CPU (0.96 s window / 0.48 s hop), emitting timestamped AudioSet detections, recording summaries, inference latency, and 1024-D embeddings.
+  - **Signal Baseline Mode (`signal_baseline`)**: Preserved as a standalone feature-extraction mode with `predictions=[]`.
+  - **Species Separation**: AudioSet/YAMNet labels represent general acoustic events (`species=None`, `species_identification_supported=False`). Fine-grained species ID requires plugging in a dedicated wildlife classifier (e.g., BirdNET) implementing `AcousticClassifierProtocol`.

@@ -9,6 +9,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from backend.api.routes.audio import router as audio_router
 from backend.api.routes.health import router as health_router
 from backend.api.routes.vision import router as vision_router
 from backend.core.config import Settings, get_settings
@@ -59,6 +60,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.include_router(
         vision_router,
+        prefix=resolved_settings.api_prefix,
+    )
+    app.include_router(
+        audio_router,
         prefix=resolved_settings.api_prefix,
     )
 

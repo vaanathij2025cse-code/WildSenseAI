@@ -111,6 +111,36 @@ class Settings(BaseModel):
     video_tracker_iou_threshold: float = Field(default=0.3, ge=0.0, le=1.0)
     video_tracker_max_age: int = Field(default=5, ge=1)
 
+    # Acoustic intelligence defaults (Phase 3)
+    audio_analysis_mode: str = Field(default="auto")
+    acoustic_model_path: Path | None = Field(default=None)
+    yamnet_model_path: Path = Field(
+        default_factory=lambda: _resolve_path("models/yamnet/yamnet.tflite")
+    )
+    yamnet_class_map_path: Path = Field(
+        default_factory=lambda: _resolve_path("models/yamnet/yamnet_class_map.csv")
+    )
+    audio_confidence_threshold: float = Field(default=0.20, ge=0.0, le=1.0)
+    audio_top_k: int = Field(default=3, ge=1, le=20)
+    audio_target_sample_rate: int = Field(default=16000, ge=1000, le=192000)
+    audio_segment_duration_sec: float = Field(default=5.0, gt=0.0, le=300.0)
+    audio_normalize: bool = Field(default=False)
+    audio_n_mfcc: int = Field(default=13, ge=1, le=64)
+    audio_n_mels: int = Field(default=40, ge=8, le=256)
+    audio_silence_rms_threshold: float = Field(default=1e-4, ge=0.0, le=1.0)
+
+    @field_validator("audio_analysis_mode")
+    @classmethod
+    def validate_audio_analysis_mode(cls, value: str) -> str:
+        """Normalize and validate acoustic analysis mode selection."""
+        normalized = value.strip().lower()
+        allowed = {"auto", "yamnet", "signal_baseline"}
+        if normalized not in allowed:
+            raise ValueError(
+                f"AUDIO_ANALYSIS_MODE must be one of {sorted(allowed)}, got {value!r}"
+            )
+        return normalized
+
     @field_validator("log_level")
     @classmethod
     def validate_log_level(cls, value: str) -> str:
@@ -159,6 +189,30 @@ class Settings(BaseModel):
             "video_max_frames": int(os.getenv("VIDEO_MAX_FRAMES", "120")),
             "video_tracker_iou_threshold": float(os.getenv("VIDEO_TRACKER_IOU_THRESHOLD", "0.3")),
             "video_tracker_max_age": int(os.getenv("VIDEO_TRACKER_MAX_AGE", "5")),
+            "audio_analysis_mode": os.getenv("AUDIO_ANALYSIS_MODE", "auto").strip() or "auto",
+            "acoustic_model_path": (
+                _resolve_path(os.getenv("AUDIO_MODEL_PATH", "").strip())
+                if os.getenv("AUDIO_MODEL_PATH", "").strip()
+                else None
+            ),
+            "yamnet_model_path": _resolve_path(
+                os.getenv("YAMNET_MODEL_PATH", "models/yamnet/yamnet.tflite")
+            ),
+            "yamnet_class_map_path": _resolve_path(
+                os.getenv("YAMNET_CLASS_MAP_PATH", "models/yamnet/yamnet_class_map.csv")
+            ),
+            "audio_confidence_threshold": float(
+                os.getenv("AUDIO_CONFIDENCE_THRESHOLD", "0.20")
+            ),
+            "audio_top_k": int(os.getenv("AUDIO_TOP_K", "3")),
+            "audio_target_sample_rate": int(os.getenv("AUDIO_TARGET_SAMPLE_RATE", "16000")),
+            "audio_segment_duration_sec": float(os.getenv("AUDIO_SEGMENT_DURATION_SEC", "5.0")),
+            "audio_normalize": _parse_bool(os.getenv("AUDIO_NORMALIZE"), default=False),
+            "audio_n_mfcc": int(os.getenv("AUDIO_N_MFCC", "13")),
+            "audio_n_mels": int(os.getenv("AUDIO_N_MELS", "40")),
+            "audio_silence_rms_threshold": float(
+                os.getenv("AUDIO_SILENCE_RMS_THRESHOLD", "0.0001")
+            ),
         }
         return cls(**kwargs)
 

@@ -12,5 +12,11 @@ ultralytics>=8.3.0
 opencv-python>=4.10.0
 numpy>=1.26.0
 
+# Acoustic intelligence engine (Phase 3A & 3B)
+librosa>=0.10.2
+soundfile>=0.12.1
+scipy>=1.11.0
+ai-edge-litert>=2.0.0
+
 # Testing
 pytest>=8.0.0,<10.0.0

@@ -2,7 +2,7 @@
 
 A modular multimodal wildlife intelligence platform foundation built with **Python 3.11+**, **FastAPI**, **React + Vite**, and **SQLite**.
 
-> **Current Phase:** Project foundation only (architecture, centralized configuration, logging, SQLite connectivity, canonical `DetectionEvent` Pydantic schema, `/api/health`, React + Vite shell, and tests). No AI models or mock detections are implemented yet.
+> **Current Phases:** Phase 1 (Foundation), Phase 2 (YOLO11n + OpenCV Computer Vision), and Phase 3A/3B (Acoustic Preprocessing + Pretrained YAMNet TFLite Classifier) are implemented. No multimodal fusion or frontend redesign is included yet.
 
 ## Project Structure
 
@@ -11,18 +11,32 @@ WildSense-AI/
 ├── backend/
 │   ├── api/
 │   │   └── routes/
-│   │       └── health.py        # GET /api/health endpoint
+│   │       ├── audio.py         # GET /api/v1/audio/status, POST /api/v1/audio/analyze
+│   │       ├── health.py        # GET /api/health endpoint
+│   │       └── vision.py        # POST /api/analyze/image, POST /api/analyze/video
 │   ├── core/
 │   │   ├── config.py            # Centralized env-backed Settings
 │   │   ├── database.py          # SQLite connection & health utilities
+│   │   ├── exceptions.py        # Domain error types
 │   │   └── logging_config.py    # Centralized logging setup
 │   ├── decision/                # Future fusion, rules, and alerting
-│   ├── engines/                 # Future AI model inference adapters
-│   ├── preprocessing/           # Future media & sensor preprocessing
+│   ├── engines/
+│   │   ├── acoustic_engine.py   # Acoustic signal baseline & classifier protocol
+│   │   ├── species_adapter.py   # Replaceable vision species adapter
+│   │   ├── tracker.py           # SimpleIOUTracker for video frames
+│   │   ├── yamnet_adapter.py    # Offline Google YAMNet TFLite adapter (ai-edge-litert)
+│   │   └── yolo_engine.py       # Offline YOLO11n singleton engine
+│   ├── preprocessing/
+│   │   ├── audio.py             # Audio decoding, resampling, segmentation, features
+│   │   └── vision.py            # Image/video decoding, annotation, frame extraction
 │   ├── schemas/
+│   │   ├── audio.py             # AudioMetadata, AcousticFeatures, AudioAnalysisResponse
 │   │   ├── detection.py         # Canonical DetectionEvent Pydantic schema
-│   │   └── health.py            # HealthResponse & DatabaseHealth schemas
-│   ├── services/                # Future orchestration & persistence services
+│   │   ├── health.py            # HealthResponse & DatabaseHealth schemas
+│   │   └── vision.py            # ImageAnalysisResponse & VideoAnalysisResponse
+│   ├── services/
+│   │   ├── audio_service.py     # Acoustic pipeline orchestration
+│   │   └── vision_service.py    # Computer vision pipeline orchestration
 │   └── main.py                  # FastAPI app factory & lifespan hooks
 ├── frontend/
 │   ├── src/
@@ -108,3 +122,30 @@ From the repository root with your virtual environment active:
 ```powershell
 pytest -v
 ```
+
+### 4. Computer Vision & Acoustic API / CLI Usage
+
+#### Vision Endpoints & CLI
+- `POST /api/analyze/image` (multipart `file`, optional `confidence_threshold`, `source`, `save_annotated`)
+- `POST /api/analyze/video` (multipart `file`, optional `confidence_threshold`, `frame_stride`, `max_frames`, `save_annotated`)
+- Standalone script:
+  ```powershell
+  python scripts\run_vision_inference.py --input sample_inputs\sample_bus.jpg --conf 0.25
+  ```
+
+#### Acoustic Endpoints & CLI
+- `GET /api/v1/audio/status` — inspect active acoustic classifier (`yamnet-tflite` or `signal_baseline`), runtime (`ai-edge-litert`), supported formats, and configured sample rate/segment duration.
+- `POST /api/v1/audio/analyze` — upload `.wav`, `.mp3`, or `.flac` audio (supports `analysis_mode`, `confidence_threshold`, `top_k`, `segment_duration_sec`, `include_embeddings`):
+  ```powershell
+  curl.exe -F "file=@sample_inputs/audio/frog_call.wav" http://127.0.0.1:8000/api/v1/audio/analyze
+  ```
+- Standalone script:
+  ```powershell
+  python scripts\run_audio_inference.py --input sample_inputs\audio\bird_chirping.wav --conf 0.20 --top-k 3
+  ```
+
+#### Acoustic Modes, Limitations & Integrating a Wildlife Species Classifier
+- **YAMNet (`auto` / `yamnet`):** Runs local Google YAMNet (`models/yamnet/yamnet.tflite`, 521 AudioSet classes, Apache-2.0) on CPU via `ai-edge-litert`. Predictions are timestamped (`0.96 s` window / `0.48 s` hop) with pooled `1024`-D embeddings and measured inference latency. AudioSet labels are general acoustic/environmental categories (`species` remains `null`).
+- **Signal Baseline (`signal_baseline`):** Pass `analysis_mode=signal_baseline` (API) or `--mode signal_baseline` (CLI) to extract DSP features without running any classifier (`predictions: []`).
+- **Offline Safeguard:** Missing local YAMNet weights or `AUDIO_MODEL_PATH` targets fail explicitly with HTTP `503` (`ModelNotFoundError`) and never trigger network downloads at inference time.
+- **Integrating BirdNET or a Custom Species Model:** Subclass `AcousticClassifierAdapter` in `backend/engines/acoustic_engine.py` (with `supports_species=True`), place local weights inside `models/`, and wire it into `get_acoustic_engine()`.
