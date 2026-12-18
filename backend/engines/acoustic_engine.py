@@ -359,7 +359,7 @@ class AcousticEngine:
 
 
 _engine_cache_lock = threading.Lock()
-_engine_cache: dict[tuple[str, Path | None, Path, Path, int, float, float, int], AcousticEngine] = {}
+_engine_cache: dict[tuple[Any, ...], AcousticEngine] = {}
 
 
 def _build_yamnet_classifier(cfg: Settings) -> AcousticClassifierProtocol:
@@ -373,6 +373,12 @@ def _build_yamnet_classifier(cfg: Settings) -> AcousticClassifierProtocol:
     )
 
 
+def _build_birdnet_classifier(cfg: Settings) -> AcousticClassifierProtocol:
+    from backend.engines.birdnet_adapter import get_birdnet_classifier
+
+    return get_birdnet_classifier(cfg)
+
+
 def get_acoustic_engine(
     settings: Settings | None = None,
     *,
@@ -381,23 +387,31 @@ def get_acoustic_engine(
     """Return a cached AcousticEngine instance for the active configuration and mode."""
     cfg = settings or get_settings()
     mode = (analysis_mode or cfg.audio_analysis_mode or "auto").strip().lower()
-    if mode not in {"auto", "yamnet", "signal_baseline"}:
+    allowed_modes = {"auto", "yamnet", "birdnet", "combined", "signal_baseline"}
+    if mode not in allowed_modes:
         raise InferenceError(
-            f"Unsupported audio analysis mode '{mode}'. Allowed: auto, yamnet, signal_baseline."
+            f"Unsupported audio analysis mode '{mode}'. "
+            f"Allowed: {', '.join(sorted(allowed_modes))}."
         )
 
     model_key = cfg.acoustic_model_path.resolve() if cfg.acoustic_model_path else None
     yamnet_key = cfg.yamnet_model_path.resolve()
     class_map_key = cfg.yamnet_class_map_path.resolve()
+    birdnet_key = cfg.birdnet_model_path.resolve()
+    birdnet_labels_key = cfg.birdnet_labels_path.resolve()
     cache_key = (
         mode,
         model_key,
         yamnet_key,
         class_map_key,
+        birdnet_key,
+        birdnet_labels_key,
         cfg.audio_target_sample_rate,
         cfg.audio_segment_duration_sec,
         cfg.audio_confidence_threshold,
         cfg.audio_top_k,
+        cfg.birdnet_confidence_threshold,
+        cfg.birdnet_top_k,
     )
 
     with _engine_cache_lock:
@@ -411,9 +425,12 @@ def get_acoustic_engine(
         if mode == "signal_baseline":
             classifier = None
             configured_path = None
-        elif mode == "yamnet":
+        elif mode == "yamnet" or mode == "combined":
             classifier = _build_yamnet_classifier(cfg)
             configured_path = cfg.yamnet_model_path
+        elif mode == "birdnet":
+            classifier = _build_birdnet_classifier(cfg)
+            configured_path = cfg.birdnet_model_path
         else:
             # 'auto': honor explicit AUDIO_MODEL_PATH first, else use local YAMNet if present.
             if cfg.acoustic_model_path is not None:

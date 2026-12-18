@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+from datetime import date
 import logging
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Request, UploadFile, status
 
 from backend.core.config import Settings, get_settings
 from backend.core.exceptions import InferenceError, InvalidMediaError, ModelNotFoundError
@@ -17,8 +18,9 @@ logger = logging.getLogger("wildsense.api.audio")
 router = APIRouter(prefix="/v1/audio", tags=["Acoustic Intelligence"])
 
 
-def get_audio_service(settings: Settings = Depends(get_settings)) -> AudioService:
+def get_audio_service(request: Request) -> AudioService:
     """Provide an AudioService bound to application settings and cached AcousticEngine."""
+    settings: Settings = getattr(request.app.state, "settings", None) or get_settings()
     return AudioService(settings=settings)
 
 
@@ -40,8 +42,10 @@ def _raise_http_for_audio_error(exc: Exception) -> None:
 )
 def audio_status(
     analysis_mode: Annotated[
-        Literal["auto", "yamnet", "signal_baseline"] | None,
-        Query(description="Optional analysis mode to inspect ('auto', 'yamnet', or 'signal_baseline')."),
+        Literal["auto", "yamnet", "birdnet", "combined", "signal_baseline"] | None,
+        Query(
+            description="Optional analysis mode to inspect ('auto', 'yamnet', 'birdnet', 'combined', or 'signal_baseline')."
+        ),
     ] = None,
     service: AudioService = Depends(get_audio_service),
 ) -> AcousticModelStatus:
@@ -72,8 +76,10 @@ async def analyze_audio(
         Form(description="Whether to peak-normalize DSP feature waveforms (raw waveform is always kept for pretrained inference)."),
     ] = None,
     analysis_mode: Annotated[
-        Literal["auto", "yamnet", "signal_baseline"] | None,
-        Form(description="Analysis mode override: 'auto', 'yamnet', or 'signal_baseline'."),
+        Literal["auto", "yamnet", "birdnet", "combined", "signal_baseline"] | None,
+        Form(
+            description="Analysis mode override: 'auto', 'yamnet', 'birdnet', 'combined', or 'signal_baseline'."
+        ),
     ] = None,
     confidence_threshold: Annotated[
         float | None,
@@ -86,6 +92,22 @@ async def analyze_audio(
     include_embeddings: Annotated[
         bool,
         Form(description="Whether to include pooled recording embeddings in recording_summary."),
+    ] = True,
+    latitude: Annotated[
+        float | None,
+        Form(ge=-90.0, le=90.0, description="Optional WGS84 latitude for BirdNET seasonal/geo filtering."),
+    ] = None,
+    longitude: Annotated[
+        float | None,
+        Form(ge=-180.0, le=180.0, description="Optional WGS84 longitude for BirdNET seasonal/geo filtering."),
+    ] = None,
+    recording_date: Annotated[
+        date | None,
+        Form(description="Optional recording date (YYYY-MM-DD) for BirdNET seasonal meta-model."),
+    ] = None,
+    apply_geo_filter: Annotated[
+        bool,
+        Form(description="Apply BirdNET geographic plausibility filter when coordinates are supplied."),
     ] = True,
     source: Annotated[
         str | None,
@@ -108,6 +130,10 @@ async def analyze_audio(
             confidence_threshold=confidence_threshold,
             top_k=top_k,
             include_embeddings=include_embeddings,
+            latitude=latitude,
+            longitude=longitude,
+            recording_date=recording_date,
+            apply_geo_filter=apply_geo_filter,
         )
     except (InvalidMediaError, ModelNotFoundError, InferenceError) as exc:
         logger.warning("Audio analysis error for '%s': %s", filename, exc)

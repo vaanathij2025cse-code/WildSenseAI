@@ -171,8 +171,24 @@ pytest -v
 - `POST /api/v1/fusion/events` — fuse precomputed standardized `DetectionEvent` JSON payloads.
 - Semantic mappings live in [configs/label_mapping.json](file:///C:/Users/Vaanathi/WildSense-AI/configs/label_mapping.json) and can be edited without code changes.
 
-#### Acoustic Modes, Limitations & Integrating a Wildlife Species Classifier
+#### BirdNET Avian Acoustic Species Endpoints (Phase 5B: BirdNET V2.4)
+- `GET /api/v1/birdnet/status` — inspect local `models/birdnet/` V2.4 weights (`audio-model.tflite`, `en_us.txt`, `meta-model.tflite`), runtime (`ai-edge-litert`), and MIT / CC BY-NC-SA 4.0 license separation.
+- `POST /api/v1/birdnet/analyze` — identify bird species from `.wav`, `.mp3`, or `.flac` audio at `48 kHz` (`3.0 s` windows) with optional `confidence_threshold`, `top_k`, `overlap_sec`, `latitude`, `longitude`, and `recording_date`:
+  ```powershell
+  curl.exe -F "file=@sample_inputs/birdnet/indian_peafowl.wav" -F "latitude=11.4" -F "longitude=76.7" -F "recording_date=2025-03-15" http://127.0.0.1:8000/api/v1/birdnet/analyze
+  ```
+- Audio modes on `/api/v1/audio/analyze` & `/api/v1/audio/status`: `auto`, `yamnet` (16 kHz AudioSet + 1024-D embeddings), `birdnet` (48 kHz BirdNET V2.4 species), `combined` (both models in parallel while keeping 1024-D embeddings), and `signal_baseline`.
+
+#### Acoustic Modes, Limitations & Licensing
 - **YAMNet (`auto` / `yamnet`):** Runs local Google YAMNet (`models/yamnet/yamnet.tflite`, 521 AudioSet classes, Apache-2.0) on CPU via `ai-edge-litert`. Predictions are timestamped (`0.96 s` window / `0.48 s` hop) with pooled `1024`-D embeddings and measured inference latency. AudioSet labels are general acoustic/environmental categories (`species` remains `null`).
+- **BirdNET V2.4 (`birdnet` / `/api/v1/birdnet/*`):** Runs local BirdNET V2.4 (`models/birdnet/audio-model.tflite`, `6,522` classes across birds and 11 non-species classes) via `ai-edge-litert` at `48,000 Hz` in `3.0 s` windows. **Important License Note:** `BirdNET-Analyzer` code is MIT-licensed, whereas pretrained BirdNET V2.4 weights are licensed under **CC BY-NC-SA 4.0** (non-commercial restriction).
+- **Combined Mode (`combined`):** Runs YAMNet (`16 kHz` + `1024`-D embeddings) and BirdNET (`48 kHz` decoded directly from original audio) together without letting broad YAMNet `Bird` labels claim independent species confirmation or conflating repeated call detections with individual bird counts.
 - **Signal Baseline (`signal_baseline`):** Pass `analysis_mode=signal_baseline` (API) or `--mode signal_baseline` (CLI) to extract DSP features without running any classifier (`predictions: []`).
-- **Offline Safeguard:** Missing local YAMNet weights or `AUDIO_MODEL_PATH` targets fail explicitly with HTTP `503` (`ModelNotFoundError`) and never trigger network downloads at inference time.
-- **Integrating BirdNET or a Custom Species Model:** Subclass `AcousticClassifierAdapter` in `backend/engines/acoustic_engine.py` (with `supports_species=True`), place local weights inside `models/`, and wire it into `get_acoustic_engine()`.
+- **Offline Safeguard:** Missing local YAMNet/BirdNET weights or `AUDIO_MODEL_PATH` targets fail explicitly with HTTP `503` (`ModelNotFoundError`) and never trigger network downloads at inference time.
+
+#### Advanced ML & Biodiversity Analytics Endpoints (Phase 6A)
+- `GET /api/v1/analytics/status` — inspect `scikit-learn`/`numpy`/`scipy`/`joblib` versions, stored embedding counts, and persisted anomaly baselines.
+- `POST /api/v1/analytics/similarity` — cosine similarity search over L2-normalized `1024`-D YAMNet embeddings with metadata filters and duplicate source exclusion.
+- `POST /api/v1/analytics/anomaly/train` & `POST /api/v1/analytics/anomaly/detect` — separate `IsolationForest` baseline fitting (`joblib` persistence, explicit `insufficient_baseline` & `demonstration_only` safety flags) and outlier scoring.
+- `POST /api/v1/analytics/cluster` — high-dimensional cosine `DBSCAN` clustering paired with a strictly separate `2D PCA` visualization projection.
+- `POST /api/v1/analytics/biodiversity` — observed species richness, Shannon $H'$, Gini-Simpson $(1 - D)$, and spatio-temporal activity summaries over deduplicated species-level records (excluding unknowns, higher taxa, coarse labels, and repeated audio windows).

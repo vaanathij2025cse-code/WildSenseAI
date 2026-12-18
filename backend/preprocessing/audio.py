@@ -188,6 +188,45 @@ def load_audio_file(
     )
 
 
+def decode_native_mono_audio(
+    data: bytes,
+    filename: str = "audio.wav",
+) -> tuple[np.ndarray, int, AudioMetadata]:
+    """Decode WAV/MP3/FLAC bytes to unnormalized mono float32 at the original sample rate."""
+    ext = validate_audio_extension(filename)
+    if not data:
+        raise InvalidMediaError("Uploaded audio file is empty.")
+
+    raw_audio, original_sr = _decode_raw_audio(data, ext, filename)
+    if original_sr <= 0 or raw_audio.size == 0 or raw_audio.shape[0] == 0:
+        raise InvalidMediaError(f"Audio file '{filename}' contains no readable audio samples.")
+
+    if not np.all(np.isfinite(raw_audio)):
+        raise InvalidMediaError(f"Audio file '{filename}' contains non-finite sample values.")
+
+    original_channels = int(raw_audio.shape[1]) if raw_audio.ndim == 2 else 1
+    if raw_audio.ndim == 2 and original_channels > 1:
+        mono = np.mean(raw_audio, axis=1, dtype=np.float32)
+        mono_converted = True
+    else:
+        mono = raw_audio.reshape(-1).astype(np.float32, copy=False)
+        mono_converted = False
+
+    total_samples = int(mono.shape[0])
+    metadata = AudioMetadata(
+        filename=Path(filename).name,
+        format=ext.lstrip("."),
+        original_sample_rate_hz=original_sr,
+        target_sample_rate_hz=original_sr,
+        original_channels=original_channels,
+        mono_converted=mono_converted,
+        normalized=False,
+        duration_sec=round(total_samples / float(original_sr), 4),
+        total_samples=total_samples,
+    )
+    return np.ascontiguousarray(mono, dtype=np.float32), original_sr, metadata
+
+
 def segment_audio(
     samples: np.ndarray,
     sample_rate: int,

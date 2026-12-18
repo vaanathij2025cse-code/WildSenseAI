@@ -211,6 +211,20 @@ def _prepare_event(
     )
 
     resolution = registry.resolve(event.label, modality)
+    explicit_concept = event.metadata.get("canonical_concept")
+    if (
+        isinstance(explicit_concept, str)
+        and explicit_concept.strip()
+        and not resolution.is_broad_context
+        and resolution.canonical_concept == event.label.strip().lower()
+    ):
+        norm_explicit = explicit_concept.strip().lower()
+        resolution = LabelResolution(
+            raw_label=resolution.raw_label,
+            canonical_concept=norm_explicit,
+            is_broad_context=False,
+            hierarchy_group=norm_explicit,
+        )
 
     # Spatial resolution: event.location takes precedence, then modality/shared context.
     sensor_id = event.metadata.get("sensor_id") or (ctx.sensor_id if ctx else None)
@@ -491,7 +505,22 @@ def _cluster_audio_hierarchy(prepared: list[_PreparedEvent]) -> list[_EvidenceCl
     specific_items = [i for i in unique_items if not i.resolution.is_broad_context]
     broad_items = [i for i in unique_items if i.resolution.is_broad_context]
 
-    def _sort_key(i: _PreparedEvent) -> tuple[float, float]:
+    def _sort_key_specific(i: _PreparedEvent) -> tuple[int, float, float]:
+        t = (
+            i.time_interval.relative_start_sec
+            if i.time_interval.relative_start_sec is not None
+            else (
+                i.time_interval.start_timestamp.timestamp()
+                if i.time_interval.start_timestamp is not None
+                else 0.0
+            )
+        )
+        # Process species-level identifications (e.g., BirdNET) before coarse labels (e.g., YAMNet Bird)
+        # so broad acoustic labels attach as context rather than merging distinct species.
+        species_priority = 0 if i.event.species else 1
+        return (species_priority, t, -i.event.confidence)
+
+    def _sort_key_broad(i: _PreparedEvent) -> tuple[float, float]:
         t = (
             i.time_interval.relative_start_sec
             if i.time_interval.relative_start_sec is not None
@@ -503,9 +532,10 @@ def _cluster_audio_hierarchy(prepared: list[_PreparedEvent]) -> list[_EvidenceCl
         )
         return (t, -i.event.confidence)
 
-    specific_items.sort(key=_sort_key)
+    specific_items.sort(key=_sort_key_specific)
 
-    # Merge overlapping/adjacent windows of the same canonical concept within the same source/zone.
+    # Merge overlapping/adjacent windows of the same canonical concept within the same source/zone,
+    # keeping distinct taxonomic species in separate clusters.
     clusters: list[_EvidenceCluster] = []
     for item in specific_items:
         placed = False
@@ -513,16 +543,32 @@ def _cluster_audio_hierarchy(prepared: list[_PreparedEvent]) -> list[_EvidenceCl
             same_source = cluster.items[0].event.source == item.event.source
             same_zone = (cluster.sensor_zone or "").lower() == (item.sensor_zone or "").lower()
             same_concept = cluster.canonical_concept == item.resolution.canonical_concept
+            same_species = (
+                True
+                if (not cluster.species or not item.event.species)
+                else (cluster.species.strip().lower() == item.event.species.strip().lower())
+            )
             if (
                 same_source
                 and same_zone
                 and same_concept
+                and same_species
                 and _intervals_overlap_or_close(cluster.time_interval, item.time_interval, max_gap_sec=2.0)
             ):
+                if cluster.species and not item.event.species:
+                    context_note = (
+                        f"Coarse acoustic label '{item.event.label}' ({item.event.model_name}) provides "
+                        "broad category context only and is not an independent species confirmation."
+                    )
+                    if context_note not in cluster.warnings:
+                        cluster.warnings.append(context_note)
+
                 cluster.items.append(item)
-                cluster.max_confidence = max(cluster.max_confidence, item.event.confidence)
-                if item.event.confidence >= cluster.max_confidence:
+                if item.event.confidence >= cluster.max_confidence and (
+                    not cluster.species or item.event.species
+                ):
                     cluster.primary_label = item.event.label
+                cluster.max_confidence = max(cluster.max_confidence, item.event.confidence)
                 if item.event.species and not cluster.species:
                     cluster.species = item.event.species
                 cluster.time_interval = _merge_time_intervals(
@@ -580,7 +626,7 @@ def _cluster_audio_hierarchy(prepared: list[_PreparedEvent]) -> list[_EvidenceCl
             remaining_broad.append(broad)
 
     # Cluster any leftover standalone broad parent labels (e.g., when only 'Wild animals' fired).
-    remaining_broad.sort(key=_sort_key)
+    remaining_broad.sort(key=_sort_key_broad)
     for broad in remaining_broad:
         placed = False
         for cluster in clusters:
@@ -1017,10 +1063,7 @@ class MultimodalFusionEngine:
                         (i.event.metadata.get("subject_id") for i in a_cl.items if i.event.metadata.get("subject_id") is not None),
                         None,
                     )
-                    same_subject = (
-                        (v_sub is not None and a_sub is not None and v_sub == a_sub)
-                        or (v_cl.canonical_concept == a_cl.canonical_concept)
-                    )
+                    same_subject = v_sub is not None and a_sub is not None and v_sub == a_sub
                     if same_subject:
                         matched_visual_indices.add(v_idx)
                         matched_audio_indices.add(a_idx)
@@ -1036,10 +1079,24 @@ class MultimodalFusionEngine:
                             )
                         )
                         break
+                    # Distinct species without shared-subject linkage fall through to co_occurring (Pass 3).
+                    continue
 
-                if v_cl.canonical_concept == a_cl.canonical_concept:
+                same_species_match = bool(
+                    v_cl.species
+                    and a_cl.species
+                    and v_cl.species.strip().lower() == a_cl.species.strip().lower()
+                )
+                if same_species_match or v_cl.canonical_concept == a_cl.canonical_concept:
                     matched_visual_indices.add(v_idx)
                     matched_audio_indices.add(a_idx)
+                    reason = (
+                        f"Visual '{v_cl.primary_label}' ({v_cl.species}) and acoustic '{a_cl.primary_label}' "
+                        f"({a_cl.species}) corroborate the same taxonomic species."
+                        if same_species_match
+                        else f"Visual '{v_cl.primary_label}' and acoustic '{a_cl.primary_label}' "
+                        f"corroborate canonical concept '{v_cl.canonical_concept}'."
+                    )
                     observations.append(
                         _build_paired_observation(
                             v_idx,
@@ -1047,8 +1104,7 @@ class MultimodalFusionEngine:
                             "corroborating",
                             spatial_ctx,
                             notes,
-                            f"Visual '{v_cl.primary_label}' and acoustic '{a_cl.primary_label}' "
-                            f"corroborate canonical concept '{v_cl.canonical_concept}'.",
+                            reason,
                         )
                     )
                     break

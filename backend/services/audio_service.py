@@ -4,20 +4,24 @@ from __future__ import annotations
 
 import logging
 from collections import defaultdict
+from datetime import date
 from pathlib import Path
 
 import numpy as np
 
 from backend.core.config import Settings, get_settings
+from backend.core.exceptions import ModelNotFoundError
 from backend.engines.acoustic_engine import (
     AcousticEngine,
     classify_signal_activity,
     get_acoustic_engine,
 )
+from backend.engines.birdnet_adapter import BirdNetClassifier, get_birdnet_classifier
 from backend.engines.yamnet_adapter import YamnetAudioClassifier
 from backend.preprocessing.audio import (
     PreprocessedAudio,
     decode_audio_bytes,
+    decode_native_mono_audio,
     extract_acoustic_features,
     load_audio_file,
     segment_audio,
@@ -42,7 +46,15 @@ _YAMNET_NOTICE = (
     "Pretrained YAMNet (521 AudioSet classes) active: predictions represent general "
     "acoustic and environmental sound labels, not fine-grained wildlife species."
 )
-_SPECIES_CLASSIFIER_NOTICE = "Pretrained acoustic species classifier adapter is active."
+_SPECIES_CLASSIFIER_NOTICE = (
+    "Pretrained BirdNET V2.4 acoustic species classifier is active (48 kHz, 3.0s windows). "
+    "Repeated detections across windows indicate call frequency, not individual bird count."
+)
+_COMBINED_NOTICE = (
+    "Combined YAMNet (16 kHz AudioSet environmental context + 1024-D embeddings) and "
+    "BirdNET V2.4 (48 kHz avian species recognition) active. Repeated bird call detections "
+    "do not represent individual bird counts."
+)
 
 
 def _build_recording_summary(
@@ -112,9 +124,46 @@ class AudioService:
             return self.engine
         return get_acoustic_engine(self.settings, analysis_mode=analysis_mode)
 
+    def _resolved_mode(self, analysis_mode: str | None = None) -> str:
+        return (analysis_mode or self.settings.audio_analysis_mode or "auto").strip().lower()
+
     def get_status(self, *, analysis_mode: str | None = None) -> AcousticModelStatus:
         """Return current acoustic engine and local classifier status."""
-        return self._resolve_engine(analysis_mode).get_status()
+        mode = self._resolved_mode(analysis_mode)
+        base_status = self._resolve_engine(mode).get_status()
+        if mode != "combined":
+            return base_status
+
+        birdnet = get_birdnet_classifier(self.settings)
+        if not self.settings.birdnet_enabled or not birdnet.assets_exist():
+            return base_status.model_copy(
+                update={
+                    "engine_name": f"{base_status.engine_name}+{birdnet.adapter_name}",
+                    "classifier_available": False,
+                    "species_identification_supported": False,
+                    "model_exists": False,
+                    "status": "missing_model",
+                    "detail": (
+                        f"Combined acoustic mode requires both YAMNet and BirdNET V2.4 assets; "
+                        f"BirdNET enabled={self.settings.birdnet_enabled}, assets_exist={birdnet.assets_exist()}."
+                    ),
+                }
+            )
+        if base_status.status != "ready_classifier":
+            return base_status
+
+        return base_status.model_copy(
+            update={
+                "engine_name": f"{base_status.engine_name}+{birdnet.adapter_name}",
+                "classifier_available": True,
+                "species_identification_supported": True,
+                "status": "ready_classifier",
+                "detail": (
+                    "Combined offline acoustic mode ready: YAMNet (16 kHz AudioSet + 1024-D embeddings) "
+                    "and BirdNET V2.4 (48 kHz avian species classification)."
+                ),
+            }
+        )
 
     def _analyze_preprocessed(
         self,
@@ -122,13 +171,23 @@ class AudioService:
         *,
         source_name: str,
         engine: AcousticEngine,
+        resolved_mode: str = "auto",
+        native_waveform: np.ndarray | None = None,
+        native_sample_rate: int | None = None,
         segment_duration_sec: float | None = None,
         confidence_threshold: float | None = None,
         top_k: int | None = None,
         include_embeddings: bool = True,
+        latitude: float | None = None,
+        longitude: float | None = None,
+        recording_date: date | None = None,
+        apply_geo_filter: bool = True,
     ) -> AudioAnalysisResponse:
         """Extract features, segment audio, and run optional classifier predictions."""
-        model_status = engine.ensure_ready()
+        model_status = self.get_status(analysis_mode=resolved_mode)
+        if model_status.status == "missing_model":
+            raise ModelNotFoundError(model_status.detail)
+        engine.ensure_ready()
 
         seg_duration = (
             self.settings.audio_segment_duration_sec
@@ -164,7 +223,9 @@ class AudioService:
         predictions: list[DetectionEvent] = []
         embedding_batches: list[np.ndarray] = []
         total_latency_ms: float = 0.0
+        birdnet_latency_ms: float | None = None
         measured_latency = False
+        warnings: list[str] = []
 
         for seg in raw_segments:
             seg_raw = seg.raw_samples if seg.raw_samples is not None else seg.samples
@@ -192,7 +253,7 @@ class AudioService:
                 )
             )
 
-            # Use unnormalized raw_samples for pretrained classifier inference.
+            # Use unnormalized raw_samples for pretrained YAMNet inference (16 kHz + embeddings).
             if isinstance(engine.classifier, YamnetAudioClassifier):
                 if not seg_features.is_silent:
                     ym_out = engine.classifier.infer_waveform(
@@ -225,7 +286,7 @@ class AudioService:
                                 },
                             )
                         )
-            else:
+            elif not isinstance(engine.classifier, BirdNetClassifier):
                 predictions.extend(
                     engine.predict_segment(
                         seg_raw,
@@ -240,8 +301,61 @@ class AudioService:
                     )
                 )
 
+        run_birdnet = resolved_mode in {"birdnet", "combined"} or isinstance(
+            engine.classifier, BirdNetClassifier
+        )
+        if run_birdnet:
+            if isinstance(engine.classifier, BirdNetClassifier):
+                birdnet = engine.classifier
+            else:
+                birdnet = get_birdnet_classifier(self.settings)
+
+            bn_wav = native_waveform if native_waveform is not None else raw_full
+            bn_sr = native_sample_rate if native_sample_rate is not None else sr
+            bn_thresh = (
+                self.settings.birdnet_confidence_threshold
+                if confidence_threshold is None
+                else confidence_threshold
+            )
+            bn_top_k = self.settings.birdnet_top_k if top_k is None else top_k
+
+            bn_out = birdnet.infer_waveform(
+                bn_wav,
+                sample_rate=bn_sr,
+                confidence_threshold=bn_thresh,
+                top_k=bn_top_k,
+                latitude=latitude,
+                longitude=longitude,
+                recording_date=recording_date,
+                apply_geo_filter=apply_geo_filter,
+            )
+            birdnet_latency_ms = bn_out.latency_ms
+            total_latency_ms += bn_out.latency_ms
+            measured_latency = True
+            warnings.extend(bn_out.warnings)
+            for pred in bn_out.predictions:
+                predictions.append(
+                    DetectionEvent(
+                        modality=Modality.AUDIO,
+                        label=pred.label,
+                        species=pred.species,
+                        confidence=round(max(0.0, min(1.0, float(pred.confidence))), 4),
+                        source=source_name,
+                        count=1,
+                        model_name=pred.model_name,
+                        metadata=dict(pred.metadata),
+                    )
+                )
+            if any(p.species is not None for p in bn_out.predictions):
+                warnings.append(
+                    "Repeated BirdNET species detections across windows indicate call frequency, "
+                    "not individual bird count."
+                )
+
         if model_status.analysis_mode == "signal_baseline":
             notice = _BASELINE_NOTICE
+        elif resolved_mode == "combined":
+            notice = _COMBINED_NOTICE
         elif model_status.species_identification_supported:
             notice = _SPECIES_CLASSIFIER_NOTICE
         else:
@@ -257,6 +371,7 @@ class AudioService:
         return AudioAnalysisResponse(
             source=source_name,
             analysis_mode=model_status.analysis_mode,
+            classifier_mode=resolved_mode,
             notice=notice,
             audio_metadata=preprocessed.metadata,
             summary_features=summary_features,
@@ -268,6 +383,8 @@ class AudioService:
                 conf_thresh if model_status.analysis_mode == "pretrained_classifier" else None
             ),
             top_k=resolved_top_k if model_status.analysis_mode == "pretrained_classifier" else None,
+            birdnet_latency_ms=birdnet_latency_ms,
+            warnings=warnings,
             recording_summary=recording_summary,
             predictions=predictions,
         )
@@ -285,9 +402,17 @@ class AudioService:
         confidence_threshold: float | None = None,
         top_k: int | None = None,
         include_embeddings: bool = True,
+        latitude: float | None = None,
+        longitude: float | None = None,
+        recording_date: date | None = None,
+        apply_geo_filter: bool = True,
     ) -> AudioAnalysisResponse:
         """Decode, preprocess, and analyze uploaded WAV/MP3/FLAC bytes."""
-        engine = self._resolve_engine(analysis_mode)
+        resolved_mode = self._resolved_mode(analysis_mode)
+        engine = self._resolve_engine(resolved_mode)
+        status = self.get_status(analysis_mode=resolved_mode)
+        if status.status == "missing_model":
+            raise ModelNotFoundError(status.detail)
         engine.ensure_ready()
 
         sr = (
@@ -302,14 +427,29 @@ class AudioService:
             target_sample_rate=sr,
             normalize=do_normalize,
         )
+
+        native_wav: np.ndarray | None = None
+        native_sr: int | None = None
+        if resolved_mode in {"birdnet", "combined"} or isinstance(
+            engine.classifier, BirdNetClassifier
+        ):
+            native_wav, native_sr, _ = decode_native_mono_audio(data, filename=filename)
+
         return self._analyze_preprocessed(
             preprocessed,
             source_name=source or Path(filename).name,
             engine=engine,
+            resolved_mode=resolved_mode,
+            native_waveform=native_wav,
+            native_sample_rate=native_sr,
             segment_duration_sec=segment_duration_sec,
             confidence_threshold=confidence_threshold,
             top_k=top_k,
             include_embeddings=include_embeddings,
+            latitude=latitude,
+            longitude=longitude,
+            recording_date=recording_date,
+            apply_geo_filter=apply_geo_filter,
         )
 
     def analyze_audio_file(
@@ -324,9 +464,17 @@ class AudioService:
         confidence_threshold: float | None = None,
         top_k: int | None = None,
         include_embeddings: bool = True,
+        latitude: float | None = None,
+        longitude: float | None = None,
+        recording_date: date | None = None,
+        apply_geo_filter: bool = True,
     ) -> AudioAnalysisResponse:
         """Load, preprocess, and analyze a local WAV/MP3/FLAC file."""
-        engine = self._resolve_engine(analysis_mode)
+        resolved_mode = self._resolved_mode(analysis_mode)
+        engine = self._resolve_engine(resolved_mode)
+        status = self.get_status(analysis_mode=resolved_mode)
+        if status.status == "missing_model":
+            raise ModelNotFoundError(status.detail)
         engine.ensure_ready()
 
         sr = (
@@ -340,12 +488,29 @@ class AudioService:
             target_sample_rate=sr,
             normalize=do_normalize,
         )
+
+        native_wav: np.ndarray | None = None
+        native_sr: int | None = None
+        if resolved_mode in {"birdnet", "combined"} or isinstance(
+            engine.classifier, BirdNetClassifier
+        ):
+            native_wav, native_sr, _ = decode_native_mono_audio(
+                audio_path.read_bytes(), filename=audio_path.name
+            )
+
         return self._analyze_preprocessed(
             preprocessed,
             source_name=source or audio_path.name,
             engine=engine,
+            resolved_mode=resolved_mode,
+            native_waveform=native_wav,
+            native_sample_rate=native_sr,
             segment_duration_sec=segment_duration_sec,
             confidence_threshold=confidence_threshold,
             top_k=top_k,
             include_embeddings=include_embeddings,
+            latitude=latitude,
+            longitude=longitude,
+            recording_date=recording_date,
+            apply_geo_filter=apply_geo_filter,
         )

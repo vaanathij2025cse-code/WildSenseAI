@@ -149,12 +149,41 @@ class Settings(BaseModel):
         default_factory=lambda: _resolve_path(".venv_speciesnet/Scripts/python.exe")
     )
 
+    # Avian acoustic species recognition defaults (Phase 5B: BirdNET V2.4)
+    birdnet_enabled: bool = Field(default=True)
+    birdnet_model_path: Path = Field(
+        default_factory=lambda: _resolve_path("models/birdnet/audio-model.tflite")
+    )
+    birdnet_labels_path: Path = Field(
+        default_factory=lambda: _resolve_path("models/birdnet/en_us.txt")
+    )
+    birdnet_meta_model_path: Path = Field(
+        default_factory=lambda: _resolve_path("models/birdnet/meta-model.tflite")
+    )
+    birdnet_confidence_threshold: float = Field(default=0.25, ge=0.0, le=1.0)
+    birdnet_top_k: int = Field(default=5, ge=1, le=25)
+    birdnet_sensitivity: float = Field(default=1.0, ge=0.5, le=1.5)
+    birdnet_meta_threshold: float = Field(default=0.03, ge=0.0, le=1.0)
+    birdnet_sample_rate: int = Field(default=48000, ge=8000, le=192000)
+    birdnet_segment_sec: float = Field(default=3.0, gt=0.0, le=60.0)
+    birdnet_overlap_sec: float = Field(default=0.0, ge=0.0, lt=3.0)
+
+    # Advanced ML & biodiversity analytics defaults (Phase 6A)
+    analytics_models_dir: Path = Field(
+        default_factory=lambda: _resolve_path("models/analytics")
+    )
+    analytics_min_anomaly_samples: int = Field(default=12, ge=3, le=10000)
+    analytics_anomaly_contamination: float = Field(default=0.05, gt=0.0, le=0.5)
+    analytics_anomaly_random_state: int = Field(default=42)
+    analytics_cluster_eps: float = Field(default=0.35, gt=0.0, le=2.0)
+    analytics_cluster_min_samples: int = Field(default=2, ge=1, le=100)
+
     @field_validator("audio_analysis_mode")
     @classmethod
     def validate_audio_analysis_mode(cls, value: str) -> str:
         """Normalize and validate acoustic analysis mode selection."""
         normalized = value.strip().lower()
-        allowed = {"auto", "yamnet", "signal_baseline"}
+        allowed = {"auto", "yamnet", "birdnet", "combined", "signal_baseline"}
         if normalized not in allowed:
             raise ValueError(
                 f"AUDIO_ANALYSIS_MODE must be one of {sorted(allowed)}, got {value!r}"
@@ -252,6 +281,41 @@ class Settings(BaseModel):
             "speciesnet_top_k": int(os.getenv("SPECIESNET_TOP_K", "5")),
             "speciesnet_python_path": _resolve_path(
                 os.getenv("SPECIESNET_PYTHON_PATH", ".venv_speciesnet/Scripts/python.exe")
+            ),
+            "birdnet_enabled": _parse_bool(os.getenv("BIRDNET_ENABLED"), default=True),
+            "birdnet_model_path": _resolve_path(
+                os.getenv("BIRDNET_MODEL_PATH", "models/birdnet/audio-model.tflite")
+            ),
+            "birdnet_labels_path": _resolve_path(
+                os.getenv("BIRDNET_LABELS_PATH", "models/birdnet/en_us.txt")
+            ),
+            "birdnet_meta_model_path": _resolve_path(
+                os.getenv("BIRDNET_META_MODEL_PATH", "models/birdnet/meta-model.tflite")
+            ),
+            "birdnet_confidence_threshold": float(
+                os.getenv("BIRDNET_CONFIDENCE_THRESHOLD", "0.25")
+            ),
+            "birdnet_top_k": int(os.getenv("BIRDNET_TOP_K", "5")),
+            "birdnet_sensitivity": float(os.getenv("BIRDNET_SENSITIVITY", "1.0")),
+            "birdnet_meta_threshold": float(os.getenv("BIRDNET_META_THRESHOLD", "0.03")),
+            "birdnet_sample_rate": int(os.getenv("BIRDNET_SAMPLE_RATE", "48000")),
+            "birdnet_segment_sec": float(os.getenv("BIRDNET_SEGMENT_SEC", "3.0")),
+            "birdnet_overlap_sec": float(os.getenv("BIRDNET_OVERLAP_SEC", "0.0")),
+            "analytics_models_dir": _resolve_path(
+                os.getenv("ANALYTICS_MODELS_DIR", "models/analytics")
+            ),
+            "analytics_min_anomaly_samples": int(
+                os.getenv("ANALYTICS_MIN_ANOMALY_SAMPLES", "12")
+            ),
+            "analytics_anomaly_contamination": float(
+                os.getenv("ANALYTICS_ANOMALY_CONTAMINATION", "0.05")
+            ),
+            "analytics_anomaly_random_state": int(
+                os.getenv("ANALYTICS_ANOMALY_RANDOM_STATE", "42")
+            ),
+            "analytics_cluster_eps": float(os.getenv("ANALYTICS_CLUSTER_EPS", "0.35")),
+            "analytics_cluster_min_samples": int(
+                os.getenv("ANALYTICS_CLUSTER_MIN_SAMPLES", "2")
             ),
         }
         return cls(**kwargs)

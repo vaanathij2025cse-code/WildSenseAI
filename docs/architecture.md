@@ -44,3 +44,23 @@ WildSense AI is structured as a modular multimodal wildlife intelligence platfor
   Parses the 7-part SpeciesNet label format (`<uuid>;<class>;<order>;<family>;<genus>;<species>;<common_name>`). Only species-rank classifications populate `DetectionEvent.species`; family/class rollups (e.g., `Bovidae`, `Felidae`, `Elephantidae`) and `blank`/`no cv result` stay marked as non-species or uncertain (`species=None`).
 - **Standalone Wildlife Endpoint (`POST /api/v1/wildlife/analyze`, `GET /api/v1/wildlife/status`)**:  
   Uses SpeciesNet's bundled MegaDetector v5a + EfficientNet V2 M classifier directly on full images, recovering wildlife missed or misclassified by YOLO11n COCO while emitting standardized `DetectionEvent` objects for Phase 4 fusion.
+
+## Phase 5B Avian Acoustic Species Recognition (BirdNET V2.4)
+
+- **Native TFLite Integration (`backend/engines/birdnet_adapter.py`)**:  
+  Loads official BirdNET V2.4 `audio-model.tflite` (`48 kHz`, `3.0 s` / `144,000`-sample windows, `6,522` classes), `en_us.txt`, and `meta-model.tflite` directly in `.venv` via `ai-edge-litert` (same CPU TFLite runtime as YAMNet, requiring zero `.venv` / `.venv_speciesnet` changes).
+- **Sample-Rate Preservation & Taxonomy Separation**:  
+  Decodes original audio directly for `48 kHz` BirdNET input (`decode_native_mono_audio`) rather than upsampling `16 kHz` YAMNet waveforms. Separates `Scientific name_Common Name` entries while masking the 11 non-species labels (`Dog`, `Engine`, `Environmental`, `Fireworks`, `Gun`, `Human non-vocal`, `Human vocal`, `Human whistle`, `Noise`, `Power tools`, `Siren`) as `species=None`.
+- **Three Acoustic Classifier Modes & Combined Preservation**:  
+  Supports `yamnet`, `birdnet`, and `combined` (plus `auto` and `signal_baseline`), keeping YAMNet's `1024`-D embeddings intact and exposing dedicated `GET /api/v1/birdnet/status` and `POST /api/v1/birdnet/analyze` endpoints with optional geographic/seasonal filtering (`latitude`, `longitude`, `recording_date`).
+- **License Separation**:  
+  `BirdNET-Analyzer` source code is MIT-licensed; pretrained BirdNET V2.4 model weights are **CC BY-NC-SA 4.0** (non-commercial).
+
+## Phase 6A Advanced ML & Biodiversity Analytics
+
+- **Embedding Store & Compatibility (`backend/engines/embedding_engine.py`)**:  
+  Validates finite vectors, enforces dimension and model/version matching (`1024`-D `yamnet-tflite`), applies L2 normalization, and stores recording/segment embeddings in SQLite (`acoustic_embeddings` table).
+- **Similarity, Anomaly & Clustering (`backend/engines/similarity_engine.py`, `anomaly_engine.py`, `clustering_engine.py`)**:  
+  Provides cosine similarity retrieval over historical embeddings, persisted `scikit-learn` `IsolationForest` baselines (with strict `ANALYTICS_MIN_ANOMALY_SAMPLES` enforcement and `demonstration_only` flagging), and high-D cosine `DBSCAN` clustering paired with a strictly separate `2D PCA` visualization projection.
+- **Ecological Biodiversity Analytics (`backend/services/biodiversity_service.py`)**:  
+  Computes observed species richness, Shannon $H'$, and Gini-Simpson $(1 - D)$ exclusively over deduplicated binomial species records (excluding unknowns, higher taxa, coarse labels, and repeated acoustic windows), exposed via `/api/v1/analytics/*`.

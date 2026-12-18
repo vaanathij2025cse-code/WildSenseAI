@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Literal
+from datetime import date
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -109,6 +110,7 @@ class AudioAnalysisResponse(BaseModel):
     modality: Modality = Modality.AUDIO
     source: str
     analysis_mode: Literal["signal_baseline", "pretrained_classifier"]
+    classifier_mode: str | None = None
     notice: str
     audio_metadata: AudioMetadata
     summary_features: AcousticFeatures
@@ -118,5 +120,72 @@ class AudioAnalysisResponse(BaseModel):
     model_status: AcousticModelStatus
     confidence_threshold: float | None = Field(default=None, ge=0.0, le=1.0)
     top_k: int | None = Field(default=None, ge=1)
+    birdnet_latency_ms: float | None = Field(default=None, ge=0.0)
+    warnings: list[str] = Field(default_factory=list)
     recording_summary: RecordingSoundSummary = Field(default_factory=RecordingSoundSummary)
     predictions: list[DetectionEvent] = Field(default_factory=list)
+
+
+class BirdNetPredictionItem(BaseModel):
+    """Timestamped BirdNET V2.4 species or non-species prediction."""
+
+    common_name: str
+    scientific_name: str | None = None
+    confidence: float = Field(..., ge=0.0, le=1.0)
+    start_sec: float = Field(..., ge=0.0)
+    end_sec: float = Field(..., ge=0.0)
+    window_index: int = Field(..., ge=0)
+    is_species: bool = True
+    geo_occurrence_score: float | None = Field(default=None, ge=0.0, le=1.0)
+    raw_label: str
+
+
+class BirdNetModelStatus(BaseModel):
+    """Status and provenance report for the local BirdNET V2.4 acoustic species engine."""
+
+    engine_name: str = "birdnet-v2.4"
+    model_version: str = "V2.4"
+    enabled: bool = True
+    available: bool
+    species_identification_supported: bool = True
+    model_path: str
+    labels_path: str
+    meta_model_path: str | None = None
+    meta_model_available: bool = False
+    runtime: str = "ai-edge-litert"
+    class_count: int | None = None
+    sample_rate_hz: int = 48000
+    window_sec: float = 3.0
+    overlap_sec: float = 0.0
+    supported_formats: list[str] = Field(default_factory=list)
+    weights_license: str = "CC BY-NC-SA 4.0 (Non-Commercial ShareAlike)"
+    code_license: str = "MIT (birdnet-team/BirdNET-Analyzer)"
+    offline_only: bool = True
+    status: Literal["ready", "disabled", "missing_model"]
+    detail: str
+
+
+class BirdNetAnalysisResponse(BaseModel):
+    """Structured response returned by POST /api/v1/birdnet/analyze."""
+
+    modality: Modality = Modality.AUDIO
+    source: str
+    model_name: str = "birdnet-v2.4"
+    model_version: str = "V2.4"
+    audio_metadata: AudioMetadata
+    confidence_threshold: float = Field(..., ge=0.0, le=1.0)
+    top_k: int = Field(..., ge=1)
+    overlap_sec: float = Field(default=0.0, ge=0.0)
+    latitude: float | None = None
+    longitude: float | None = None
+    recording_date: date | None = None
+    geo_filter_applied: bool = False
+    geo_week: int | None = None
+    inference_latency_ms: float = Field(..., ge=0.0)
+    windows_analyzed: int = Field(..., ge=0)
+    silent_windows_skipped: int = Field(..., ge=0)
+    predictions: list[BirdNetPredictionItem] = Field(default_factory=list)
+    detection_events: list[DetectionEvent] = Field(default_factory=list)
+    uncertain_top_candidate: dict[str, Any] | None = None
+    model_provenance: dict[str, Any] = Field(default_factory=dict)
+    warnings: list[str] = Field(default_factory=list)
