@@ -27,3 +27,11 @@ WildSense AI is structured as a modular multimodal wildlife intelligence platfor
   - **YAMNet Classifier Mode (`yamnet-tflite`)**: Uses official Google `models/yamnet/yamnet.tflite` + `yamnet_class_map.csv` via `ai-edge-litert` on CPU (0.96 s window / 0.48 s hop), emitting timestamped AudioSet detections, recording summaries, inference latency, and 1024-D embeddings.
   - **Signal Baseline Mode (`signal_baseline`)**: Preserved as a standalone feature-extraction mode with `predictions=[]`.
   - **Species Separation**: AudioSet/YAMNet labels represent general acoustic events (`species=None`, `species_identification_supported=False`). Fine-grained species ID requires plugging in a dedicated wildlife classifier (e.g., BirdNET) implementing `AcousticClassifierProtocol`.
+
+## Phase 4 Multimodal Evidence Fusion
+
+- **Fusion Engine (`backend/engines/fusion_engine.py`, `configs/label_mapping.json`)**:  
+  Aligns visual detections and acoustic evidence across configurable time windows (`FUSION_TIME_WINDOW_SEC`), sensor zones, and Haversine distances (`FUSION_MAX_DISTANCE_METERS`).
+  - **AudioSet Hierarchy Grouping**: Collapses overlapping hierarchical AudioSet classes (`Animal`, `Wild animals`, `Bird`, `Chirp, tweet`) and overlapping `0.96 s`/`0.48 s` windows into one canonical acoustic observation while preserving raw events in `supporting_evidence`.
+  - **Context Honesty**: Enforces timezone-aware `capture_timestamp` / `recording_start_timestamp`, never confuses upload time with capture time, and never assumes independent uploads are simultaneous without matching metadata or `user_confirmed_shared_session=true`.
+  - **Embedding Preservation**: Retains `1024`-D YAMNet embeddings separately in `audio_embedding_preserved` without averaging them with visual features.

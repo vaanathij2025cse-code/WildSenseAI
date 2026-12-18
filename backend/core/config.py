@@ -129,6 +129,14 @@ class Settings(BaseModel):
     audio_n_mels: int = Field(default=40, ge=8, le=256)
     audio_silence_rms_threshold: float = Field(default=1e-4, ge=0.0, le=1.0)
 
+    # Multimodal fusion defaults (Phase 4)
+    fusion_time_window_sec: float = Field(default=10.0, gt=0.0)
+    fusion_max_distance_meters: float = Field(default=100.0, gt=0.0)
+    fusion_min_model_score: float = Field(default=0.25, ge=0.0, le=1.0)
+    fusion_label_mapping_path: Path = Field(
+        default_factory=lambda: _resolve_path("configs/label_mapping.json")
+    )
+
     @field_validator("audio_analysis_mode")
     @classmethod
     def validate_audio_analysis_mode(cls, value: str) -> str:
@@ -212,6 +220,14 @@ class Settings(BaseModel):
             "audio_n_mels": int(os.getenv("AUDIO_N_MELS", "40")),
             "audio_silence_rms_threshold": float(
                 os.getenv("AUDIO_SILENCE_RMS_THRESHOLD", "0.0001")
+            ),
+            "fusion_time_window_sec": float(os.getenv("FUSION_TIME_WINDOW_SEC", "10.0")),
+            "fusion_max_distance_meters": float(
+                os.getenv("FUSION_MAX_DISTANCE_METERS", "100.0")
+            ),
+            "fusion_min_model_score": float(os.getenv("FUSION_MIN_MODEL_SCORE", "0.25")),
+            "fusion_label_mapping_path": _resolve_path(
+                os.getenv("FUSION_LABEL_MAPPING_PATH", "configs/label_mapping.json")
             ),
         }
         return cls(**kwargs)

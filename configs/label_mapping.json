@@ -1,0 +1,431 @@
+{
+  "schema_version": "1.0",
+  "description": "Configurable semantic mappings between YOLO11n COCO classes and Google YAMNet 521 AudioSet classes. Every label listed here exists verbatim in the inspected model class maps. Coarse categories are kept strictly separate from taxonomic species.",
+  "broad_parent_labels": {
+    "Animal": [
+      "bird",
+      "dog",
+      "cat",
+      "horse",
+      "sheep",
+      "cow",
+      "elephant",
+      "bear",
+      "zebra",
+      "giraffe",
+      "frog",
+      "insect",
+      "snake",
+      "pig",
+      "goat",
+      "rodent",
+      "whale"
+    ],
+    "Wild animals": [
+      "bird",
+      "elephant",
+      "bear",
+      "zebra",
+      "giraffe",
+      "frog",
+      "insect",
+      "snake",
+      "wild_cat",
+      "wild_canid"
+    ],
+    "Domestic animals, pets": [
+      "dog",
+      "cat",
+      "bird"
+    ],
+    "Livestock, farm animals, working animals": [
+      "horse",
+      "cow",
+      "sheep",
+      "pig",
+      "goat",
+      "bird"
+    ]
+  },
+  "acoustic_hierarchy_groups": {
+    "bird": [
+      "Bird",
+      "Bird vocalization, bird call, bird song",
+      "Chirp, tweet",
+      "Squawk",
+      "Pigeon, dove",
+      "Coo",
+      "Crow",
+      "Caw",
+      "Owl",
+      "Hoot",
+      "Bird flight, flapping wings",
+      "Fowl",
+      "Chicken, rooster",
+      "Cluck",
+      "Crowing, cock-a-doodle-doo",
+      "Turkey",
+      "Gobble",
+      "Duck",
+      "Quack",
+      "Goose",
+      "Honk"
+    ],
+    "dog": [
+      "Dog",
+      "Bark",
+      "Yip",
+      "Howl",
+      "Bow-wow",
+      "Growling",
+      "Whimper (dog)",
+      "Canidae, dogs, wolves"
+    ],
+    "cat": [
+      "Cat",
+      "Purr",
+      "Meow",
+      "Hiss",
+      "Caterwaul"
+    ],
+    "horse": [
+      "Horse",
+      "Clip-clop",
+      "Neigh, whinny"
+    ],
+    "cow": [
+      "Cattle, bovinae",
+      "Moo",
+      "Cowbell"
+    ],
+    "sheep": [
+      "Sheep",
+      "Bleat"
+    ],
+    "frog": [
+      "Frog",
+      "Croak"
+    ],
+    "insect": [
+      "Insect",
+      "Cricket",
+      "Mosquito",
+      "Fly, housefly",
+      "Buzz",
+      "Bee, wasp, etc."
+    ],
+    "snake": [
+      "Snake",
+      "Rattle"
+    ],
+    "person": [
+      "Speech",
+      "Child speech, kid speaking",
+      "Conversation",
+      "Narration, monologue",
+      "Shout",
+      "Yell",
+      "Laughter",
+      "Walk, footsteps",
+      "Run",
+      "Cough",
+      "Whispering",
+      "Singing",
+      "Crowd",
+      "Chatter"
+    ],
+    "vehicle": [
+      "Vehicle",
+      "Motor vehicle (road)",
+      "Car",
+      "Car passing by",
+      "Vehicle horn, car horn, honking",
+      "Truck",
+      "Air brake",
+      "Bus",
+      "Motorcycle",
+      "Engine",
+      "Idling",
+      "Accelerating, revving, vroom"
+    ],
+    "aircraft": [
+      "Aircraft",
+      "Aircraft engine",
+      "Jet engine",
+      "Propeller, airscrew",
+      "Helicopter",
+      "Fixed-wing aircraft, airplane"
+    ],
+    "boat": [
+      "Boat, Water vehicle",
+      "Sailboat, sailing ship",
+      "Rowboat, canoe, kayak",
+      "Motorboat, speedboat",
+      "Ship"
+    ],
+    "rain": [
+      "Water",
+      "Rain",
+      "Raindrop",
+      "Rain on surface",
+      "Stream",
+      "Waterfall"
+    ],
+    "wind": [
+      "Wind",
+      "Rustling leaves",
+      "Wind noise (microphone)"
+    ],
+    "chainsaw": [
+      "Chainsaw",
+      "Sawing"
+    ],
+    "gunshot": [
+      "Gunshot, gunfire",
+      "Machine gun",
+      "Fusillade",
+      "Explosion"
+    ],
+    "whistle": [
+      "Whistle",
+      "Whistling"
+    ]
+  },
+  "canonical_concepts": {
+    "bird": {
+      "category_type": "coarse_animal_group",
+      "taxonomic_species_capable": false,
+      "vision_labels": ["bird"],
+      "exact_acoustic_labels": [
+        "Bird",
+        "Bird vocalization, bird call, bird song",
+        "Chirp, tweet",
+        "Squawk",
+        "Pigeon, dove",
+        "Coo",
+        "Crow",
+        "Caw",
+        "Owl",
+        "Hoot",
+        "Bird flight, flapping wings",
+        "Fowl",
+        "Chicken, rooster",
+        "Cluck",
+        "Crowing, cock-a-doodle-doo",
+        "Turkey",
+        "Gobble",
+        "Duck",
+        "Quack",
+        "Goose",
+        "Honk"
+      ],
+      "broad_acoustic_labels": ["Animal", "Wild animals", "Domestic animals, pets", "Livestock, farm animals, working animals"]
+    },
+    "dog": {
+      "category_type": "coarse_animal_group",
+      "taxonomic_species_capable": false,
+      "vision_labels": ["dog"],
+      "exact_acoustic_labels": [
+        "Dog",
+        "Bark",
+        "Yip",
+        "Howl",
+        "Bow-wow",
+        "Growling",
+        "Whimper (dog)",
+        "Canidae, dogs, wolves"
+      ],
+      "broad_acoustic_labels": ["Animal", "Domestic animals, pets", "Wild animals"]
+    },
+    "cat": {
+      "category_type": "coarse_animal_group",
+      "taxonomic_species_capable": false,
+      "vision_labels": ["cat"],
+      "exact_acoustic_labels": [
+        "Cat",
+        "Purr",
+        "Meow",
+        "Hiss",
+        "Caterwaul"
+      ],
+      "broad_acoustic_labels": ["Animal", "Domestic animals, pets"]
+    },
+    "horse": {
+      "category_type": "coarse_animal_group",
+      "taxonomic_species_capable": false,
+      "vision_labels": ["horse"],
+      "exact_acoustic_labels": ["Horse", "Clip-clop", "Neigh, whinny"],
+      "broad_acoustic_labels": ["Animal", "Livestock, farm animals, working animals"]
+    },
+    "cow": {
+      "category_type": "coarse_animal_group",
+      "taxonomic_species_capable": false,
+      "vision_labels": ["cow"],
+      "exact_acoustic_labels": ["Cattle, bovinae", "Moo", "Cowbell"],
+      "broad_acoustic_labels": ["Animal", "Livestock, farm animals, working animals"]
+    },
+    "sheep": {
+      "category_type": "coarse_animal_group",
+      "taxonomic_species_capable": false,
+      "vision_labels": ["sheep"],
+      "exact_acoustic_labels": ["Sheep", "Bleat"],
+      "broad_acoustic_labels": ["Animal", "Livestock, farm animals, working animals"]
+    },
+    "elephant": {
+      "category_type": "coarse_animal_group",
+      "taxonomic_species_capable": false,
+      "vision_labels": ["elephant"],
+      "exact_acoustic_labels": [],
+      "broad_acoustic_labels": ["Animal", "Wild animals"],
+      "notes": "YAMNet AudioSet 521 has no Elephant class; only generic Animal / Wild animals can serve as broad context."
+    },
+    "bear": {
+      "category_type": "coarse_animal_group",
+      "taxonomic_species_capable": false,
+      "vision_labels": ["bear"],
+      "exact_acoustic_labels": [],
+      "broad_acoustic_labels": ["Animal", "Wild animals"],
+      "notes": "YAMNet AudioSet 521 has no Bear class; only generic Animal / Wild animals can serve as broad context."
+    },
+    "zebra": {
+      "category_type": "coarse_animal_group",
+      "taxonomic_species_capable": false,
+      "vision_labels": ["zebra"],
+      "exact_acoustic_labels": [],
+      "broad_acoustic_labels": ["Animal", "Wild animals"]
+    },
+    "giraffe": {
+      "category_type": "coarse_animal_group",
+      "taxonomic_species_capable": false,
+      "vision_labels": ["giraffe"],
+      "exact_acoustic_labels": [],
+      "broad_acoustic_labels": ["Animal", "Wild animals"]
+    },
+    "frog": {
+      "category_type": "coarse_animal_group",
+      "taxonomic_species_capable": false,
+      "vision_labels": [],
+      "exact_acoustic_labels": ["Frog", "Croak"],
+      "broad_acoustic_labels": ["Animal", "Wild animals"],
+      "notes": "YOLO11n COCO has no frog class; frog detections come from acoustic evidence unless a custom vision model is added."
+    },
+    "insect": {
+      "category_type": "coarse_animal_group",
+      "taxonomic_species_capable": false,
+      "vision_labels": [],
+      "exact_acoustic_labels": ["Insect", "Cricket", "Mosquito", "Fly, housefly", "Buzz", "Bee, wasp, etc."],
+      "broad_acoustic_labels": ["Animal", "Wild animals"]
+    },
+    "snake": {
+      "category_type": "coarse_animal_group",
+      "taxonomic_species_capable": false,
+      "vision_labels": [],
+      "exact_acoustic_labels": ["Snake", "Rattle"],
+      "broad_acoustic_labels": ["Animal", "Wild animals"]
+    },
+    "person": {
+      "category_type": "human",
+      "taxonomic_species_capable": false,
+      "vision_labels": ["person"],
+      "exact_acoustic_labels": [
+        "Speech",
+        "Child speech, kid speaking",
+        "Conversation",
+        "Narration, monologue",
+        "Shout",
+        "Yell",
+        "Laughter",
+        "Walk, footsteps",
+        "Run",
+        "Cough",
+        "Whispering",
+        "Singing",
+        "Crowd",
+        "Chatter"
+      ],
+      "broad_acoustic_labels": []
+    },
+    "vehicle": {
+      "category_type": "anthropogenic_vehicle",
+      "taxonomic_species_capable": false,
+      "vision_labels": ["car", "bus", "truck", "motorcycle"],
+      "exact_acoustic_labels": [
+        "Vehicle",
+        "Motor vehicle (road)",
+        "Car",
+        "Car passing by",
+        "Vehicle horn, car horn, honking",
+        "Truck",
+        "Air brake",
+        "Bus",
+        "Motorcycle",
+        "Engine",
+        "Idling",
+        "Accelerating, revving, vroom"
+      ],
+      "broad_acoustic_labels": []
+    },
+    "boat": {
+      "category_type": "anthropogenic_vehicle",
+      "taxonomic_species_capable": false,
+      "vision_labels": ["boat"],
+      "exact_acoustic_labels": [
+        "Boat, Water vehicle",
+        "Sailboat, sailing ship",
+        "Rowboat, canoe, kayak",
+        "Motorboat, speedboat",
+        "Ship"
+      ],
+      "broad_acoustic_labels": []
+    },
+    "aircraft": {
+      "category_type": "anthropogenic_vehicle",
+      "taxonomic_species_capable": false,
+      "vision_labels": ["airplane"],
+      "exact_acoustic_labels": [
+        "Aircraft",
+        "Aircraft engine",
+        "Jet engine",
+        "Propeller, airscrew",
+        "Helicopter",
+        "Fixed-wing aircraft, airplane"
+      ],
+      "broad_acoustic_labels": []
+    },
+    "rain": {
+      "category_type": "environmental",
+      "taxonomic_species_capable": false,
+      "vision_labels": [],
+      "exact_acoustic_labels": ["Water", "Rain", "Raindrop", "Rain on surface", "Stream", "Waterfall"],
+      "broad_acoustic_labels": []
+    },
+    "wind": {
+      "category_type": "environmental",
+      "taxonomic_species_capable": false,
+      "vision_labels": [],
+      "exact_acoustic_labels": ["Wind", "Rustling leaves", "Wind noise (microphone)"],
+      "broad_acoustic_labels": []
+    },
+    "chainsaw": {
+      "category_type": "anthropogenic_disturbance",
+      "taxonomic_species_capable": false,
+      "vision_labels": [],
+      "exact_acoustic_labels": ["Chainsaw", "Sawing"],
+      "broad_acoustic_labels": []
+    },
+    "gunshot": {
+      "category_type": "anthropogenic_disturbance",
+      "taxonomic_species_capable": false,
+      "vision_labels": [],
+      "exact_acoustic_labels": ["Gunshot, gunfire", "Machine gun", "Fusillade", "Explosion"],
+      "broad_acoustic_labels": []
+    },
+    "whistle": {
+      "category_type": "acoustic_signal",
+      "taxonomic_species_capable": false,
+      "vision_labels": [],
+      "exact_acoustic_labels": ["Whistle", "Whistling"],
+      "broad_acoustic_labels": []
+    }
+  }
+}

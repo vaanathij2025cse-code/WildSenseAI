@@ -2,7 +2,7 @@
 
 A modular multimodal wildlife intelligence platform foundation built with **Python 3.11+**, **FastAPI**, **React + Vite**, and **SQLite**.
 
-> **Current Phases:** Phase 1 (Foundation), Phase 2 (YOLO11n + OpenCV Computer Vision), and Phase 3A/3B (Acoustic Preprocessing + Pretrained YAMNet TFLite Classifier) are implemented. No multimodal fusion or frontend redesign is included yet.
+> **Current Phases:** Phase 1 (Foundation), Phase 2 (YOLO11n + OpenCV Computer Vision), Phase 3A/3B (Acoustic Preprocessing + Pretrained YAMNet TFLite Classifier), and Phase 4 (Multimodal Evidence Fusion) are implemented. No problem-specific risk scoring or frontend UI redesign is included yet.
 
 ## Project Structure
 
@@ -12,6 +12,7 @@ WildSense-AI/
 │   ├── api/
 │   │   └── routes/
 │   │       ├── audio.py         # GET /api/v1/audio/status, POST /api/v1/audio/analyze
+│   │       ├── fusion.py        # POST /api/v1/fusion/analyze, POST /api/v1/fusion/events
 │   │       ├── health.py        # GET /api/health endpoint
 │   │       └── vision.py        # POST /api/analyze/image, POST /api/analyze/video
 │   ├── core/
@@ -19,9 +20,10 @@ WildSense-AI/
 │   │   ├── database.py          # SQLite connection & health utilities
 │   │   ├── exceptions.py        # Domain error types
 │   │   └── logging_config.py    # Centralized logging setup
-│   ├── decision/                # Future fusion, rules, and alerting
+│   ├── decision/                # Future problem-specific decision/risk rules
 │   ├── engines/
 │   │   ├── acoustic_engine.py   # Acoustic signal baseline & classifier protocol
+│   │   ├── fusion_engine.py     # Multimodal evidence fusion & hierarchy grouping
 │   │   ├── species_adapter.py   # Replaceable vision species adapter
 │   │   ├── tracker.py           # SimpleIOUTracker for video frames
 │   │   ├── yamnet_adapter.py    # Offline Google YAMNet TFLite adapter (ai-edge-litert)
@@ -32,12 +34,16 @@ WildSense-AI/
 │   ├── schemas/
 │   │   ├── audio.py             # AudioMetadata, AcousticFeatures, AudioAnalysisResponse
 │   │   ├── detection.py         # Canonical DetectionEvent Pydantic schema
+│   │   ├── fusion.py            # ObservationContext, FusedObservation, FusionResponse
 │   │   ├── health.py            # HealthResponse & DatabaseHealth schemas
 │   │   └── vision.py            # ImageAnalysisResponse & VideoAnalysisResponse
 │   ├── services/
 │   │   ├── audio_service.py     # Acoustic pipeline orchestration
+│   │   ├── fusion_service.py    # Multimodal upload & event fusion orchestration
 │   │   └── vision_service.py    # Computer vision pipeline orchestration
 │   └── main.py                  # FastAPI app factory & lifespan hooks
+├── configs/
+│   └── label_mapping.json       # Configurable YOLO <-> YAMNet semantic mappings
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
@@ -143,6 +149,14 @@ pytest -v
   ```powershell
   python scripts\run_audio_inference.py --input sample_inputs\audio\bird_chirping.wav --conf 0.20 --top-k 3
   ```
+
+#### Multimodal Fusion Endpoints
+- `POST /api/v1/fusion/analyze` — upload optional `image`, `video`, and/or `audio` along with `ObservationContext` (`session_id`, `sensor_zone`, timezone-aware `capture_timestamp` / `recording_start_timestamp`, coordinates, or `user_confirmed_shared_session`):
+  ```powershell
+  curl.exe -F "image=@sample_inputs/bird_sample.jpg" -F "audio=@sample_inputs/audio/bird_chirping.wav" -F "sensor_zone=wetland-north" -F "capture_timestamp=2026-12-18T06:30:00Z" -F "recording_start_timestamp=2026-12-18T06:30:00Z" http://127.0.0.1:8000/api/v1/fusion/analyze
+  ```
+- `POST /api/v1/fusion/events` — fuse precomputed standardized `DetectionEvent` JSON payloads.
+- Semantic mappings live in [configs/label_mapping.json](file:///C:/Users/Vaanathi/WildSense-AI/configs/label_mapping.json) and can be edited without code changes.
 
 #### Acoustic Modes, Limitations & Integrating a Wildlife Species Classifier
 - **YAMNet (`auto` / `yamnet`):** Runs local Google YAMNet (`models/yamnet/yamnet.tflite`, 521 AudioSet classes, Apache-2.0) on CPU via `ai-edge-litert`. Predictions are timestamped (`0.96 s` window / `0.48 s` hop) with pooled `1024`-D embeddings and measured inference latency. AudioSet labels are general acoustic/environmental categories (`species` remains `null`).
