@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local
+
+# SQLite databases and runtime data
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# Logs and generated CV outputs
+logs/
+outputs/
+*.log
+
+# Frontend / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# Model weights & large datasets (keep directory placeholders)
+models/*
+!models/.gitkeep
+datasets/*
+!datasets/.gitkeep
+sample_inputs/*
+!sample_inputs/.gitkeep
+
+# OS & IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
