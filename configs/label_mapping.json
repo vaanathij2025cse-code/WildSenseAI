@@ -19,7 +19,12 @@
       "pig",
       "goat",
       "rodent",
-      "whale"
+      "whale",
+      "tiger",
+      "felid",
+      "bovid",
+      "deer",
+      "mammal"
     ],
     "Wild animals": [
       "bird",
@@ -31,7 +36,12 @@
       "insect",
       "snake",
       "wild_cat",
-      "wild_canid"
+      "wild_canid",
+      "tiger",
+      "felid",
+      "bovid",
+      "deer",
+      "mammal"
     ],
     "Domestic animals, pets": [
       "dog",
@@ -274,10 +284,45 @@
     "elephant": {
       "category_type": "coarse_animal_group",
       "taxonomic_species_capable": false,
-      "vision_labels": ["elephant"],
+      "vision_labels": ["elephant", "elephantidae family", "asian elephant", "african elephant"],
       "exact_acoustic_labels": [],
       "broad_acoustic_labels": ["Animal", "Wild animals"],
       "notes": "YAMNet AudioSet 521 has no Elephant class; only generic Animal / Wild animals can serve as broad context."
+    },
+    "tiger": {
+      "category_type": "taxonomic_or_coarse_felid",
+      "taxonomic_species_capable": true,
+      "vision_labels": ["tiger"],
+      "exact_acoustic_labels": ["Roaring cats (lions, tigers)", "Roar"],
+      "broad_acoustic_labels": ["Animal", "Wild animals"]
+    },
+    "felid": {
+      "category_type": "coarse_animal_family",
+      "taxonomic_species_capable": false,
+      "vision_labels": ["cat family", "leopard", "jaguar"],
+      "exact_acoustic_labels": ["Roaring cats (lions, tigers)", "Roar"],
+      "broad_acoustic_labels": ["Animal", "Wild animals"]
+    },
+    "bovid": {
+      "category_type": "coarse_animal_family",
+      "taxonomic_species_capable": false,
+      "vision_labels": ["bovidae family"],
+      "exact_acoustic_labels": [],
+      "broad_acoustic_labels": ["Animal", "Wild animals"]
+    },
+    "deer": {
+      "category_type": "coarse_animal_group",
+      "taxonomic_species_capable": false,
+      "vision_labels": ["chital", "cervidae family"],
+      "exact_acoustic_labels": [],
+      "broad_acoustic_labels": ["Animal", "Wild animals"]
+    },
+    "mammal": {
+      "category_type": "coarse_animal_class",
+      "taxonomic_species_capable": false,
+      "vision_labels": ["mammal", "animal"],
+      "exact_acoustic_labels": [],
+      "broad_acoustic_labels": ["Animal", "Wild animals"]
     },
     "bear": {
       "category_type": "coarse_animal_group",

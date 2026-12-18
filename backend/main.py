@@ -13,6 +13,7 @@ from backend.api.routes.audio import router as audio_router
 from backend.api.routes.fusion import router as fusion_router
 from backend.api.routes.health import router as health_router
 from backend.api.routes.vision import router as vision_router
+from backend.api.routes.wildlife import router as wildlife_router
 from backend.core.config import Settings, get_settings
 from backend.core.database import init_database
 from backend.core.logging_config import setup_logging
@@ -69,6 +70,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.include_router(
         fusion_router,
+        prefix=resolved_settings.api_prefix,
+    )
+    app.include_router(
+        wildlife_router,
         prefix=resolved_settings.api_prefix,
     )
 

@@ -2,7 +2,7 @@
 
 A modular multimodal wildlife intelligence platform foundation built with **Python 3.11+**, **FastAPI**, **React + Vite**, and **SQLite**.
 
-> **Current Phases:** Phase 1 (Foundation), Phase 2 (YOLO11n + OpenCV Computer Vision), Phase 3A/3B (Acoustic Preprocessing + Pretrained YAMNet TFLite Classifier), and Phase 4 (Multimodal Evidence Fusion) are implemented. No problem-specific risk scoring or frontend UI redesign is included yet.
+> **Current Phases:** Phase 1 (Foundation), Phase 2 (YOLO11n + OpenCV Computer Vision), Phase 3A/3B (Acoustic Preprocessing + Pretrained YAMNet TFLite Classifier), Phase 4 (Multimodal Evidence Fusion), and Phase 5A (Google SpeciesNet Wildlife Recognition) are implemented. No problem-specific risk scoring or frontend UI redesign is included yet.
 
 ## Project Structure
 
@@ -14,7 +14,8 @@ WildSense-AI/
 │   │       ├── audio.py         # GET /api/v1/audio/status, POST /api/v1/audio/analyze
 │   │       ├── fusion.py        # POST /api/v1/fusion/analyze, POST /api/v1/fusion/events
 │   │       ├── health.py        # GET /api/health endpoint
-│   │       └── vision.py        # POST /api/analyze/image, POST /api/analyze/video
+│   │       ├── vision.py        # POST /api/analyze/image, POST /api/analyze/video
+│   │       └── wildlife.py      # GET /api/v1/wildlife/status, POST /api/v1/wildlife/analyze
 │   ├── core/
 │   │   ├── config.py            # Centralized env-backed Settings
 │   │   ├── database.py          # SQLite connection & health utilities
@@ -25,6 +26,8 @@ WildSense-AI/
 │   │   ├── acoustic_engine.py   # Acoustic signal baseline & classifier protocol
 │   │   ├── fusion_engine.py     # Multimodal evidence fusion & hierarchy grouping
 │   │   ├── species_adapter.py   # Replaceable vision species adapter
+│   │   ├── speciesnet_adapter.py# Offline SpeciesNet worker bridge & taxonomy parser
+│   │   ├── speciesnet_worker.py # Isolated .venv_speciesnet JSON-lines inference worker
 │   │   ├── tracker.py           # SimpleIOUTracker for video frames
 │   │   ├── yamnet_adapter.py    # Offline Google YAMNet TFLite adapter (ai-edge-litert)
 │   │   └── yolo_engine.py       # Offline YOLO11n singleton engine
@@ -36,11 +39,13 @@ WildSense-AI/
 │   │   ├── detection.py         # Canonical DetectionEvent Pydantic schema
 │   │   ├── fusion.py            # ObservationContext, FusedObservation, FusionResponse
 │   │   ├── health.py            # HealthResponse & DatabaseHealth schemas
-│   │   └── vision.py            # ImageAnalysisResponse & VideoAnalysisResponse
+│   │   ├── vision.py            # ImageAnalysisResponse & VideoAnalysisResponse
+│   │   └── wildlife.py          # WildlifeModelStatus & WildlifeAnalysisResponse
 │   ├── services/
 │   │   ├── audio_service.py     # Acoustic pipeline orchestration
 │   │   ├── fusion_service.py    # Multimodal upload & event fusion orchestration
-│   │   └── vision_service.py    # Computer vision pipeline orchestration
+│   │   ├── vision_service.py    # Computer vision pipeline orchestration
+│   │   └── wildlife_service.py  # Standalone SpeciesNet wildlife service
 │   └── main.py                  # FastAPI app factory & lifespan hooks
 ├── configs/
 │   └── label_mapping.json       # Configurable YOLO <-> YAMNet semantic mappings
@@ -149,6 +154,14 @@ pytest -v
   ```powershell
   python scripts\run_audio_inference.py --input sample_inputs\audio\bird_chirping.wav --conf 0.20 --top-k 3
   ```
+
+#### Wildlife Species Recognition Endpoints (Phase 5A: Google SpeciesNet)
+- `GET /api/v1/wildlife/status` — inspect local `models/speciesnet/` assets (`v4.0.3a` + MegaDetector `v5a`) and `.venv_speciesnet` worker availability.
+- `POST /api/v1/wildlife/analyze` — identify wildlife species in an uploaded image with optional `country` (ISO Alpha-3, e.g. `IND`), `admin1_region`, `latitude`, `longitude`, `confidence_threshold`, and `top_k`:
+  ```powershell
+  curl.exe -F "file=@sample_inputs/wildlife/bengal_tiger.jpg" -F "country=IND" http://127.0.0.1:8000/api/v1/wildlife/analyze
+  ```
+- SpeciesNet runs inside an isolated `.venv_speciesnet` environment so `setuptools` and `opencv-python` in `.venv` are never downgraded or overwritten.
 
 #### Multimodal Fusion Endpoints
 - `POST /api/v1/fusion/analyze` — upload optional `image`, `video`, and/or `audio` along with `ObservationContext` (`session_id`, `sensor_zone`, timezone-aware `capture_timestamp` / `recording_start_timestamp`, coordinates, or `user_confirmed_shared_session`):

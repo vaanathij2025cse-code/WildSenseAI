@@ -137,6 +137,18 @@ class Settings(BaseModel):
         default_factory=lambda: _resolve_path("configs/label_mapping.json")
     )
 
+    # Wildlife species recognition defaults (Phase 5A: Google SpeciesNet)
+    speciesnet_enabled: bool = Field(default=True)
+    speciesnet_model_path: Path = Field(
+        default_factory=lambda: _resolve_path("models/speciesnet")
+    )
+    speciesnet_device: str = Field(default="auto")
+    speciesnet_confidence_threshold: float = Field(default=0.20, ge=0.0, le=1.0)
+    speciesnet_top_k: int = Field(default=5, ge=1, le=20)
+    speciesnet_python_path: Path = Field(
+        default_factory=lambda: _resolve_path(".venv_speciesnet/Scripts/python.exe")
+    )
+
     @field_validator("audio_analysis_mode")
     @classmethod
     def validate_audio_analysis_mode(cls, value: str) -> str:
@@ -228,6 +240,18 @@ class Settings(BaseModel):
             "fusion_min_model_score": float(os.getenv("FUSION_MIN_MODEL_SCORE", "0.25")),
             "fusion_label_mapping_path": _resolve_path(
                 os.getenv("FUSION_LABEL_MAPPING_PATH", "configs/label_mapping.json")
+            ),
+            "speciesnet_enabled": _parse_bool(os.getenv("SPECIESNET_ENABLED"), default=True),
+            "speciesnet_model_path": _resolve_path(
+                os.getenv("SPECIESNET_MODEL_PATH", "models/speciesnet")
+            ),
+            "speciesnet_device": os.getenv("SPECIESNET_DEVICE", "auto").strip() or "auto",
+            "speciesnet_confidence_threshold": float(
+                os.getenv("SPECIESNET_CONFIDENCE_THRESHOLD", "0.20")
+            ),
+            "speciesnet_top_k": int(os.getenv("SPECIESNET_TOP_K", "5")),
+            "speciesnet_python_path": _resolve_path(
+                os.getenv("SPECIESNET_PYTHON_PATH", ".venv_speciesnet/Scripts/python.exe")
             ),
         }
         return cls(**kwargs)

@@ -1009,20 +1009,33 @@ class MultimodalFusionEngine:
                     and a_cl.species
                     and v_cl.species.strip().lower() != a_cl.species.strip().lower()
                 ):
-                    matched_visual_indices.add(v_idx)
-                    matched_audio_indices.add(a_idx)
-                    observations.append(
-                        _build_paired_observation(
-                            v_idx,
-                            a_idx,
-                            "conflicting",
-                            spatial_ctx,
-                            notes,
-                            f"Visual species '{v_cl.species}' conflicts with acoustic species "
-                            f"'{a_cl.species}' within the matched observation window.",
-                        )
+                    v_sub = next(
+                        (i.event.metadata.get("subject_id") for i in v_cl.items if i.event.metadata.get("subject_id") is not None),
+                        None,
                     )
-                    break
+                    a_sub = next(
+                        (i.event.metadata.get("subject_id") for i in a_cl.items if i.event.metadata.get("subject_id") is not None),
+                        None,
+                    )
+                    same_subject = (
+                        (v_sub is not None and a_sub is not None and v_sub == a_sub)
+                        or (v_cl.canonical_concept == a_cl.canonical_concept)
+                    )
+                    if same_subject:
+                        matched_visual_indices.add(v_idx)
+                        matched_audio_indices.add(a_idx)
+                        observations.append(
+                            _build_paired_observation(
+                                v_idx,
+                                a_idx,
+                                "conflicting",
+                                spatial_ctx,
+                                notes,
+                                f"Visual species '{v_cl.species}' conflicts with acoustic species "
+                                f"'{a_cl.species}' for the same subject within the matched observation window.",
+                            )
+                        )
+                        break
 
                 if v_cl.canonical_concept == a_cl.canonical_concept:
                     matched_visual_indices.add(v_idx)

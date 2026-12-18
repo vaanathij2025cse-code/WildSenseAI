@@ -35,3 +35,12 @@ WildSense AI is structured as a modular multimodal wildlife intelligence platfor
   - **AudioSet Hierarchy Grouping**: Collapses overlapping hierarchical AudioSet classes (`Animal`, `Wild animals`, `Bird`, `Chirp, tweet`) and overlapping `0.96 s`/`0.48 s` windows into one canonical acoustic observation while preserving raw events in `supporting_evidence`.
   - **Context Honesty**: Enforces timezone-aware `capture_timestamp` / `recording_start_timestamp`, never confuses upload time with capture time, and never assumes independent uploads are simultaneous without matching metadata or `user_confirmed_shared_session=true`.
   - **Embedding Preservation**: Retains `1024`-D YAMNet embeddings separately in `audio_embedding_preserved` without averaging them with visual features.
+
+## Phase 5A Wildlife Species Recognition (Google SpeciesNet)
+
+- **Isolated Runtime (`backend/engines/speciesnet_worker.py`, `.venv_speciesnet`)**:  
+  `speciesnet 5.0.6` pins `setuptools<82` and `yolov5<7.0.12` (which pulls `opencv-python-headless`). To prevent downgrading or colliding with `.venv`, SpeciesNet runs inside an isolated `.venv_speciesnet` Python 3.13 environment as a persistent offline JSON-lines worker (`HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`) loading `models/speciesnet/` once.
+- **Taxonomic Honesty (`backend/engines/speciesnet_adapter.py`)**:  
+  Parses the 7-part SpeciesNet label format (`<uuid>;<class>;<order>;<family>;<genus>;<species>;<common_name>`). Only species-rank classifications populate `DetectionEvent.species`; family/class rollups (e.g., `Bovidae`, `Felidae`, `Elephantidae`) and `blank`/`no cv result` stay marked as non-species or uncertain (`species=None`).
+- **Standalone Wildlife Endpoint (`POST /api/v1/wildlife/analyze`, `GET /api/v1/wildlife/status`)**:  
+  Uses SpeciesNet's bundled MegaDetector v5a + EfficientNet V2 M classifier directly on full images, recovering wildlife missed or misclassified by YOLO11n COCO while emitting standardized `DetectionEvent` objects for Phase 4 fusion.

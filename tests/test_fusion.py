@@ -308,6 +308,7 @@ def test_unrelated_co_occurring_vs_species_conflict() -> None:
         confidence=0.85,
         model_name="species-v1",
         source="v.jpg",
+        metadata={"subject_id": "subject-felid-1"},
     )
     sp_aud = _synth_event(
         modality=Modality.AUDIO,
@@ -316,10 +317,32 @@ def test_unrelated_co_occurring_vs_species_conflict() -> None:
         confidence=0.80,
         model_name="bio-a1",
         source="a.wav",
-        metadata={"start_sec": 0.0, "end_sec": 2.0},
+        metadata={"start_sec": 0.0, "end_sec": 2.0, "subject_id": "subject-felid-1"},
     )
     conflict_res = engine.fuse(FusionRequest(events=[sp_vis, sp_aud], context=ctx))
     assert conflict_res.observations[0].evidence_relationship == "conflicting"
+
+    # Different species in the same location/time WITHOUT shared-subject evidence are co_occurring, not conflicting.
+    deer_vis = _synth_event(
+        modality=Modality.IMAGE,
+        label="deer",
+        species="Axis axis",
+        confidence=0.86,
+        model_name="speciesnet",
+        source="cam.jpg",
+    )
+    peacock_aud = _synth_event(
+        modality=Modality.AUDIO,
+        label="Bird",
+        species="Pavo cristatus",
+        confidence=0.81,
+        model_name="bio-a1",
+        source="mic.wav",
+        metadata={"start_sec": 0.0, "end_sec": 2.0},
+    )
+    diff_sp_res = engine.fuse(FusionRequest(events=[deer_vis, peacock_aud], context=ctx))
+    assert diff_sp_res.observations[0].evidence_relationship == "co_occurring"
+    assert "conflicting" not in diff_sp_res.relationship_counts
 
 
 def test_single_modality_signal_baseline_duplicates_and_low_confidence() -> None:

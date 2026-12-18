@@ -28,6 +28,12 @@ from backend.schemas.vision import (
     TrackSummary,
     VideoAnalysisResponse,
 )
+from backend.schemas.wildlife import (
+    SpeciesCandidate,
+    WildlifeAnalysisResponse,
+    WildlifeDetection,
+    WildlifeModelStatus,
+)
 
 __all__ = [
     "AcousticFeatures",
@@ -53,7 +59,11 @@ __all__ = [
     "RecordingSoundSummary",
     "SoundSummaryItem",
     "SpatialContext",
+    "SpeciesCandidate",
     "TimeInterval",
     "TrackSummary",
     "VideoAnalysisResponse",
+    "WildlifeAnalysisResponse",
+    "WildlifeDetection",
+    "WildlifeModelStatus",
 ]
