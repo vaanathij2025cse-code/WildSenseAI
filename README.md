@@ -192,3 +192,20 @@ pytest -v
 - `POST /api/v1/analytics/anomaly/train` & `POST /api/v1/analytics/anomaly/detect` — separate `IsolationForest` baseline fitting (`joblib` persistence, explicit `insufficient_baseline` & `demonstration_only` safety flags) and outlier scoring.
 - `POST /api/v1/analytics/cluster` — high-dimensional cosine `DBSCAN` clustering paired with a strictly separate `2D PCA` visualization projection.
 - `POST /api/v1/analytics/biodiversity` — observed species richness, Shannon $H'$, Gini-Simpson $(1 - D)$, and spatio-temporal activity summaries over deduplicated species-level records (excluding unknowns, higher taxa, coarse labels, and repeated audio windows).
+
+#### Persistent Observations, Decision Rules, Alerts & Dashboard (Phase 6B)
+- **Persist Pipeline Outputs:** Pass `save_result=true` (with optional `sensor_zone` and `session_id`) to `/api/analyze/image`, `/api/analyze/video`, `/api/v1/wildlife/analyze`, `/api/v1/audio/analyze`, `/api/v1/birdnet/analyze`, or `/api/v1/fusion/analyze`.
+- **Observations & Verification:** `GET/POST /api/v1/observations`, `GET /api/v1/observations/export?format=csv|json`, `GET/DELETE /api/v1/observations/{observation_id}`, `PATCH /api/v1/observations/{observation_id}/verify` (stores corrections and review history separately without altering original model predictions).
+- **Rules & Alerts:** `GET /api/v1/rules`, `POST /api/v1/rules/evaluate`, `PATCH /api/v1/rules/{rule_id}`, `GET /api/v1/alerts`, `GET /api/v1/alerts/{alert_id}`, `PATCH /api/v1/alerts/{alert_id}/status`. Rules live in [configs/decision_rules.json](file:///C:/Users/Vaanathi/WildSense-AI/configs/decision_rules.json); speculative high-risk rules ship disabled by default.
+- **Dashboard Summary:** `GET /api/v1/dashboard/summary` aggregates SQLite observations, alerts, and disk model readiness without triggering inference.
+
+### 5. Frontend Dashboard (Phase 7)
+- **Pages (`/`, `/analyze`, `/wildlife`, `/acoustic`, `/biodiversity`, `/anomalies`, `/observations`, `/alerts`, `/settings`):** Modular React + Vite + Tailwind CSS + Recharts + Lucide UI connected cleanly to all FastAPI endpoints via [frontend/src/services/apiClient.ts](file:///C:/Users/Vaanathi/WildSense-AI/frontend/src/services/apiClient.ts).
+- **Hackathon Adaptability:** Toggle enabled routes, labels, default monitoring profiles, confidence thresholds, and feature flags from [frontend/src/config/appConfig.ts](file:///C:/Users/Vaanathi/WildSense-AI/frontend/src/config/appConfig.ts) without rewriting page logic.
+- **Offline Assets:** Uses system typography, bundled Lucide SVG icons, client-side Web Audio waveform decoding, and local licensed sample media served via `/api/v1/media/samples/*` and `/api/v1/media/outputs/*` (zero external CDNs).
+
+### 6. One-Click Startup, Offline Verification & Backup (Phase 8)
+- **One-Click Local Startup:** Double-click or run `start_wildsense.bat` to verify all models/environments (`scripts/check_environment.ps1`), launch FastAPI serving both the API and built `frontend/dist` SPA on `http://127.0.0.1:8000`, and open the UI cleanly. Run `stop_wildsense.bat` to stop only tracked WildSense processes.
+- **Offline Verification:** Run `.\.venv\Scripts\python.exe scripts\check_offline_readiness.py --verify-inference` for a complete PASS/FAIL report across all 5 models, environments, configs, SQLite, and offline CPU inference.
+- **Project Backup:** Run `powershell -ExecutionPolicy Bypass -File scripts\backup_project.ps1` to snapshot source, `frontend/dist`, `frontend/package-lock.json`, models, configs, `pip freeze` locks, and a consistent SQLite online backup (secrets excluded).
+- **Guides:** See [docs/DEMO_GUIDE.md](file:///C:/Users/Vaanathi/WildSense-AI/docs/DEMO_GUIDE.md), [docs/HACKATHON_ADAPTATION.md](file:///C:/Users/Vaanathi/WildSense-AI/docs/HACKATHON_ADAPTATION.md), and [docs/MODEL_INVENTORY.md](file:///C:/Users/Vaanathi/WildSense-AI/docs/MODEL_INVENTORY.md).
