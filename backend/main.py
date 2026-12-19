@@ -22,6 +22,7 @@ from backend.api.routes.fusion import router as fusion_router
 from backend.api.routes.health import router as health_router
 from backend.api.routes.media import router as media_router
 from backend.api.routes.observations import router as observations_router
+from backend.api.routes.research import router as research_router
 from backend.api.routes.rules import router as rules_router
 from backend.api.routes.vision import router as vision_router
 from backend.api.routes.wildlife import router as wildlife_router
@@ -117,6 +118,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.include_router(
         discovery_router,
+        prefix=resolved_settings.api_prefix,
+    )
+    app.include_router(
+        research_router,
         prefix=resolved_settings.api_prefix,
     )
     app.include_router(

@@ -12,6 +12,7 @@ import { BiodiversityPage } from "./pages/BiodiversityPage";
 import { AnomaliesPage } from "./pages/AnomaliesPage";
 import { ObservationsPage } from "./pages/ObservationsPage";
 import { AlertsPage } from "./pages/AlertsPage";
+import { ResearchLabPage } from "./pages/ResearchLabPage";
 import { SettingsPage } from "./pages/SettingsPage";
 
 const PAGE_ELEMENTS = {
@@ -24,6 +25,7 @@ const PAGE_ELEMENTS = {
   anomalies: <AnomaliesPage />,
   observations: <ObservationsPage />,
   alerts: <AlertsPage />,
+  research: <ResearchLabPage />,
   settings: <SettingsPage />,
 };
 

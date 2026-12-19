@@ -202,6 +202,17 @@ class Settings(BaseModel):
     discovery_require_reference_for_novelty: bool = Field(default=True)
     discovery_require_reference_for_known: bool = Field(default=False)
 
+    # Adaption AI & Scientific Investigation Copilot defaults (Phase 4)
+    adaption_api_key: str | None = Field(default=None, repr=False)
+    adaption_api_base_url: str = Field(default="https://api.prod.adaptionlabs.ai")
+    adaption_dataset_dir: Path = Field(
+        default_factory=lambda: _resolve_path("datasets/adaption_reasoning")
+    )
+    adaption_evaluation_path: Path = Field(
+        default_factory=lambda: _resolve_path("evaluation/results/adaption_evaluation.json")
+    )
+    adaption_timeout_sec: float = Field(default=60.0, gt=0.0, le=600.0)
+
     @field_validator("audio_analysis_mode")
     @classmethod
     def validate_audio_analysis_mode(cls, value: str) -> str:
@@ -384,6 +395,20 @@ class Settings(BaseModel):
             "discovery_require_reference_for_known": _parse_bool(
                 os.getenv("DISCOVERY_REQUIRE_REFERENCE_FOR_KNOWN"), default=False
             ),
+            "adaption_api_key": (os.getenv("ADAPTION_API_KEY") or "").strip() or None,
+            "adaption_api_base_url": (
+                os.getenv("ADAPTION_API_BASE_URL", "https://api.prod.adaptionlabs.ai")
+                .strip()
+                .rstrip("/")
+                or "https://api.prod.adaptionlabs.ai"
+            ),
+            "adaption_dataset_dir": _resolve_path(
+                os.getenv("ADAPTION_DATASET_DIR", "datasets/adaption_reasoning")
+            ),
+            "adaption_evaluation_path": _resolve_path(
+                os.getenv("ADAPTION_EVALUATION_PATH", "evaluation/results/adaption_evaluation.json")
+            ),
+            "adaption_timeout_sec": float(os.getenv("ADAPTION_TIMEOUT_SEC", "60.0")),
         }
         return cls(**kwargs)
 

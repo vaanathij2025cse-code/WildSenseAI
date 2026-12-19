@@ -1,5 +1,7 @@
 import { AnalysisMode, appConfig } from "../config/appConfig";
 import type {
+  AdaptionEvaluationResponse,
+  AdaptionStatusResponse,
   AcousticModelStatus,
   AlertRecord,
   AnalyticsStatus,
@@ -26,7 +28,9 @@ import type {
   PaginatedObservationsResponse,
   PersistentObservation,
   ReferenceBuildResponse,
+  ResearchStatusResponse,
   SampleMediaItem,
+  ScientificExplanationResponse,
   SimilarityResult,
   VideoAnalysisResponse,
   WildlifeAnalysisResponse,
@@ -580,6 +584,27 @@ export const apiClient = {
     request<DiscoveryAnalysisResponse>("/api/v1/discovery/analyze", {
       method: "POST",
       body: JSON.stringify(payload),
+      signal,
+    }),
+
+  // Scientific Investigation Copilot & Adaption Research Lab (Phase 4)
+  fetchResearchStatus: (signal?: AbortSignal) =>
+    request<ResearchStatusResponse>("/api/v1/research/status", { signal }),
+  fetchAdaptionStatus: (signal?: AbortSignal) =>
+    request<AdaptionStatusResponse>("/api/v1/research/adaption/status", { signal }),
+  fetchResearchEvaluation: (signal?: AbortSignal) =>
+    request<AdaptionEvaluationResponse>("/api/v1/research/evaluation", { signal }),
+  explainDiscovery: (
+    discoveryResult: DiscoveryAnalysisResponse,
+    topKExamples = 3,
+    signal?: AbortSignal
+  ) =>
+    request<ScientificExplanationResponse>("/api/v1/research/explain", {
+      method: "POST",
+      body: JSON.stringify({
+        discovery_result: discoveryResult,
+        top_k_examples: topKExamples,
+      }),
       signal,
     }),
 };

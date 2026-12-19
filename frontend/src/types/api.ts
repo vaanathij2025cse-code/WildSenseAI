@@ -862,3 +862,140 @@ export interface DiscoveryAnalysisResponse {
   };
   warnings: string[];
 }
+
+export type AdaptionIntegrationState =
+  | "not_configured"
+  | "dataset_prepared"
+  | "awaiting_approval"
+  | "job_running"
+  | "artifact_available"
+  | "integration_verified"
+  | "failed";
+
+export interface AdaptionStatusResponse {
+  integration_state: AdaptionIntegrationState;
+  credentials_configured: boolean;
+  api_base_url: string;
+  official_docs_url: string;
+  dataset_prepared: boolean;
+  dev_dataset_path?: string | null;
+  adaption_upload_path?: string | null;
+  eval_dataset_path?: string | null;
+  original_record_count: number;
+  eval_record_count: number;
+  real_record_count: number;
+  synthetic_record_count: number;
+  adaption_dataset_id?: string | null;
+  adaption_run_id?: string | null;
+  actual_operation?: string | null;
+  job_status?: string | null;
+  estimated_credits?: number | null;
+  actual_credits_consumed?: number | null;
+  adapted_record_count: number;
+  artifact_sha256?: string | null;
+  artifact_validation?: {
+    dataset_id?: string | null;
+    run_id?: string | null;
+    operation?: string | null;
+    input_record_count: number;
+    output_record_count: number;
+    accepted_record_count: number;
+    rejected_record_count: number;
+    synthetic_record_count: number;
+    rejection_reasons: Record<string, number>;
+    job_status?: string | null;
+    credits_consumed?: number | null;
+    exported_file_sha256?: string | null;
+  } | null;
+  approval_required_for_execution: boolean;
+  manual_dashboard_instructions: string[];
+  notes: string[];
+}
+
+export interface ResearchStatusResponse {
+  service_name: string;
+  active_reasoning_source: "local_baseline" | "adaption_enhanced_retrieval";
+  adaption_state: AdaptionIntegrationState;
+  offline_capable: boolean;
+  dev_corpus_records: number;
+  adapted_corpus_records: number;
+  eval_corpus_records: number;
+  dataset_validation?: {
+    valid: boolean;
+    dev_count: number;
+    eval_count: number;
+    dev_real_count: number;
+    dev_synthetic_count: number;
+    eval_real_count: number;
+    eval_synthetic_count: number;
+    scenario_groups_covered: string[];
+    exact_duplicates_removed: number;
+    near_duplicate_warnings: string[];
+    leakage_checks: Record<string, unknown>;
+    adaption_upload_sha256?: string | null;
+  } | null;
+  evaluation_available: boolean;
+  sample_examples: Array<{
+    record_id: string;
+    scenario_group: string;
+    synthetic_status: string;
+    decision_category: DecisionCategory;
+    evidence_summary: string;
+    recommended_investigation: string;
+  }>;
+  known_limitations: string[];
+}
+
+export interface ScientificExplanationResponse {
+  explanation_id: string;
+  observation_id: string;
+  preserved_decision_category: DecisionCategory;
+  supported_taxonomic_rank: string;
+  reasoning_source: "local_baseline" | "adaption_enhanced_retrieval";
+  evidence_summary: string;
+  supporting_evidence: string[];
+  contradicting_evidence: string[];
+  uncertainty_reasons: string[];
+  contradiction_analysis: string;
+  recommended_investigation: string;
+  expert_review_guidance: string[];
+  scientific_limitations: string[];
+  contributing_artifacts: Array<{
+    record_id: string;
+    scenario_group: string;
+    synthetic_status: string;
+    decision_category: DecisionCategory;
+    similarity_score: number;
+    source: "local_dev_corpus" | "adaption_optimized_artifact";
+  }>;
+  provenance: Record<string, unknown>;
+  generated_at: string;
+}
+
+export interface ReasoningEvaluatorMetrics {
+  status: "evaluated" | "not_evaluated";
+  denominator: number;
+  reason?: string | null;
+  structured_output_validity_rate?: number | null;
+  category_consistency_rate?: number | null;
+  evidence_grounding_rate?: number | null;
+  unsupported_claim_rate?: number | null;
+  contradiction_handling_rate?: number | null;
+  uncertainty_completeness_rate?: number | null;
+  investigation_relevance_rate?: number | null;
+  retrieval_coverage_rate?: number | null;
+  duplicate_rate?: number | null;
+}
+
+export interface AdaptionEvaluationResponse {
+  evaluated_at: string;
+  eval_dataset_path?: string | null;
+  eval_dataset_sha256?: string | null;
+  eval_denominator: number;
+  baseline_metrics: ReasoningEvaluatorMetrics;
+  adaption_enhanced_metrics: ReasoningEvaluatorMetrics;
+  leakage_verified: boolean;
+  human_review_rubric: string[];
+  scientific_limitations: string[];
+  report_path?: string | null;
+}

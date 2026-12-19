@@ -14,7 +14,7 @@
 | 2.3 Self-supervised learning | backend/engines/embedding_engine.py | Gap | Demonstrate self-supervised representations on unlabelled data | Trace training objective and evaluate held-out retrieval | +representation-card.md |
 | 2.4 Open-set recognition | backend/engines/open_set_engine.py, backend/services/discovery_service.py, backend/api/routes/discovery.py | Partial | Verified visual embeddings & independent acoustic species holdouts | Withhold species, verify 4-way abstention and reference isolation | test_open_set.py, test_discovery_api.py, evaluation/results/open_set_evaluation.json |
 | 2.5 Unsupervised clustering | backend/engines/clustering_engine.py | Present | Extend acoustic coverage per D3 | Recover repeated groups and isolate outliers | test_analytics.py |
-| 2.6 Explainable AI | backend/engines/fusion_engine.py, backend/engines/decision_engine.py | Partial | Trace predictions through review per F3 | Reconstruct an explanation from source events | test_fusion.py, +trace.json |
+| 2.6 Explainable AI | backend/engines/fusion_engine.py, backend/engines/decision_engine.py, backend/services/scientific_reasoning_service.py | Partial | Execute Adaption optimization job & human review rubric | Ground explanations in BioNovel outputs without overriding decisions | test_fusion.py, test_scientific_reasoning.py, evaluation/results/adaption_evaluation.json |
 
 ## Dataset environment (§3)
 
@@ -58,7 +58,7 @@ Phase 2B imported 69 eligible records from the [source register](DATASET_SOURCES
 | F1 Distribution and unusual ecology | backend/services/biodiversity_service.py, backend/engines/anomaly_engine.py | Partial | Site and season baselines for ecological deviations | Compare observed richness by zone and flag a planted shift | test_analytics.py, +shift.csv |
 | F2 Habitat and environmental evaluation | backend/engines/birdnet_adapter.py | Partial | Apply habitat and measured conditions beyond seasonal priors | Vary habitat alone and inspect rationale with missing-data control | +habitat.json |
 | F3 Scores and evidence explanations | backend/engines/fusion_engine.py, backend/engines/decision_engine.py | Partial | Calibrate scores and connect reasons to original media | Trace scores, conflicts and rule triggers to events | test_fusion.py, +trace.json |
-| F4 Scientific investigation priorities | configs/decision_rules.json, backend/services/alert_service.py | Partial | Rank unfamiliar observations by scientific value | Review a mixed queue and justify each rank against noise controls | test_persistence_decision.py, +queue.csv |
+| F4 Scientific investigation priorities | configs/decision_rules.json, backend/services/alert_service.py, backend/services/scientific_reasoning_service.py | Partial | Execute Adaption dataset optimization & rank mixed queue | Review explanations and verify evidence grounding | test_persistence_decision.py, test_scientific_reasoning.py, evaluation/results/adaption_evaluation.json |
 
 ## Interactive dashboard (§5)
 
@@ -82,5 +82,5 @@ Use independent labelled references and disjoint recording sessions for evaluati
 | 6.3 Multimodal integration | tests/test_fusion.py | Unmeasured | Paired benchmark | Compare joint, single, mismatched and missing-source results | +ablation.csv |
 | 6.4 Noise resilience and uncertainty | tests/test_audio.py, tests/test_fusion.py | Unmeasured | Controlled degradation and calibration | Plot accuracy and abstention against signal quality | +robustness.csv |
 | 6.5 Biological clustering quality | tests/test_analytics.py | Unmeasured | Independent expert groups | Compare assignments with expert labels using adjusted Rand index and report outlier rate | +clusters.csv |
-| 6.6 Explainability and scientific reasoning | backend/engines/decision_engine.py | Unmeasured | Reviewer assessment | Have reviewers check rationale against media and ecological evidence | +review.md |
+| 6.6 Explainability and scientific reasoning | backend/engines/decision_engine.py, backend/services/scientific_reasoning_service.py | Partial | Execute real Adaption comparison & independent reviewer assessment | Measure schema validity, grounding, contradiction & uncertainty coverage | test_scientific_reasoning.py, evaluation/results/adaption_evaluation.json |
 | 6.7 Functionality and innovation | backend/main.py, frontend/src/App.tsx | Unmeasured | Reproducible integrated comparison | Replay a complete discovery case and document improvements over known-only classification | +demo.md |

@@ -115,8 +115,17 @@ Review the acquisition guide before downloading or replacing a catalogue. Histor
 - `POST /api/v1/discovery/analyze` (and `POST /api/v1/discovery/analyze/media`) — classify observations into `known_species`, `potentially_unfamiliar_biology`, `environmental_noise`, or `ambiguous` with full supporting/contradicting evidence, uncertainty reasons, and investigation guidance.
 - `POST /api/v1/discovery/evaluate` — evaluate the open-set engine on `calibration` or `test` splits and write `evaluation/results/open_set_evaluation.json`. See [OPEN_SET_METHODOLOGY.md](docs/OPEN_SET_METHODOLOGY.md) and [BIONOVEL_IMPLEMENTATION.md](docs/BIONOVEL_IMPLEMENTATION.md).
 
+### Scientific Investigation Copilot & Adaption AI Integration (Phase 4)
+- `GET /api/v1/research/status`, `GET /api/v1/research/adaption/status`, `POST /api/v1/research/explain`, `GET /api/v1/research/evaluation` — retrieval-grounded Scientific Investigation Copilot (`local_baseline` offline fallback or `adaption_enhanced_retrieval` over validated Adaption-optimized artifacts).
+- **Dataset & Credit-Safe Pipeline:**
+  ```powershell
+  .\.venv\Scripts\python.exe scripts/prepare_adaption_dataset.py
+  .\.venv\Scripts\python.exe scripts/run_adaption_pipeline.py --mode dry-run
+  ```
+- See [ADAPTION_INTEGRATION.md](docs/ADAPTION_INTEGRATION.md) and [SCIENTIFIC_REASONING_METHODOLOGY.md](docs/SCIENTIFIC_REASONING_METHODOLOGY.md). Credit-consuming Adaption operations remain gated behind explicit user approval.
+
 ## Frontend dashboard
-- **Pages (`/`, `/datasets`, `/analyze`, `/wildlife`, `/acoustic`, `/biodiversity`, `/anomalies`, `/observations`, `/alerts`, `/settings`):** Modular React + Vite + Tailwind CSS + Recharts + Lucide UI connected to FastAPI via [frontend/src/services/apiClient.ts](frontend/src/services/apiClient.ts).
+- **Pages (`/`, `/datasets`, `/analyze`, `/wildlife`, `/acoustic`, `/biodiversity`, `/anomalies`, `/observations`, `/alerts`, `/research`, `/settings`):** Modular React + Vite + Tailwind CSS + Recharts + Lucide UI connected to FastAPI via [frontend/src/services/apiClient.ts](frontend/src/services/apiClient.ts).
 - **Hackathon Adaptability:** Toggle enabled routes, labels, default monitoring profiles, confidence thresholds, and feature flags from [frontend/src/config/appConfig.ts](frontend/src/config/appConfig.ts) without rewriting page logic.
 - **Offline Assets:** Uses system typography, bundled Lucide SVG icons, client-side Web Audio waveform decoding, and local licensed sample media served via `/api/v1/media/samples/*` and `/api/v1/media/outputs/*` (zero external CDNs).
 

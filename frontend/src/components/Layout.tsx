@@ -9,6 +9,7 @@ import {
   ChevronRight,
   Database,
   Files,
+  FlaskConical,
   LayoutDashboard,
   Menu,
   Radar,
@@ -31,6 +32,7 @@ const PAGE_ICONS: Record<PageKey, React.ComponentType<{ className?: string }>> =
   anomalies: Radar,
   observations: Database,
   alerts: BellRing,
+  research: FlaskConical,
   settings: Settings,
 };
 

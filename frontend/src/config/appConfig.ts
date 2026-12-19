@@ -10,6 +10,7 @@ export type PageKey =
   | "anomalies"
   | "observations"
   | "alerts"
+  | "research"
   | "settings";
 
 export interface NavItemConfig {
@@ -157,6 +158,14 @@ export const appConfig: AppConfig = {
       label: "Alerts & Verification",
       shortLabel: "Alerts",
       description: "Decision rule alerts & human-in-the-loop review",
+      enabled: true,
+    },
+    {
+      key: "research",
+      path: "/research",
+      label: "Research Lab",
+      shortLabel: "Research",
+      description: "Adaption AI optimization status, reasoning corpus & copilot evaluation",
       enabled: true,
     },
     {
