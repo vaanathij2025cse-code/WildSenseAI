@@ -64,3 +64,12 @@ WildSense AI is structured as a modular multimodal wildlife intelligence platfor
   Provides cosine similarity retrieval over historical embeddings, persisted `scikit-learn` `IsolationForest` baselines (with strict `ANALYTICS_MIN_ANOMALY_SAMPLES` enforcement and `demonstration_only` flagging), and high-D cosine `DBSCAN` clustering paired with a strictly separate `2D PCA` visualization projection.
 - **Ecological Biodiversity Analytics (`backend/services/biodiversity_service.py`)**:  
   Computes observed species richness, Shannon $H'$, and Gini-Simpson $(1 - D)$ exclusively over deduplicated binomial species records (excluding unknowns, higher taxa, coarse labels, and repeated acoustic windows), exposed via `/api/v1/analytics/*`.
+
+## Phase 6B Persistence, Declarative Decision Engine & Human Verification
+
+- **Transactional SQLite Schema (`backend/core/database.py`, `backend/repositories/`)**:  
+  Stores `sensor_zones`, `analysis_sessions`, `media_assets` (disk paths/checksums, never BLOBs), `detection_events`, `observations`, `species_candidates`, append-only `verification_records`, `analytics_runs`, `alerts`, and `acoustic_embeddings` with foreign keys and query indexes. Raw model taxonomy columns (`model_species`, `model_common_name`, `model_taxon_rank`) are immutable once saved; human reviews write separate `corrected_*` columns and audit history rows.
+- **Deduplication Without Cross-Session Merging**:  
+  Duplicate observations in the same session or re-submitted identical requests deduplicate via `dedup_key`, while distinct capture sessions containing identical media files remain separate. Subsequent fusion of stored detections supersedes unverified standalone observation rows cleanly so dashboard counts never double-count.
+- **Declarative Safe Decision Engine (`backend/engines/decision_engine.py`, `configs/decision_rules.json`)**:  
+  Evaluates validated JSON rules with nested `AND`/`OR` groups (no `eval`/`exec`) across HWI, biodiversity, acoustic disturbance/anomaly, and multimodal profiles, feeding `AlertService` cooldown suppression and status lifecycle (`open` → `acknowledged` → `resolved`/`dismissed`).

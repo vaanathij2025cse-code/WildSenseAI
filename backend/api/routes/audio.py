@@ -12,6 +12,7 @@ from backend.core.config import Settings, get_settings
 from backend.core.exceptions import InferenceError, InvalidMediaError, ModelNotFoundError
 from backend.schemas.audio import AcousticModelStatus, AudioAnalysisResponse
 from backend.services.audio_service import AudioService
+from backend.services.observation_service import ObservationService
 
 logger = logging.getLogger("wildsense.api.audio")
 
@@ -113,13 +114,25 @@ async def analyze_audio(
         str | None,
         Form(description="Optional source identifier override (defaults to filename)."),
     ] = None,
+    save_result: Annotated[
+        bool,
+        Form(description="Persist acoustic observations and 1024-D YAMNet embeddings to SQLite."),
+    ] = False,
+    sensor_zone: Annotated[
+        str | None,
+        Form(description="Optional sensor zone identifier when persisting results."),
+    ] = None,
+    session_id: Annotated[
+        str | None,
+        Form(description="Optional session ID when persisting results."),
+    ] = None,
     service: AudioService = Depends(get_audio_service),
 ) -> AudioAnalysisResponse:
     """Analyze an uploaded audio clip and return metadata, features, segments, and predictions."""
     filename = file.filename or "upload.wav"
     try:
         payload = await file.read()
-        return service.analyze_audio_bytes(
+        result = service.analyze_audio_bytes(
             payload,
             filename=filename,
             source=source,
@@ -135,6 +148,20 @@ async def analyze_audio(
             recording_date=recording_date,
             apply_geo_filter=apply_geo_filter,
         )
+        if save_result:
+            ObservationService(service.settings).persist_pipeline_outputs(
+                source_pipeline="audio",
+                events=result.predictions,
+                session_id=session_id,
+                sensor_zone=sensor_zone,
+                latitude=latitude,
+                longitude=longitude,
+                media_files=[(filename, "audio", payload, None)],
+                mean_embedding=result.recording_summary.mean_embedding,
+                embedding_source=result.source,
+                embedding_labels=[s.label for s in result.recording_summary.top_sounds[:10]],
+            )
+        return result
     except (InvalidMediaError, ModelNotFoundError, InferenceError) as exc:
         logger.warning("Audio analysis error for '%s': %s", filename, exc)
         _raise_http_for_audio_error(exc)

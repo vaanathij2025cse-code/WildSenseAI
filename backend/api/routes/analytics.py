@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 
 from backend.core.config import Settings, get_settings
 from backend.core.exceptions import InferenceError, InvalidMediaError, WildSenseError
@@ -15,6 +15,7 @@ from backend.schemas.analytics import (
     BiodiversitySummary,
     ClusterRequest,
     ClusterResult,
+    EmbeddingRecord,
     SimilarityRequest,
     SimilarityResult,
 )
@@ -47,6 +48,40 @@ def analytics_status(
 ) -> AnalyticsStatus:
     """Return Phase 6A analytics library versions, stored embedding counts, and persisted baselines."""
     return service.get_status()
+
+
+@router.get(
+    "/embeddings",
+    response_model=list[EmbeddingRecord],
+    summary="List stored L2-normalized acoustic embeddings from SQLite",
+)
+def list_stored_embeddings(
+    model_name: str | None = Query(default=None),
+    sensor_zone: str | None = Query(default=None),
+    level: str | None = Query(default=None),
+    limit: int = Query(default=200, ge=1, le=2000),
+    service: AnalyticsService = Depends(get_analytics_service),
+) -> list[EmbeddingRecord]:
+    """List persisted acoustic embeddings with optional model, zone, and level filters."""
+    return service.embedding_engine.list_embeddings(
+        model_name=model_name, sensor_zone=sensor_zone, level=level, limit=limit
+    )
+
+
+@router.post(
+    "/embeddings",
+    response_model=list[EmbeddingRecord],
+    summary="Validate, L2-normalize, and persist acoustic embeddings into SQLite",
+)
+def store_embeddings(
+    records: list[EmbeddingRecord],
+    service: AnalyticsService = Depends(get_analytics_service),
+) -> list[EmbeddingRecord]:
+    """Validate and persist one or more embedding records into SQLite."""
+    try:
+        return service.store_embeddings(records)
+    except (InvalidMediaError, InferenceError, WildSenseError) as exc:
+        _raise_http_for_analytics_error(exc)
 
 
 @router.post(

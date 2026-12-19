@@ -11,6 +11,7 @@ from backend.core.config import Settings, get_settings
 from backend.core.exceptions import InferenceError, InvalidMediaError, ModelNotFoundError
 from backend.schemas.audio import BirdNetAnalysisResponse, BirdNetModelStatus
 from backend.services.birdnet_service import BirdNetService
+from backend.services.observation_service import ObservationService
 
 router = APIRouter(prefix="/v1/birdnet", tags=["Avian Acoustic Recognition"])
 
@@ -86,13 +87,25 @@ async def analyze_bird_audio(
         str | None,
         Form(description="Optional source identifier override (defaults to uploaded filename)."),
     ] = None,
+    save_result: Annotated[
+        bool,
+        Form(description="Persist BirdNET species detections and evaluate decision rules in SQLite."),
+    ] = False,
+    sensor_zone: Annotated[
+        str | None,
+        Form(description="Optional sensor zone identifier when persisting results."),
+    ] = None,
+    session_id: Annotated[
+        str | None,
+        Form(description="Optional session ID when persisting results."),
+    ] = None,
     service: BirdNetService = Depends(get_birdnet_service),
 ) -> BirdNetAnalysisResponse:
     """Identify bird vocalizations across 3.0s windows at 48 kHz using offline BirdNET V2.4."""
     filename = file.filename or "upload.wav"
     try:
         payload = await file.read()
-        return service.analyze_audio_bytes(
+        result = service.analyze_audio_bytes(
             payload,
             filename=filename,
             source=source,
@@ -105,5 +118,16 @@ async def analyze_bird_audio(
             apply_geo_filter=apply_geo_filter,
             include_non_species=include_non_species,
         )
+        if save_result:
+            ObservationService(service.settings).persist_pipeline_outputs(
+                source_pipeline="birdnet",
+                events=result.detection_events,
+                session_id=session_id,
+                sensor_zone=sensor_zone,
+                latitude=latitude,
+                longitude=longitude,
+                media_files=[(filename, "audio", payload, None)],
+            )
+        return result
     except (InvalidMediaError, ModelNotFoundError, InferenceError) as exc:
         _raise_http_for_birdnet_error(exc)

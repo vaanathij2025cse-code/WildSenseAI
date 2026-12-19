@@ -1,0 +1,651 @@
+export type Modality = "image" | "video" | "audio" | "thermal" | "sensor" | "text" | "multimodal";
+
+export interface BoundingBox {
+  x_min: number;
+  y_min: number;
+  x_max: number;
+  y_max: number;
+  label?: string | null;
+  confidence?: number | null;
+  normalized: boolean;
+}
+
+export interface Location {
+  latitude?: number | null;
+  longitude?: number | null;
+  altitude_m?: number | null;
+  site_id?: string | null;
+  zone?: string | null;
+  description?: string | null;
+}
+
+export interface DetectionEvent {
+  event_id: string;
+  modality: Modality | string;
+  label: string;
+  species?: string | null;
+  confidence: number;
+  timestamp: string;
+  source: string;
+  location?: Location | null;
+  count?: number | null;
+  bounding_boxes: BoundingBox[];
+  model_name: string;
+  metadata: Record<string, unknown>;
+}
+
+export interface HealthResponse {
+  status: string;
+  app_name: string;
+  version: string;
+  environment: string;
+  timestamp: string;
+  database: {
+    status: string;
+    path: string;
+    detail?: string | null;
+  };
+}
+
+export interface ImageAnalysisResponse {
+  modality: string;
+  source: string;
+  model_name: string;
+  device: string;
+  confidence_threshold: number;
+  image_dimensions: { width: number; height: number };
+  total_count: number;
+  counts_by_label: Record<string, number>;
+  annotated_image_path?: string | null;
+  species_adapter?: string;
+  detections: DetectionEvent[];
+}
+
+export interface VideoAnalysisResponse {
+  modality: string;
+  source: string;
+  model_name: string;
+  device: string;
+  confidence_threshold: number;
+  fps: number;
+  frame_stride: number;
+  total_frames_in_video: number;
+  frames_processed: number;
+  unique_track_count: number;
+  total_detections_across_frames: number;
+  counts_by_label: Record<string, number>;
+  tracks: Array<{
+    track_id: number;
+    label: string;
+    species?: string | null;
+    max_confidence: number;
+    avg_confidence: number;
+    first_frame: number;
+    last_frame: number;
+    frame_hits: number;
+  }>;
+  annotated_video_path?: string | null;
+  species_adapter?: string;
+  detections: DetectionEvent[];
+}
+
+export interface SpeciesCandidate {
+  raw_classification: string;
+  label: string;
+  common_name?: string | null;
+  scientific_name?: string | null;
+  taxon_rank: string;
+  confidence: number;
+}
+
+export interface WildlifeDetection {
+  detection_index: number;
+  detector_category: string;
+  detector_confidence: number;
+  bbox: BoundingBox;
+  classification_label: string;
+  common_name?: string | null;
+  scientific_name?: string | null;
+  taxon_rank: string;
+  classification_confidence?: number | null;
+  is_uncertain_or_unknown: boolean;
+  top_k_candidates: SpeciesCandidate[];
+  prediction_source?: string | null;
+  raw_classification?: string | null;
+}
+
+export interface WildlifeModelStatus {
+  enabled: boolean;
+  model_available: boolean;
+  runtime_available: boolean;
+  status: string;
+  model_name: string;
+  model_version?: string | null;
+  model_type?: string | null;
+  model_path: string;
+  device: string;
+  worker_python?: string | null;
+  detector_name: string;
+  offline_only: boolean;
+  detail: string;
+}
+
+export interface WildlifeAnalysisResponse {
+  modality: string;
+  source: string;
+  model_status: WildlifeModelStatus;
+  device: string;
+  confidence_threshold: number;
+  top_k: number;
+  inference_latency_ms: number;
+  geographic_context: Record<string, unknown>;
+  total_detections: number;
+  wildlife_detections: WildlifeDetection[];
+  detections: DetectionEvent[];
+  annotated_image_path?: string | null;
+  model_provenance: Record<string, unknown>;
+}
+
+export interface AcousticFeatures {
+  duration_sec: number;
+  rms_mean: number;
+  rms_max: number;
+  zcr_mean: number;
+  zcr_max: number;
+  spectral_centroid_mean_hz: number;
+  spectral_centroid_max_hz: number;
+  mfcc_mean: number[];
+  mfcc_std: number[];
+  mel_band_means_db: number[];
+  mel_db_min: number;
+  mel_db_max: number;
+  mel_db_mean: number;
+  n_mfcc: number;
+  n_mels: number;
+  is_silent: boolean;
+}
+
+export interface AcousticModelStatus {
+  engine_name: string;
+  analysis_mode: string;
+  classifier_available: boolean;
+  species_identification_supported: boolean;
+  model_configured: boolean;
+  model_path?: string | null;
+  model_exists: boolean;
+  status: string;
+  runtime?: string | null;
+  class_count?: number | null;
+  supported_formats: string[];
+  target_sample_rate_hz: number;
+  segment_duration_sec: number;
+  offline_only: boolean;
+  detail: string;
+}
+
+export interface AudioAnalysisResponse {
+  modality: string;
+  source: string;
+  analysis_mode: string;
+  classifier_mode?: string | null;
+  notice: string;
+  audio_metadata: {
+    filename: string;
+    format: string;
+    original_sample_rate_hz: number;
+    target_sample_rate_hz: number;
+    original_channels: number;
+    mono_converted: boolean;
+    normalized: boolean;
+    duration_sec: number;
+    total_samples: number;
+  };
+  summary_features: AcousticFeatures;
+  segment_duration_sec: number;
+  segments_count: number;
+  segments: Array<{
+    segment_index: number;
+    start_sec: number;
+    end_sec: number;
+    duration_sec: number;
+    signal_activity: string;
+    spectral_band_hint: string;
+    features: AcousticFeatures;
+  }>;
+  model_status: AcousticModelStatus;
+  confidence_threshold?: number | null;
+  top_k?: number | null;
+  birdnet_latency_ms?: number | null;
+  warnings: string[];
+  recording_summary: {
+    total_predictions: number;
+    unique_labels: number;
+    top_sounds: Array<{
+      label: string;
+      max_confidence: number;
+      mean_confidence: number;
+      occurrences: number;
+      first_seen_sec: number;
+      last_seen_sec: number;
+    }>;
+    inference_latency_ms?: number | null;
+    embedding_dim?: number | null;
+    mean_embedding?: number[] | null;
+  };
+  predictions: DetectionEvent[];
+}
+
+export interface BirdNetModelStatus {
+  engine_name: string;
+  model_version: string;
+  enabled: boolean;
+  available: boolean;
+  species_identification_supported: boolean;
+  model_path: string;
+  labels_path: string;
+  meta_model_path?: string | null;
+  meta_model_available: boolean;
+  runtime: string;
+  class_count?: number | null;
+  sample_rate_hz: number;
+  window_sec: number;
+  overlap_sec: number;
+  supported_formats: string[];
+  weights_license: string;
+  code_license: string;
+  offline_only: boolean;
+  status: string;
+  detail: string;
+}
+
+export interface BirdNetAnalysisResponse {
+  modality: string;
+  source: string;
+  model_name: string;
+  model_version: string;
+  audio_metadata: AudioAnalysisResponse["audio_metadata"];
+  confidence_threshold: number;
+  top_k: number;
+  overlap_sec: number;
+  latitude?: number | null;
+  longitude?: number | null;
+  recording_date?: string | null;
+  geo_filter_applied: boolean;
+  geo_week?: number | null;
+  inference_latency_ms: number;
+  windows_analyzed: number;
+  silent_windows_skipped: number;
+  predictions: Array<{
+    common_name: string;
+    scientific_name?: string | null;
+    confidence: number;
+    start_sec: number;
+    end_sec: number;
+    window_index: number;
+    is_species: boolean;
+    geo_occurrence_score?: number | null;
+    raw_label: string;
+  }>;
+  detection_events: DetectionEvent[];
+  uncertain_top_candidate?: Record<string, unknown> | null;
+  model_provenance: Record<string, unknown>;
+  warnings: string[];
+}
+
+export interface ObservationContext {
+  session_id?: string | null;
+  sensor_id?: string | null;
+  sensor_zone?: string | null;
+  capture_timestamp?: string | null;
+  recording_start_timestamp?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  location_accuracy?: number | null;
+  user_confirmed_shared_session?: boolean;
+}
+
+export interface FusedObservation {
+  observation_id: string;
+  source_event_ids: string[];
+  modalities: string[];
+  canonical_label: string;
+  species?: string | null;
+  individual_model_scores: Record<string, number>;
+  heuristic_evidence_score?: number | null;
+  observation_interval: {
+    start_timestamp?: string | null;
+    end_timestamp?: string | null;
+    relative_start_sec?: number | null;
+    relative_end_sec?: number | null;
+    time_basis: string;
+  };
+  spatial_context: {
+    sensor_id?: string | null;
+    sensor_zone?: string | null;
+    latitude?: number | null;
+    longitude?: number | null;
+    distance_meters?: number | null;
+    spatial_match_status: string;
+  };
+  evidence_relationship: string;
+  evidence_strength: string;
+  low_confidence_flag: boolean;
+  supporting_evidence: Array<{
+    event_id: string;
+    modality: string;
+    label: string;
+    canonical_concept?: string | null;
+    species?: string | null;
+    confidence: number;
+    model_name: string;
+    source: string;
+    is_broad_context: boolean;
+    raw_metadata: Record<string, unknown>;
+  }>;
+  reasoning_summary: string;
+  warnings: string[];
+  model_provenance: Record<string, unknown>;
+}
+
+export interface FusionResponse {
+  session_id?: string | null;
+  fused_at: string;
+  modalities_analyzed: string[];
+  total_input_events: number;
+  total_observations: number;
+  observations: FusedObservation[];
+  relationship_counts: Record<string, number>;
+  warnings: string[];
+  audio_embedding_preserved?: {
+    embedding_dim?: number;
+    mean_embedding?: number[];
+    [key: string]: unknown;
+  } | null;
+  fusion_config: Record<string, unknown>;
+}
+
+export interface EmbeddingRecord {
+  embedding_id: string;
+  source: string;
+  observation_id?: string | null;
+  level: "recording" | "segment";
+  segment_index?: number | null;
+  start_sec?: number | null;
+  end_sec?: number | null;
+  model_name: string;
+  model_version: string;
+  embedding_dim: number;
+  normalized: boolean;
+  vector: number[];
+  sensor_zone?: string | null;
+  capture_timestamp?: string | null;
+  labels: string[];
+  metadata: Record<string, unknown>;
+  created_at: string;
+}
+
+export interface SimilarityResult {
+  status: "ok" | "empty_reference_collection";
+  query_source?: string | null;
+  query_embedding_id?: string | null;
+  model_name: string;
+  model_version?: string | null;
+  reference_count: number;
+  matches: Array<{
+    embedding_id: string;
+    source: string;
+    observation_id?: string | null;
+    similarity_score: number;
+    level: "recording" | "segment";
+    model_name: string;
+    model_version: string;
+    sensor_zone?: string | null;
+    labels: string[];
+    metadata: Record<string, unknown>;
+  }>;
+  disclaimer: string;
+  warnings: string[];
+}
+
+export interface AnomalyResult {
+  status: "trained" | "scored" | "insufficient_baseline" | "model_not_trained";
+  baseline_name: string;
+  sample_count: number;
+  min_required_samples: number;
+  is_demonstration: boolean;
+  baseline_metadata?: {
+    baseline_name: string;
+    sample_count: number;
+    min_required_samples: number;
+    feature_dim: number;
+    model_name: string;
+    model_version: string;
+    contamination: number;
+    random_state: number;
+    is_demonstration: boolean;
+    demonstration_only: boolean;
+    trained_at: string;
+    notes?: string | null;
+  } | null;
+  items: Array<{
+    embedding_id: string;
+    source: string;
+    observation_id?: string | null;
+    decision_score: number;
+    anomaly_score: number;
+    is_anomaly: boolean;
+    sensor_zone?: string | null;
+    labels: string[];
+  }>;
+  anomaly_count: number;
+  interpretation_warning: string;
+  warnings: string[];
+}
+
+export interface ClusterResult {
+  status: "ok" | "insufficient_data";
+  algorithm: string;
+  distance_metric: string;
+  eps: number;
+  min_samples: number;
+  model_name: string;
+  total_points: number;
+  cluster_count: number;
+  noise_count: number;
+  clusters: Array<{
+    cluster_id: number;
+    size: number;
+    representative_embedding_id: string;
+    representative_source: string;
+    mean_intra_cosine_similarity: number;
+    sources: string[];
+  }>;
+  points: Array<{
+    embedding_id: string;
+    source: string;
+    observation_id?: string | null;
+    cluster_id: number;
+    is_noise: boolean;
+    is_representative: boolean;
+    pca_x?: number | null;
+    pca_y?: number | null;
+    sensor_zone?: string | null;
+    labels: string[];
+  }>;
+  pca_explained_variance_ratio: number[];
+  note: string;
+  warnings: string[];
+}
+
+export interface BiodiversitySummary {
+  status: "ok" | "insufficient_data";
+  diversity_source: string;
+  counting_unit: string;
+  total_input_records: number;
+  deduped_sampling_units: number;
+  species_records_evaluated: number;
+  observed_species_richness: number;
+  shannon_diversity_index?: number | null;
+  simpson_diversity_index?: number | null;
+  simpson_dominance_d?: number | null;
+  simpson_convention: string;
+  species_counts: Record<string, number>;
+  taxonomic_category_counts: Record<string, number>;
+  species_vs_family_counts: Record<string, number>;
+  uncertain_identification_stats: Record<string, unknown>;
+  modality_contributions: Record<string, number>;
+  temporal_activity_distribution: Record<string, number>;
+  sensor_zone_activity_distribution: Record<string, number>;
+  disclaimer: string;
+  warnings: string[];
+}
+
+export interface AnalyticsStatus {
+  offline_only: boolean;
+  libraries: Record<string, string>;
+  stored_embeddings_count: number;
+  embedding_models_present: Record<string, number>;
+  persisted_anomaly_baselines: string[];
+  config: Record<string, unknown>;
+}
+
+export type VerificationStatus = "unverified" | "confirmed" | "rejected" | "uncertain";
+
+export interface PersistentObservation {
+  observation_id: string;
+  session_id?: string | null;
+  origin_type: "fused" | "detection" | "manual";
+  modalities: string[];
+  primary_modality: string;
+  canonical_label: string;
+  model_species?: string | null;
+  model_common_name?: string | null;
+  model_taxon_rank?: string | null;
+  corrected_species?: string | null;
+  corrected_common_name?: string | null;
+  corrected_taxon_rank?: string | null;
+  effective_species?: string | null;
+  effective_label: string;
+  effective_taxon_rank?: string | null;
+  evidence_relationship: string;
+  evidence_strength: string;
+  max_confidence: number;
+  model_scores: Record<string, number>;
+  model_name: string;
+  model_version?: string | null;
+  capture_timestamp?: string | null;
+  upload_timestamp: string;
+  sensor_id?: string | null;
+  sensor_zone?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  source_media_ref?: string | null;
+  source_event_ids: string[];
+  verification_status: VerificationStatus;
+  verified_by?: string | null;
+  verified_at?: string | null;
+  candidates: Array<{
+    candidate_id: string;
+    rank_order: number;
+    common_name: string;
+    scientific_name?: string | null;
+    taxon_rank?: string | null;
+    confidence: number;
+    model_name: string;
+  }>;
+  verification_history: Array<{
+    verification_id: string;
+    observation_id: string;
+    status: string;
+    corrected_common_name?: string | null;
+    corrected_species?: string | null;
+    corrected_taxon_rank?: string | null;
+    review_notes?: string | null;
+    reviewer_id: string;
+    created_at: string;
+  }>;
+  metadata: Record<string, unknown>;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface PaginatedObservationsResponse {
+  total: number;
+  limit: number;
+  offset: number;
+  sort_by: string;
+  sort_order: "asc" | "desc";
+  items: PersistentObservation[];
+}
+
+export interface AlertRecord {
+  alert_id: string;
+  rule_id: string;
+  rule_name: string;
+  severity: "info" | "low" | "medium" | "high";
+  title: string;
+  explanation: string;
+  recommended_action: string;
+  observation_ids: string[];
+  supporting_evidence: Record<string, unknown>;
+  status: "open" | "acknowledged" | "resolved" | "dismissed";
+  created_at: string;
+  acknowledged_at?: string | null;
+  resolved_at?: string | null;
+  updated_at: string;
+  updated_by?: string | null;
+  notes?: string | null;
+}
+
+export interface PaginatedAlertsResponse {
+  total: number;
+  limit: number;
+  offset: number;
+  items: AlertRecord[];
+}
+
+export interface DecisionRule {
+  rule_id: string;
+  name: string;
+  profile: string;
+  enabled: boolean;
+  description: string;
+  severity: "info" | "low" | "medium" | "high";
+  recommended_action: string;
+  cooldown_sec: number;
+  condition_group: Record<string, unknown>;
+}
+
+export interface DashboardSummaryResponse {
+  total_observations: number;
+  species_level_observations: number;
+  unique_observed_species: number;
+  verified_species_count: number;
+  verified_observations: number;
+  uncertain_observations: number;
+  open_alerts: number;
+  observations_by_modality: Record<string, number>;
+  observations_by_sensor_zone: Record<string, number>;
+  recent_activity: Array<{ date: string; count: number }>;
+  recent_observations: PersistentObservation[];
+  recent_alerts: Array<{
+    alert_id: string;
+    rule_id: string;
+    rule_name: string;
+    severity: string;
+    title: string;
+    status: string;
+    created_at: string;
+  }>;
+  model_availability: Record<string, { available: boolean }>;
+}
+
+export interface SampleMediaItem {
+  name: string;
+  relative_path: string;
+  category: string;
+  modality: "image" | "video" | "audio";
+  size_bytes: number;
+  url: string;
+  demonstration_only: boolean;
+}

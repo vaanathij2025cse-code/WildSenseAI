@@ -1,0 +1,235 @@
+{
+  "schema_version": "1.0",
+  "rules": [
+    {
+      "rule_id": "hwi_human_wildlife_cooccurrence",
+      "name": "Human and Wildlife Co-Occurrence Review",
+      "profile": "human_wildlife_interaction",
+      "enabled": false,
+      "description": "Flags temporally and spatially associated wildlife and human observations for human review without assuming conflict or illegal activity.",
+      "severity": "medium",
+      "recommended_action": "Review co-occurring human and wildlife media to verify context and site safety.",
+      "cooldown_sec": 600,
+      "condition_group": {
+        "logic": "AND",
+        "conditions": [
+          {
+            "labels": ["bird", "elephant", "tiger", "leopard", "deer", "gaur", "macaque", "tahr", "mammal", "wildlife_generic"],
+            "co_occurring_labels": ["person", "human", "human vocal"],
+            "co_occurrence_window_sec": 900,
+            "same_zone_required": true
+          }
+        ]
+      }
+    },
+    {
+      "rule_id": "hwi_wildlife_vehicle_cooccurrence",
+      "name": "Wildlife and Vehicle Proximity Review",
+      "profile": "human_wildlife_interaction",
+      "enabled": false,
+      "description": "Flags wildlife and vehicle observations occurring in the same monitoring zone and time window for corridor assessment.",
+      "severity": "medium",
+      "recommended_action": "Inspect corridor timestamps to assess road-crossing exposure without assuming incident severity.",
+      "cooldown_sec": 600,
+      "condition_group": {
+        "logic": "AND",
+        "conditions": [
+          {
+            "labels": ["elephant", "tiger", "leopard", "deer", "gaur", "mammal"],
+            "co_occurring_labels": ["car", "truck", "bus", "motorcycle", "engine", "vehicle"],
+            "co_occurrence_window_sec": 900,
+            "same_zone_required": true
+          }
+        ]
+      }
+    },
+    {
+      "rule_id": "hwi_monitored_zone_wildlife",
+      "name": "Configured Zone Wildlife Activity Notice",
+      "profile": "human_wildlife_interaction",
+      "enabled": true,
+      "description": "Logs wildlife detections inside configured boundary/corridor monitoring zones as low-priority informational context.",
+      "severity": "info",
+      "recommended_action": "Record observation in zone monitoring log; no immediate escalation required.",
+      "cooldown_sec": 300,
+      "condition_group": {
+        "logic": "AND",
+        "conditions": [
+          {
+            "sensor_zones": ["corridor-north", "boundary-east", "wetland-north"],
+            "min_confidence": 0.35
+          }
+        ]
+      }
+    },
+    {
+      "rule_id": "bio_first_species_in_zone",
+      "name": "First Zone Record of Species",
+      "profile": "biodiversity_monitoring",
+      "enabled": true,
+      "description": "Highlights the first recorded species-level observation for a taxonomic species within a sensor zone.",
+      "severity": "low",
+      "recommended_action": "Verify taxonomic identification to confirm a new zone species baseline entry.",
+      "cooldown_sec": 3600,
+      "condition_group": {
+        "logic": "AND",
+        "conditions": [
+          {
+            "first_species_in_zone": true,
+            "taxon_ranks": ["species", "subspecies"],
+            "min_confidence": 0.30
+          }
+        ]
+      }
+    },
+    {
+      "rule_id": "bio_uncertain_taxonomy_review",
+      "name": "Uncertain or Higher-Rank Taxonomy Review",
+      "profile": "biodiversity_monitoring",
+      "enabled": true,
+      "description": "Routes family-level rollups, uncertain classifications, or low-confidence wildlife detections to human-in-the-loop review.",
+      "severity": "low",
+      "recommended_action": "Inspect observation media and confirm or correct species taxonomy.",
+      "cooldown_sec": 120,
+      "condition_group": {
+        "logic": "OR",
+        "conditions": [
+          { "uncertain_identification": true },
+          { "taxon_ranks": ["family", "order", "class", "unknown"] }
+        ]
+      }
+    },
+    {
+      "rule_id": "bio_species_of_interest",
+      "name": "Configured Priority Species Detection",
+      "profile": "biodiversity_monitoring",
+      "enabled": true,
+      "description": "Flags detections matching the configured priority conservation species list.",
+      "severity": "medium",
+      "recommended_action": "Verify species identification and archive under priority biodiversity monitoring.",
+      "cooldown_sec": 600,
+      "condition_group": {
+        "logic": "AND",
+        "conditions": [
+          {
+            "species": ["Panthera tigris", "Panthera pardus", "Elephas maximus", "Nilgiritragus hylocrius", "Pavo cristatus"],
+            "min_confidence": 0.25
+          }
+        ]
+      }
+    },
+    {
+      "rule_id": "acoustic_chainsaw_sound",
+      "name": "Mechanical Sawing Acoustic Review",
+      "profile": "acoustic_monitoring",
+      "enabled": false,
+      "description": "Flags chainsaw/power-tool acoustic classifications for verification without assuming illegal logging.",
+      "severity": "high",
+      "recommended_action": "Listen to the underlying audio clip and cross-check authorized maintenance logs.",
+      "cooldown_sec": 600,
+      "condition_group": {
+        "logic": "AND",
+        "conditions": [
+          {
+            "required_modalities": ["audio"],
+            "labels": ["Chainsaw", "Sawing", "Power tools"],
+            "min_confidence": 0.35
+          }
+        ]
+      }
+    },
+    {
+      "rule_id": "acoustic_anomaly_deviation",
+      "name": "Acoustic Baseline Anomaly Notice",
+      "profile": "acoustic_monitoring",
+      "enabled": true,
+      "description": "Flags statistically unusual acoustic patterns when scored against a valid persisted Isolation Forest baseline without claiming a novel species.",
+      "severity": "medium",
+      "recommended_action": "Inspect audio spectrogram and similarity matches against local acoustic baseline.",
+      "cooldown_sec": 300,
+      "condition_group": {
+        "logic": "AND",
+        "conditions": [
+          {
+            "required_modalities": ["audio"],
+            "min_anomaly_score": 0.65
+          }
+        ]
+      }
+    },
+    {
+      "rule_id": "acoustic_repeated_activity",
+      "name": "Repeated Acoustic Activity Cluster",
+      "profile": "acoustic_monitoring",
+      "enabled": true,
+      "description": "Highlights repeated detections of the same acoustic label in a zone within a configured window (measures vocal persistence, not individual count).",
+      "severity": "low",
+      "recommended_action": "Review repeated acoustic activity trend over the monitoring window.",
+      "cooldown_sec": 900,
+      "condition_group": {
+        "logic": "AND",
+        "conditions": [
+          {
+            "required_modalities": ["audio"],
+            "min_repeat_count": 3,
+            "repeat_window_sec": 600
+          }
+        ]
+      }
+    },
+    {
+      "rule_id": "mm_compatible_or_corroborating",
+      "name": "Cross-Modal Corroboration Confirmed",
+      "profile": "multimodal_evidence",
+      "enabled": true,
+      "description": "Records observations supported by compatible or corroborating visual and acoustic evidence.",
+      "severity": "info",
+      "recommended_action": "No action needed; mark as high-value multimodal evidence for review.",
+      "cooldown_sec": 300,
+      "condition_group": {
+        "logic": "AND",
+        "conditions": [
+          {
+            "evidence_relationships": ["corroborating", "compatible"]
+          }
+        ]
+      }
+    },
+    {
+      "rule_id": "mm_conflicting_subject_species",
+      "name": "Cross-Modal Subject Species Conflict",
+      "profile": "multimodal_evidence",
+      "enabled": true,
+      "description": "Flags conflicting species identifications linked to the same subject for manual disambiguation.",
+      "severity": "medium",
+      "recommended_action": "Compare visual crop and audio segment to resolve species mismatch.",
+      "cooldown_sec": 120,
+      "condition_group": {
+        "logic": "AND",
+        "conditions": [
+          {
+            "evidence_relationships": ["conflicting"]
+          }
+        ]
+      }
+    },
+    {
+      "rule_id": "mm_low_confidence_review",
+      "name": "Low-Confidence Observation Queue",
+      "profile": "multimodal_evidence",
+      "enabled": true,
+      "description": "Queues weak predictions below 0.45 confidence for human review before inclusion in verified biodiversity totals.",
+      "severity": "low",
+      "recommended_action": "Manually inspect weak detection or verify with additional frames/windows.",
+      "cooldown_sec": 120,
+      "condition_group": {
+        "logic": "AND",
+        "conditions": [
+          {
+            "max_confidence": 0.45
+          }
+        ]
+      }
+    }
+  ]
+}

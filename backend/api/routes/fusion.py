@@ -7,7 +7,7 @@ import logging
 from datetime import datetime
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Request, UploadFile, status
 from pydantic import ValidationError
 
 from backend.core.config import Settings, get_settings
@@ -20,14 +20,16 @@ from backend.core.exceptions import (
 )
 from backend.schemas.fusion import FusionRequest, FusionResponse, ObservationContext
 from backend.services.fusion_service import FusionService
+from backend.services.observation_service import ObservationService
 
 logger = logging.getLogger("wildsense.api.fusion")
 
 router = APIRouter(prefix="/v1/fusion", tags=["Multimodal Fusion"])
 
 
-def get_fusion_service(settings: Settings = Depends(get_settings)) -> FusionService:
+def get_fusion_service(request: Request) -> FusionService:
     """Provide a FusionService reusing cached vision, audio, and fusion engines."""
+    settings: Settings = getattr(request.app.state, "settings", None) or get_settings()
     try:
         return FusionService(settings=settings)
     except (UnsupportedDeviceError, WildSenseError) as exc:
@@ -124,11 +126,31 @@ def _build_context_from_fields(
 )
 def fuse_events(
     request: FusionRequest,
+    save_result: bool = Query(
+        default=False,
+        description="Persist fused observations and evaluate decision rules in SQLite.",
+    ),
     service: FusionService = Depends(get_fusion_service),
 ) -> FusionResponse:
     """Fuse precomputed vision/audio DetectionEvent objects with optional ObservationContext."""
     try:
-        return service.fuse_events(request)
+        response = service.fuse_events(request)
+        if save_result:
+            ctx = request.context or request.vision_context or request.audio_context
+            ObservationService(service.settings).persist_pipeline_outputs(
+                source_pipeline="fusion_events",
+                events=request.events,
+                fused_observations=response.observations,
+                session_id=response.session_id,
+                sensor_id=ctx.sensor_id if ctx else None,
+                sensor_zone=ctx.sensor_zone if ctx else None,
+                capture_timestamp=(
+                    ctx.capture_timestamp or ctx.recording_start_timestamp if ctx else None
+                ),
+                latitude=ctx.latitude if ctx else None,
+                longitude=ctx.longitude if ctx else None,
+            )
+        return response
     except WildSenseError as exc:
         logger.warning("Event fusion error: %s", exc)
         _raise_http_for_fusion_error(exc)
@@ -172,6 +194,10 @@ async def analyze_and_fuse(
     max_frames: Annotated[int | None, Form(ge=1, le=2000)] = None,
     save_annotated_vision: Annotated[bool, Form()] = False,
     include_audio_embeddings: Annotated[bool, Form()] = True,
+    save_result: Annotated[
+        bool,
+        Form(description="Persist fused observations, media refs, and YAMNet embeddings cleanly."),
+    ] = False,
     service: FusionService = Depends(get_fusion_service),
 ) -> FusionResponse:
     """Run vision/audio inference on uploaded media and fuse all resulting evidence."""
@@ -208,7 +234,7 @@ async def analyze_and_fuse(
             audio_bytes = await audio.read()
             audio_name = audio.filename or "upload.wav"
 
-        return service.analyze_and_fuse(
+        response = service.analyze_and_fuse(
             image_bytes=image_bytes,
             image_filename=image_name,
             video_bytes=video_bytes,
@@ -230,6 +256,38 @@ async def analyze_and_fuse(
             save_annotated_vision=save_annotated_vision,
             include_audio_embeddings=include_audio_embeddings,
         )
+        if save_result:
+            eff_ctx = shared_ctx or vision_ctx or audio_ctx
+            media_files: list[tuple[str, str, bytes | None, str | None]] = []
+            if image_bytes is not None and image_name:
+                media_files.append((image_name, "image", image_bytes, None))
+            if video_bytes is not None and video_name:
+                media_files.append((video_name, "video", video_bytes, None))
+            if audio_bytes is not None and audio_name:
+                media_files.append((audio_name, "audio", audio_bytes, None))
+            emb_vec = (
+                response.audio_embedding_preserved.get("mean_embedding")
+                if response.audio_embedding_preserved
+                else None
+            )
+            ObservationService(service.settings).persist_pipeline_outputs(
+                source_pipeline="fusion_analyze",
+                fused_observations=response.observations,
+                session_id=response.session_id,
+                sensor_id=eff_ctx.sensor_id if eff_ctx else None,
+                sensor_zone=eff_ctx.sensor_zone if eff_ctx else None,
+                capture_timestamp=(
+                    eff_ctx.capture_timestamp or eff_ctx.recording_start_timestamp
+                    if eff_ctx
+                    else None
+                ),
+                latitude=eff_ctx.latitude if eff_ctx else None,
+                longitude=eff_ctx.longitude if eff_ctx else None,
+                media_files=media_files,
+                mean_embedding=emb_vec,
+                embedding_source=audio_name or "fusion_audio",
+            )
+        return response
     except (InvalidMediaError, UnsupportedDeviceError, ModelNotFoundError, InferenceError, WildSenseError) as exc:
         logger.warning("Multimodal fusion analyze error: %s", exc)
         _raise_http_for_fusion_error(exc)

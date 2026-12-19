@@ -1,5 +1,20 @@
 """Pydantic schemas for WildSense AI."""
 
+from backend.schemas.alert import (
+    AlertRecord,
+    AlertSeverity,
+    AlertStatus,
+    AlertStatusUpdateRequest,
+    DecisionRule,
+    DecisionRulesConfig,
+    EvaluateRulesRequest,
+    EvaluateRulesResponse,
+    PaginatedAlertsResponse,
+    RuleCondition,
+    RuleConditionGroup,
+    RuleEvaluationFinding,
+    RulePatchRequest,
+)
 from backend.schemas.analytics import (
     AnalyticsStatus,
     AnomalyBaselineMetadata,
@@ -43,6 +58,18 @@ from backend.schemas.fusion import (
     TimeInterval,
 )
 from backend.schemas.health import DatabaseHealth, HealthResponse
+from backend.schemas.observation import (
+    DashboardSummaryResponse,
+    DeleteObservationResponse,
+    PaginatedObservationsResponse,
+    PersistentObservation,
+    SaveObservationRequest,
+    SaveObservationResponse,
+    SpeciesCandidateRecord,
+    VerificationRecord,
+    VerificationStatus,
+    VerifyObservationRequest,
+)
 from backend.schemas.vision import (
     ImageAnalysisResponse,
     ImageDimensions,

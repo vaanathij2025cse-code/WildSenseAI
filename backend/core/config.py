@@ -178,6 +178,11 @@ class Settings(BaseModel):
     analytics_cluster_eps: float = Field(default=0.35, gt=0.0, le=2.0)
     analytics_cluster_min_samples: int = Field(default=2, ge=1, le=100)
 
+    # Persistent decision rules & alert defaults (Phase 6B)
+    decision_rules_path: Path = Field(
+        default_factory=lambda: _resolve_path("configs/decision_rules.json")
+    )
+
     @field_validator("audio_analysis_mode")
     @classmethod
     def validate_audio_analysis_mode(cls, value: str) -> str:
@@ -316,6 +321,9 @@ class Settings(BaseModel):
             "analytics_cluster_eps": float(os.getenv("ANALYTICS_CLUSTER_EPS", "0.35")),
             "analytics_cluster_min_samples": int(
                 os.getenv("ANALYTICS_CLUSTER_MIN_SAMPLES", "2")
+            ),
+            "decision_rules_path": _resolve_path(
+                os.getenv("DECISION_RULES_PATH", "configs/decision_rules.json")
             ),
         }
         return cls(**kwargs)

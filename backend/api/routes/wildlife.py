@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile, status
 
 from backend.core.config import Settings, get_settings
 from backend.core.exceptions import (
@@ -14,7 +14,9 @@ from backend.core.exceptions import (
     ModelNotFoundError,
     UnsupportedDeviceError,
 )
+from backend.schemas.observation import SpeciesCandidateRecord
 from backend.schemas.wildlife import WildlifeAnalysisResponse, WildlifeModelStatus
+from backend.services.observation_service import ObservationService
 from backend.services.wildlife_service import WildlifeService
 
 logger = logging.getLogger("wildsense.api.wildlife")
@@ -22,8 +24,9 @@ logger = logging.getLogger("wildsense.api.wildlife")
 router = APIRouter(prefix="/v1/wildlife", tags=["Wildlife Recognition"])
 
 
-def get_wildlife_service(settings: Settings = Depends(get_settings)) -> WildlifeService:
+def get_wildlife_service(request: Request) -> WildlifeService:
     """Provide a WildlifeService bound to active settings and cached SpeciesNet engine."""
+    settings: Settings = getattr(request.app.state, "settings", None) or get_settings()
     return WildlifeService(settings=settings)
 
 
@@ -82,13 +85,25 @@ async def analyze_wildlife(
         bool,
         Form(description="Whether to save an OpenCV annotated output image."),
     ] = True,
+    save_result: Annotated[
+        bool,
+        Form(description="Persist wildlife detections, candidates, and trigger decision rules."),
+    ] = False,
+    sensor_zone: Annotated[
+        str | None,
+        Form(description="Optional sensor zone identifier when persisting results."),
+    ] = None,
+    session_id: Annotated[
+        str | None,
+        Form(description="Optional session ID when persisting results."),
+    ] = None,
     service: WildlifeService = Depends(get_wildlife_service),
 ) -> WildlifeAnalysisResponse:
     """Detect and classify wildlife in an image via local SpeciesNet + MegaDetector."""
     filename = file.filename or "upload.jpg"
     try:
         payload = await file.read()
-        return service.analyze_image_bytes(
+        result = service.analyze_image_bytes(
             payload,
             filename=filename,
             source=source,
@@ -100,6 +115,31 @@ async def analyze_wildlife(
             longitude=longitude,
             save_annotated=save_annotated,
         )
+        if save_result:
+            cands_by_ev: dict[str, list[SpeciesCandidateRecord]] = {}
+            for det_ev, w_det in zip(result.detections, result.wildlife_detections):
+                cands_by_ev[det_ev.event_id] = [
+                    SpeciesCandidateRecord(
+                        rank_order=idx + 1,
+                        common_name=c.common_name or c.label,
+                        scientific_name=c.scientific_name,
+                        taxon_rank=c.taxon_rank,
+                        confidence=c.confidence,
+                        model_name=det_ev.model_name,
+                    )
+                    for idx, c in enumerate(w_det.top_k_candidates)
+                ]
+            ObservationService(service.settings).persist_pipeline_outputs(
+                source_pipeline="speciesnet",
+                events=result.detections,
+                session_id=session_id,
+                sensor_zone=sensor_zone,
+                latitude=latitude,
+                longitude=longitude,
+                media_files=[(filename, "image", payload, result.annotated_image_path)],
+                candidates_by_event_id=cands_by_ev,
+            )
+        return result
     except (InvalidMediaError, UnsupportedDeviceError, ModelNotFoundError, InferenceError) as exc:
         logger.warning("Wildlife recognition error for '%s': %s", filename, exc)
         _raise_http_for_wildlife_error(exc)

@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile, status
 
 from backend.core.config import Settings, get_settings
 from backend.core.exceptions import (
@@ -15,6 +15,7 @@ from backend.core.exceptions import (
     UnsupportedDeviceError,
 )
 from backend.schemas.vision import ImageAnalysisResponse, VideoAnalysisResponse
+from backend.services.observation_service import ObservationService
 from backend.services.vision_service import VisionService
 
 logger = logging.getLogger("wildsense.api.vision")
@@ -22,8 +23,9 @@ logger = logging.getLogger("wildsense.api.vision")
 router = APIRouter(prefix="/analyze", tags=["Computer Vision"])
 
 
-def get_vision_service(settings: Settings = Depends(get_settings)) -> VisionService:
+def get_vision_service(request: Request) -> VisionService:
     """Provide a VisionService bound to application settings and cached YOLO engine."""
+    settings: Settings = getattr(request.app.state, "settings", None) or get_settings()
     try:
         return VisionService(settings=settings)
     except UnsupportedDeviceError as exc:
@@ -62,19 +64,40 @@ async def analyze_image(
         bool,
         Form(description="Whether to save an OpenCV annotated output image."),
     ] = True,
+    save_result: Annotated[
+        bool,
+        Form(description="Persist detection results and evaluate decision rules in SQLite."),
+    ] = False,
+    sensor_zone: Annotated[
+        str | None,
+        Form(description="Optional sensor zone identifier when persisting results."),
+    ] = None,
+    session_id: Annotated[
+        str | None,
+        Form(description="Optional session ID when persisting results."),
+    ] = None,
     service: VisionService = Depends(get_vision_service),
 ) -> ImageAnalysisResponse:
     """Detect objects in an uploaded image and return canonical DetectionEvent results."""
     filename = file.filename or "upload.jpg"
     try:
         payload = await file.read()
-        return service.analyze_image_bytes(
+        result = service.analyze_image_bytes(
             payload,
             filename=filename,
             source=source,
             confidence_threshold=confidence_threshold,
             save_annotated=save_annotated,
         )
+        if save_result:
+            ObservationService(service.settings).persist_pipeline_outputs(
+                source_pipeline="vision_image",
+                events=result.detections,
+                session_id=session_id,
+                sensor_zone=sensor_zone,
+                media_files=[(filename, "image", payload, result.annotated_image_path)],
+            )
+        return result
     except (InvalidMediaError, UnsupportedDeviceError, ModelNotFoundError, InferenceError) as exc:
         logger.warning("Image analysis error for '%s': %s", filename, exc)
         _raise_http_for_vision_error(exc)
@@ -109,13 +132,25 @@ async def analyze_video(
         bool,
         Form(description="Whether to save an OpenCV annotated output video."),
     ] = True,
+    save_result: Annotated[
+        bool,
+        Form(description="Persist detection results and evaluate decision rules in SQLite."),
+    ] = False,
+    sensor_zone: Annotated[
+        str | None,
+        Form(description="Optional sensor zone identifier when persisting results."),
+    ] = None,
+    session_id: Annotated[
+        str | None,
+        Form(description="Optional session ID when persisting results."),
+    ] = None,
     service: VisionService = Depends(get_vision_service),
 ) -> VideoAnalysisResponse:
     """Extract sampled video frames, run YOLO11 detection, and track objects across frames."""
     filename = file.filename or "upload.mp4"
     try:
         payload = await file.read()
-        return service.analyze_video_bytes(
+        result = service.analyze_video_bytes(
             payload,
             filename=filename,
             source=source,
@@ -124,6 +159,15 @@ async def analyze_video(
             max_frames=max_frames,
             save_annotated=save_annotated,
         )
+        if save_result:
+            ObservationService(service.settings).persist_pipeline_outputs(
+                source_pipeline="vision_video",
+                events=result.detections,
+                session_id=session_id,
+                sensor_zone=sensor_zone,
+                media_files=[(filename, "video", payload, result.annotated_video_path)],
+            )
+        return result
     except (InvalidMediaError, UnsupportedDeviceError, ModelNotFoundError, InferenceError) as exc:
         logger.warning("Video analysis error for '%s': %s", filename, exc)
         _raise_http_for_vision_error(exc)
