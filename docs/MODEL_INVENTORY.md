@@ -1,6 +1,6 @@
 # WildSense AI — Model & Sample Data Provenance Inventory
 
-This document records verified local file paths, sizes, SHA-256 checksums, separate code vs. weight licenses, inputs/outputs, CPU expectations, and dataset attributions.
+These are historical provenance records, sizes, license notices and performance estimates. See [restoration and verification](ASSET_RESTORATION.md) before using any local copy. The original BirdNET meta-model digest below has **65 hex digits and is invalid**. Obtain a trusted SHA-256 before accepting that file.
 
 ---
 
@@ -61,7 +61,7 @@ This document records verified local file paths, sizes, SHA-256 checksums, separ
 | File | Size (bytes) | SHA-256 |
 | --- | ---: | --- |
 | `audio-model.tflite` | 51,726,412 | `55f3e4055b1a13bfa9a2452731d0d34f6a02d6b775a334362665892794165e4c` |
-| `meta-model.tflite` | 29,526,096 | `33aea6d21cc887d2414e9596d22531a480a3e5f4770c22aa257f217fb757d4653` |
+| `meta-model.tflite` | 29,526,096 | Invalid historical value, do not use — `33aea6d21cc887d2414e9596d22531a480a3e5f4770c22aa257f217fb757d4653` |
 | `en_us.txt` | 259,740 | `b50b77b7c3dfe40cd637e8cccdca0173a0a4ddee8867b830ff3c1a566f477f16` |
 
 - **Input / Output:** `48,000 Hz` mono `float32` in `3.0 s` (`144,000`-sample) windows → `6,522` classes (`6,421` birds, ~`90` other vocal fauna, `11` non-species classes explicitly masked from `species`), plus optional `[lat, lon, week]` seasonal occurrence filtering.
@@ -72,8 +72,8 @@ This document records verified local file paths, sizes, SHA-256 checksums, separ
 ## 2. Licensed Sample Media Attribution (`sample_inputs/`)
 
 - **Wildlife Images (`sample_inputs/wildlife/` — Wikimedia Commons):**
-  - `asian_elephant.jpg` (*Elephas maximus*, **CC BY-SA 4.0**), `bengal_tiger.jpg` (*Panthera tigris tigris*, **CC BY-SA 4.0**), `indian_leopard.jpg` (*Panthera pardus fusca*, **CC BY 4.0**), `nilgiri_tahr.jpg` (*Nilgiritragus hylocrius*, **CC BY-SA 3.0**), `chital_deer.jpg` (*Axis axis*, **CC BY-SA 4.0**), `bonnet_macaque.jpg` (*Macaca radiata*, **CC BY-SA 4.0**). See [sample_inputs/wildlife/ATTRIBUTION.md](../sample_inputs/wildlife/ATTRIBUTION.md).
+  - `asian_elephant.jpg` (*Elephas maximus*, **CC BY-SA 4.0**), `bengal_tiger.jpg` (*Panthera tigris tigris*, **CC BY-SA 4.0**), `indian_leopard.jpg` (*Panthera pardus fusca*, **CC BY 4.0**), `nilgiri_tahr.jpg` (*Nilgiritragus hylocrius*, **CC BY-SA 3.0**), `chital_deer.jpg` (*Axis axis*, **CC BY-SA 4.0**), `bonnet_macaque.jpg` (*Macaca radiata*, **CC BY-SA 4.0**). Restore the local attribution file `sample_inputs/wildlife/ATTRIBUTION.md`.
 - **Environmental Audio (`sample_inputs/audio/` — ESC-50 / Freesound):**
-  - `bird_chirping.wav` (**CC BY 3.0**), `frog_call.wav` (**CC BY 3.0**), `rain_environment.wav` (**CC0**), `dog_bark.wav` (**CC0**). See [sample_inputs/audio/ATTRIBUTION.md](../sample_inputs/audio/ATTRIBUTION.md).
+  - `bird_chirping.wav` (**CC BY 3.0**), `frog_call.wav` (**CC BY 3.0**), `rain_environment.wav` (**CC0**), `dog_bark.wav` (**CC0**). Restore the local attribution file `sample_inputs/audio/ATTRIBUTION.md`.
 - **Indian Avian Recordings (`sample_inputs/birdnet/` — Wikimedia Commons / Xeno-canto):**
-  - `asian_koel.flac` (*Eudynamys scolopaceus*, **CC BY-SA 4.0**), `common_myna.mp3` (*Acridotheres tristis*, XC508591, **CC BY-SA 4.0**), `red_whiskered_bulbul.mp3` (*Pycnonotus jocosus*, XC538779, **CC BY-SA 4.0**), `indian_peafowl.wav` (*Pavo cristatus*, **CC BY-SA 3.0**). See [sample_inputs/birdnet/ATTRIBUTION.md](../sample_inputs/birdnet/ATTRIBUTION.md).
+  - `asian_koel.flac` (*Eudynamys scolopaceus*, **CC BY-SA 4.0**), `common_myna.mp3` (*Acridotheres tristis*, XC508591, **CC BY-SA 4.0**), `red_whiskered_bulbul.mp3` (*Pycnonotus jocosus*, XC538779, **CC BY-SA 4.0**), `indian_peafowl.wav` (*Pavo cristatus*, **CC BY-SA 3.0**). Restore the local attribution file `sample_inputs/birdnet/ATTRIBUTION.md`.

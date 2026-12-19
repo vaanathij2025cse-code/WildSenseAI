@@ -13,8 +13,8 @@ env/
 
 # Environment & local secrets
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 
 # SQLite databases and runtime data
 data/
