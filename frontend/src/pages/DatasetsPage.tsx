@@ -2,7 +2,12 @@ import { useEffect, useState } from "react";
 import { Files, RefreshCw, ShieldCheck } from "lucide-react";
 import { Card, EmptyState, ErrorBanner, MetricCard, SectionHeader } from "../components/ui";
 import { apiClient } from "../services/apiClient";
-import type { DatasetPage, DatasetQuality, DatasetSummary } from "../types/api";
+import type {
+  DatasetPage,
+  DatasetQuality,
+  DatasetSummary,
+  DiscoveryStatusResponse,
+} from "../types/api";
 
 const pageSize = 20;
 const button = "rounded-lg border border-[#365446] px-3 py-2 text-xs font-medium text-emerald-100 hover:bg-emerald-900/40 disabled:opacity-40";
@@ -28,6 +33,7 @@ function Counts({ title, counts }: { title: string; counts: Record<string, numbe
 
 export function DatasetsPage() {
   const [view, setView] = useState<View | null>(null);
+  const [discoveryStatus, setDiscoveryStatus] = useState<DiscoveryStatusResponse | null>(null);
   const [manifest, setManifest] = useState("");
   const [offset, setOffset] = useState(0);
   const [issues, setIssues] = useState(false);
@@ -38,9 +44,13 @@ export function DatasetsPage() {
   useEffect(() => {
     let active = true;
     setBusy(true);
-    Promise.all([apiClient.datasetSummary(), apiClient.datasetQuality(),
-      apiClient.datasetSamples(offset, pageSize, issues)])
-      .then(([summary, quality, page]) => {
+    Promise.all([
+      apiClient.datasetSummary(),
+      apiClient.datasetQuality(),
+      apiClient.datasetSamples(offset, pageSize, issues),
+      apiClient.fetchDiscoveryStatus().catch(() => null),
+    ])
+      .then(([summary, quality, page, discStatus]) => {
         if (!active) return;
         if (summary.revision !== quality.revision || summary.revision !== page.revision) {
           throw new Error("The catalogue changed during loading. Refresh to see the latest revision.");
@@ -50,6 +60,7 @@ export function DatasetsPage() {
           return;
         }
         setView({ summary, quality, page });
+        setDiscoveryStatus(discStatus);
       })
       .catch((e) => {
         if (active) {
@@ -114,6 +125,51 @@ export function DatasetsPage() {
         <MetricCard label="Duplicate rows" value={quality.duplicate_rows}
           subtext={quality.duplicate_groups + " repeated hashes"} />
       </div>
+      {discoveryStatus && (
+        <Card>
+          <SectionHeader
+            title="BioNovel Reference Index Status"
+            subtitle={`Policy ${discoveryStatus.calibration_status.policy_version} (${discoveryStatus.calibration_status.status}) · Visual embeddings: ${discoveryStatus.visual_embedding_status.replace(/_/g, " ")}`}
+            right={
+              <button
+                type="button"
+                disabled={busy || !summary.eligible || !plan}
+                className={button}
+                onClick={() => run(() => apiClient.buildDiscoveryReference(true))}
+              >
+                Build Reference Index
+              </button>
+            }
+          />
+          <div className="mt-3 grid gap-3 text-xs sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-lg border border-[#24362e] bg-[#0e1713] p-2.5">
+              <div className="text-slate-400">Index State</div>
+              <div className="mt-1 font-mono text-emerald-300">
+                {discoveryStatus.reference_status.replace(/_/g, " ")}
+              </div>
+            </div>
+            <div className="rounded-lg border border-[#24362e] bg-[#0e1713] p-2.5">
+              <div className="text-slate-400">Reference Entries</div>
+              <div className="mt-1 font-mono text-slate-100">
+                {discoveryStatus.reference_metadata?.total_entries ?? 0} total (
+                {discoveryStatus.reference_metadata?.acoustic_embedding_entries ?? 0} YAMNet 1024-D)
+              </div>
+            </div>
+            <div className="rounded-lg border border-[#24362e] bg-[#0e1713] p-2.5">
+              <div className="text-slate-400">Held-Out Excluded</div>
+              <div className="mt-1 font-mono text-amber-200">
+                {discoveryStatus.reference_metadata?.held_out_species.join(", ") || "none"}
+              </div>
+            </div>
+            <div className="rounded-lg border border-[#24362e] bg-[#0e1713] p-2.5">
+              <div className="text-slate-400">Calibration Records</div>
+              <div className="mt-1 font-mono text-slate-100">
+                {discoveryStatus.calibration_status.calibration_sample_count} (uncalibrated)
+              </div>
+            </div>
+          </div>
+        </Card>
+      )}
       {!summary.total ? <EmptyState icon={Files} title="No imported records"
         description="Import a local manifest to inspect sources, validate media and prepare independent evaluation groups." /> : <>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">

@@ -691,3 +691,174 @@ export interface DatasetPage {
     warnings: string[];
   }>;
 }
+
+export type DecisionCategory =
+  | "known_species"
+  | "potentially_unfamiliar_biology"
+  | "environmental_noise"
+  | "ambiguous";
+
+export interface DiscoveryPolicyConfig {
+  policy_version: string;
+  calibration_status: "uncalibrated" | "provisional" | "calibrated";
+  known_species_confidence: number;
+  known_species_margin: number;
+  biological_evidence_confidence: number;
+  environmental_noise_confidence: number;
+  novelty_similarity_threshold: number;
+  anomaly_score_threshold: number;
+  min_audio_rms: number;
+  min_image_dim: number;
+  require_reference_for_novelty: boolean;
+  require_reference_for_known: boolean;
+}
+
+export interface ReferenceIndexMetadata {
+  index_id: string;
+  dataset_revision?: number | null;
+  manifest_path?: string | null;
+  reference_split: "reference";
+  held_out_species: string[];
+  total_entries: number;
+  acoustic_embedding_entries: number;
+  visual_reference_entries: number;
+  tabular_reference_entries: number;
+  rejected_duplicates: number;
+  rejected_invalid: number;
+  excluded_non_reference: number;
+  excluded_held_out: number;
+  known_species: string[];
+  visual_species_coverage: string[];
+  acoustic_species_coverage: string[];
+  model_compatibility: Record<string, unknown>;
+  build_fingerprint: string;
+  built_at: string;
+}
+
+export interface DiscoveryStatusResponse {
+  engine_name: string;
+  offline_only: boolean;
+  reference_status: "ready" | "missing_reference" | "empty_reference";
+  reference_metadata?: ReferenceIndexMetadata | null;
+  visual_embedding_status: "unavailable_no_extractor";
+  visual_embedding_note: string;
+  calibration_status: {
+    status: "uncalibrated" | "provisional" | "calibrated";
+    policy_version: string;
+    calibration_sample_count: number;
+    scientific_performance_established: boolean;
+    thresholds: DiscoveryPolicyConfig;
+    note: string;
+  };
+  available_models: Record<string, unknown>;
+}
+
+export interface ReferenceBuildResponse {
+  status: "built" | "empty_reference_split" | "dataset_not_ready";
+  metadata?: ReferenceIndexMetadata | null;
+  anomaly_baseline_status?: string | null;
+  warnings: string[];
+}
+
+export interface DiscoveryAnalysisResponse {
+  observation_id: string;
+  decision_category: DecisionCategory;
+  candidate_species: Array<{
+    scientific_name?: string | null;
+    common_name?: string | null;
+    taxon_rank: string;
+    confidence: number;
+    model_name: string;
+    modality: string;
+    is_species_level: boolean;
+    in_reference_index?: boolean | null;
+    geo_occurrence_score?: number | null;
+  }>;
+  supported_taxonomic_rank: string;
+  original_model_predictions: Record<string, unknown>;
+  biological_evidence: {
+    has_biological_evidence: boolean;
+    strength: string;
+    max_confidence?: number | null;
+    camera_animal_detections: string[];
+    acoustic_biological_classes: string[];
+    recurring_pattern_count: number;
+    notes: string[];
+  };
+  environmental_evidence: {
+    has_environmental_evidence: boolean;
+    max_confidence?: number | null;
+    natural_environmental: string[];
+    anthropogenic_or_artefact: string[];
+    visual_non_biological: string[];
+    notes: string[];
+  };
+  reference_similarity: {
+    status: string;
+    reference_available: boolean;
+    reference_count: number;
+    acoustic_reference_count: number;
+    embedding_model?: string | null;
+    model_version?: string | null;
+    embedding_dim?: number | null;
+    max_cosine_similarity?: number | null;
+    mean_top_k_similarity?: number | null;
+    distance_to_nearest?: number | null;
+    nearest_matches: Array<{
+      sample_id: string;
+      source_dataset: string;
+      source_record_id?: string | null;
+      species_label?: string | null;
+      biological_label?: string | null;
+      cosine_similarity: number;
+    }>;
+    visual_embedding_status: string;
+    visual_embedding_note?: string | null;
+    reference_species_coverage: string[];
+    in_reference_species?: boolean | null;
+    notes: string[];
+  };
+  novelty_indicators: {
+    reference_novelty_score?: number | null;
+    acoustic_embedding_novelty: boolean;
+    reference_taxonomic_novelty: boolean;
+    novelty_basis: string;
+    anomaly_score?: number | null;
+    is_anomaly_outlier?: boolean | null;
+    anomaly_baseline_status: string;
+    is_globally_unknown_claimed: boolean;
+    notes: string[];
+  };
+  signal_quality: {
+    overall_acceptable: boolean;
+    audio_quality_ok?: boolean | null;
+    image_quality_ok?: boolean | null;
+    quality_warnings: string[];
+    missing_measurements: string[];
+  };
+  modality_availability: {
+    image_present: boolean;
+    video_present: boolean;
+    audio_present: boolean;
+    ecological_context_present: boolean;
+    modalities_analyzed: string[];
+    multimodal_relationship?: string | null;
+    missing_modalities: string[];
+    notes: string[];
+  };
+  supporting_evidence: string[];
+  contradicting_evidence: string[];
+  decision_reasons: string[];
+  uncertainty_reasons: string[];
+  recommended_investigation: string;
+  model_versions: Record<string, unknown>;
+  reference_version?: string | null;
+  calibration_status: {
+    status: string;
+    policy_version: string;
+    calibration_sample_count: number;
+    scientific_performance_established: boolean;
+    note: string;
+  };
+  warnings: string[];
+}

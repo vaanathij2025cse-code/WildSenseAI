@@ -15,6 +15,8 @@ import type {
   DatasetSummary,
   DecisionRule,
   DetectionEvent,
+  DiscoveryAnalysisResponse,
+  DiscoveryStatusResponse,
   EmbeddingRecord,
   FusionResponse,
   HealthResponse,
@@ -23,6 +25,7 @@ import type {
   PaginatedAlertsResponse,
   PaginatedObservationsResponse,
   PersistentObservation,
+  ReferenceBuildResponse,
   SampleMediaItem,
   SimilarityResult,
   VideoAnalysisResponse,
@@ -563,6 +566,22 @@ export const apiClient = {
       body: JSON.stringify(payload),
       signal,
     }),
+
+  // BioNovel Open-Set Discovery (Phase 3)
+  fetchDiscoveryStatus: (signal?: AbortSignal) =>
+    request<DiscoveryStatusResponse>("/api/v1/discovery/status", { signal }),
+  buildDiscoveryReference: (rebuild = true, signal?: AbortSignal) =>
+    request<ReferenceBuildResponse>("/api/v1/discovery/reference/build", {
+      method: "POST",
+      body: JSON.stringify({ rebuild }),
+      signal,
+    }),
+  analyzeDiscovery: (payload: Record<string, unknown>, signal?: AbortSignal) =>
+    request<DiscoveryAnalysisResponse>("/api/v1/discovery/analyze", {
+      method: "POST",
+      body: JSON.stringify(payload),
+      signal,
+    }),
 };
 
 export interface OrchestratedAnalysisResult {
@@ -576,6 +595,7 @@ export interface OrchestratedAnalysisResult {
   audio?: AudioAnalysisResponse | null;
   birdnet?: BirdNetAnalysisResponse | null;
   fusion?: FusionResponse | null;
+  discovery?: DiscoveryAnalysisResponse | null;
   anomalyCheck?: AnomalyResult | null;
   similarityCheck?: SimilarityResult | null;
   persistence?: {
@@ -614,6 +634,7 @@ export async function orchestrateMultimodalAnalysis(
   let audio: AudioAnalysisResponse | null = null;
   let birdnet: BirdNetAnalysisResponse | null = null;
   let fusion: FusionResponse | null = null;
+  let discovery: DiscoveryAnalysisResponse | null = null;
   let anomalyCheck: AnomalyResult | null = null;
   let similarityCheck: SimilarityResult | null = null;
   let persistence: { savedCount: number; triggeredAlertsCount: number } | null = null;
@@ -783,6 +804,60 @@ export async function orchestrateMultimodalAnalysis(
     }
   }
 
+  // BioNovel Open-Set Discovery Decision (Phase 3)
+  try {
+    params.onStage?.("Evaluating BioNovel open-set discovery decision...");
+    stagesRun.push("BioNovel Discovery Engine");
+    const visionEvents = [
+      ...(yoloImage?.detections || []),
+      ...(yoloVideo?.detections || []),
+      ...(wildlife?.detections || []),
+    ];
+    const audioEvents = [
+      ...(audio?.predictions || []),
+      ...(birdnet?.detection_events || []),
+    ];
+    const embPayload =
+      meanEmb && meanEmb.length === 1024
+        ? {
+            source: params.audio?.name || "audio_upload",
+            level: "recording",
+            model_name: "yamnet-tflite",
+            model_version: "1.0",
+            embedding_dim: 1024,
+            vector: meanEmb,
+            sensor_zone: ctxWithSession.sensor_zone,
+            labels: audio?.recording_summary.top_sounds.slice(0, 5).map((s) => s.label) || [],
+          }
+        : null;
+    discovery = await apiClient.analyzeDiscovery(
+      {
+        source: params.image?.name || params.video?.name || params.audio?.name || "multimodal_session",
+        vision_detections: visionEvents,
+        audio_predictions: audioEvents,
+        birdnet_predictions: birdnet?.predictions || [],
+        audio_summary_features: audio?.summary_features || null,
+        audio_embedding: embPayload,
+        fusion_response: fusion || null,
+        image_quality: yoloImage?.image_dimensions
+          ? {
+              valid: true,
+              width: yoloImage.image_dimensions.width,
+              height: yoloImage.image_dimensions.height,
+            }
+          : null,
+        context: ctxWithSession,
+        anomaly_result: anomalyCheck || null,
+      },
+      signal
+    );
+  } catch (err) {
+    if (err instanceof ApiError && err.isAborted) throw err;
+    nonFatalWarnings.push(
+      `BioNovel open-set decision unavailable: ${err instanceof Error ? err.message : String(err)}`
+    );
+  }
+
   // Explicit Persistence to SQLite when requested
   if (params.saveResults && (collectedEvents.length > 0 || (fusion?.observations?.length ?? 0) > 0)) {
     params.onStage?.("Persisting observations, embeddings & evaluating decision rules...");
@@ -838,6 +913,7 @@ export async function orchestrateMultimodalAnalysis(
     audio,
     birdnet,
     fusion,
+    discovery,
     anomalyCheck,
     similarityCheck,
     persistence,

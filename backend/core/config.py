@@ -189,6 +189,19 @@ class Settings(BaseModel):
         default_factory=lambda: _resolve_path("configs/decision_rules.json")
     )
 
+    # BioNovel Open-Set Discovery Engine defaults (Phase 3)
+    discovery_policy_version: str = Field(default="provisional-uncalibrated-v1")
+    discovery_calibration_status: str = Field(default="uncalibrated")
+    discovery_known_species_confidence: float = Field(default=0.50, ge=0.0, le=1.0)
+    discovery_known_species_margin: float = Field(default=0.10, ge=0.0, le=1.0)
+    discovery_biological_evidence_confidence: float = Field(default=0.35, ge=0.0, le=1.0)
+    discovery_environmental_noise_confidence: float = Field(default=0.40, ge=0.0, le=1.0)
+    discovery_novelty_similarity_threshold: float = Field(default=0.60, ge=-1.0, le=1.0)
+    discovery_anomaly_score_threshold: float = Field(default=0.60, ge=0.0, le=1.0)
+    discovery_min_image_dim: int = Field(default=32, ge=16, le=4096)
+    discovery_require_reference_for_novelty: bool = Field(default=True)
+    discovery_require_reference_for_known: bool = Field(default=False)
+
     @field_validator("audio_analysis_mode")
     @classmethod
     def validate_audio_analysis_mode(cls, value: str) -> str:
@@ -338,6 +351,38 @@ class Settings(BaseModel):
             ),
             "decision_rules_path": _resolve_path(
                 os.getenv("DECISION_RULES_PATH", "configs/decision_rules.json")
+            ),
+            "discovery_policy_version": (
+                os.getenv("DISCOVERY_POLICY_VERSION", "provisional-uncalibrated-v1").strip()
+                or "provisional-uncalibrated-v1"
+            ),
+            "discovery_calibration_status": (
+                os.getenv("DISCOVERY_CALIBRATION_STATUS", "uncalibrated").strip() or "uncalibrated"
+            ),
+            "discovery_known_species_confidence": float(
+                os.getenv("DISCOVERY_KNOWN_SPECIES_CONFIDENCE", "0.50")
+            ),
+            "discovery_known_species_margin": float(
+                os.getenv("DISCOVERY_KNOWN_SPECIES_MARGIN", "0.10")
+            ),
+            "discovery_biological_evidence_confidence": float(
+                os.getenv("DISCOVERY_BIOLOGICAL_EVIDENCE_CONFIDENCE", "0.35")
+            ),
+            "discovery_environmental_noise_confidence": float(
+                os.getenv("DISCOVERY_ENVIRONMENTAL_NOISE_CONFIDENCE", "0.40")
+            ),
+            "discovery_novelty_similarity_threshold": float(
+                os.getenv("DISCOVERY_NOVELTY_SIMILARITY_THRESHOLD", "0.60")
+            ),
+            "discovery_anomaly_score_threshold": float(
+                os.getenv("DISCOVERY_ANOMALY_SCORE_THRESHOLD", "0.60")
+            ),
+            "discovery_min_image_dim": int(os.getenv("DISCOVERY_MIN_IMAGE_DIM", "32")),
+            "discovery_require_reference_for_novelty": _parse_bool(
+                os.getenv("DISCOVERY_REQUIRE_REFERENCE_FOR_NOVELTY"), default=True
+            ),
+            "discovery_require_reference_for_known": _parse_bool(
+                os.getenv("DISCOVERY_REQUIRE_REFERENCE_FOR_KNOWN"), default=False
             ),
         }
         return cls(**kwargs)

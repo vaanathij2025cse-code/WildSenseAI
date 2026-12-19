@@ -421,6 +421,155 @@ export function AnalyzePage() {
             </div>
           )}
 
+          {/* BioNovel Open-Set Discovery Decision */}
+          {result.discovery && (
+            <Card>
+              <SectionHeader
+                title="BioNovel Discovery Engine — Open-Set Decision"
+                subtitle={`Policy: ${result.discovery.calibration_status.policy_version} (${result.discovery.calibration_status.status}) · Reference: ${result.discovery.reference_version ?? "not built"}`}
+                right={
+                  <span
+                    className={`inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-semibold uppercase tracking-wide ${
+                      result.discovery.decision_category === "known_species"
+                        ? "border-emerald-500/45 bg-emerald-950/50 text-emerald-300"
+                        : result.discovery.decision_category === "potentially_unfamiliar_biology"
+                          ? "border-amber-500/50 bg-amber-950/50 text-amber-200"
+                          : result.discovery.decision_category === "environmental_noise"
+                            ? "border-sky-500/40 bg-sky-950/40 text-sky-200"
+                            : "border-slate-500/50 bg-slate-800/60 text-slate-200"
+                    }`}
+                  >
+                    {result.discovery.decision_category.replace(/_/g, " ")}
+                  </span>
+                }
+              />
+
+              <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
+                <div className="rounded-lg border border-[#24362e] bg-[#0e1713] p-3 space-y-2">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-slate-400">Supported Rank</span>
+                    <TaxonomicRankBadge rank={result.discovery.supported_taxonomic_rank} />
+                  </div>
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-slate-400">Reference Status</span>
+                    <span className="font-mono text-slate-200">
+                      {result.discovery.reference_similarity.status.replace(/_/g, " ")}
+                    </span>
+                  </div>
+                  {result.discovery.reference_similarity.visual_embedding_status === "unavailable_no_extractor" && (
+                    <div className="text-[11px] text-amber-200/90">
+                      Visual embeddings: unavailable (self-supervised phase pending)
+                    </div>
+                  )}
+                  {result.discovery.reference_similarity.max_cosine_similarity != null && (
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-slate-400">Acoustic Max Cosine</span>
+                      <span className="font-mono text-emerald-300">
+                        {result.discovery.reference_similarity.max_cosine_similarity.toFixed(4)}
+                      </span>
+                    </div>
+                  )}
+                  {result.discovery.novelty_indicators.reference_novelty_score != null && (
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-slate-400">Reference Novelty Score</span>
+                      <span className="font-mono text-amber-200">
+                        {result.discovery.novelty_indicators.reference_novelty_score.toFixed(4)}
+                      </span>
+                    </div>
+                  )}
+                  <div className="text-[11px] text-slate-400">
+                    Novelty basis: {result.discovery.novelty_indicators.novelty_basis.replace(/_/g, " ")}
+                  </div>
+                </div>
+
+                <div className="rounded-lg border border-[#24362e] bg-[#0e1713] p-3 space-y-2 lg:col-span-2">
+                  <div className="text-xs font-medium text-slate-300">Candidate Species</div>
+                  {result.discovery.candidate_species.length === 0 ? (
+                    <p className="text-xs text-slate-400">No species-level or taxonomic candidates emitted.</p>
+                  ) : (
+                    <div className="space-y-1.5">
+                      {result.discovery.candidate_species.slice(0, 4).map((c, idx) => (
+                        <div
+                          key={`${c.model_name}-${c.scientific_name ?? c.common_name ?? idx}`}
+                          className="flex flex-wrap items-center justify-between gap-2 text-xs"
+                        >
+                          <div className="flex items-center gap-2">
+                            <span className="font-medium italic text-emerald-300">
+                              {c.scientific_name || c.common_name || "Unknown"}
+                            </span>
+                            <TaxonomicRankBadge rank={c.taxon_rank} />
+                            <span className="text-[11px] text-slate-400">({c.model_name})</span>
+                            {c.in_reference_index === true && (
+                              <span className="rounded bg-emerald-950/60 px-1.5 py-0.5 text-[10px] text-emerald-300">
+                                in reference
+                              </span>
+                            )}
+                            {c.in_reference_index === false && (
+                              <span className="rounded bg-amber-950/60 px-1.5 py-0.5 text-[10px] text-amber-200">
+                                absent from reference
+                              </span>
+                            )}
+                          </div>
+                          <div className="w-28">
+                            <ConfidenceBar value={c.confidence} />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3 text-xs">
+                <div className="rounded-lg border border-[#24362e] bg-[#0e1713] p-3">
+                  <div className="font-semibold text-emerald-300">Supporting Evidence</div>
+                  <ul className="mt-1.5 space-y-1 text-slate-300">
+                    {(result.discovery.supporting_evidence.length > 0
+                      ? result.discovery.supporting_evidence
+                      : result.discovery.decision_reasons
+                    ).map((item, i) => (
+                      <li key={i}>• {item}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="rounded-lg border border-[#24362e] bg-[#0e1713] p-3">
+                  <div className="font-semibold text-red-300">Contradicting Evidence</div>
+                  {result.discovery.contradicting_evidence.length === 0 ? (
+                    <p className="mt-1.5 text-slate-400">None detected.</p>
+                  ) : (
+                    <ul className="mt-1.5 space-y-1 text-red-200/90">
+                      {result.discovery.contradicting_evidence.map((item, i) => (
+                        <li key={i}>• {item}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+
+                <div className="rounded-lg border border-[#24362e] bg-[#0e1713] p-3">
+                  <div className="font-semibold text-amber-200">Scientific Uncertainty</div>
+                  {result.discovery.uncertainty_reasons.length === 0 ? (
+                    <p className="mt-1.5 text-slate-400">No major uncertainty flags raised.</p>
+                  ) : (
+                    <ul className="mt-1.5 space-y-1 text-amber-200/90">
+                      {result.discovery.uncertainty_reasons.map((item, i) => (
+                        <li key={i}>• {item}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+
+              <div className="mt-3 rounded-lg border border-emerald-500/25 bg-emerald-950/20 px-3 py-2 text-xs text-slate-200">
+                <span className="font-semibold text-emerald-300">Recommended Investigation: </span>
+                {result.discovery.recommended_investigation}
+              </div>
+              <p className="mt-2 text-[11px] text-slate-400">
+                {result.discovery.calibration_status.note}
+              </p>
+            </Card>
+          )}
+
           {/* Multimodal Fusion Evidence Cards */}
           {result.fusion && (
             <Card>

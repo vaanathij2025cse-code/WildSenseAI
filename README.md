@@ -109,6 +109,12 @@ Review the acquisition guide before downloading or replacing a catalogue. Histor
 - **Rules & Alerts:** `GET /api/v1/rules`, `POST /api/v1/rules/evaluate`, `PATCH /api/v1/rules/{rule_id}`, `GET /api/v1/alerts`, `GET /api/v1/alerts/{alert_id}`, `PATCH /api/v1/alerts/{alert_id}/status`. Rules live in [configs/decision_rules.json](configs/decision_rules.json); speculative high-risk rules ship disabled by default.
 - **Dashboard Summary:** `GET /api/v1/dashboard/summary` aggregates SQLite observations, alerts, and disk model readiness without triggering inference.
 
+### BioNovel Discovery Engine (Phase 3 Open-Set Recognition)
+- `GET /api/v1/discovery/status` — inspect reference index status, model availability, visual embedding availability (`unavailable_no_extractor`), and provisional uncalibrated threshold policy.
+- `POST /api/v1/discovery/reference/build` — build a reproducible SQLite reference index strictly from `split == "reference"` (excluding calibration, test, duplicates, and held-out *Equus quagga*).
+- `POST /api/v1/discovery/analyze` (and `POST /api/v1/discovery/analyze/media`) — classify observations into `known_species`, `potentially_unfamiliar_biology`, `environmental_noise`, or `ambiguous` with full supporting/contradicting evidence, uncertainty reasons, and investigation guidance.
+- `POST /api/v1/discovery/evaluate` — evaluate the open-set engine on `calibration` or `test` splits and write `evaluation/results/open_set_evaluation.json`. See [OPEN_SET_METHODOLOGY.md](docs/OPEN_SET_METHODOLOGY.md) and [BIONOVEL_IMPLEMENTATION.md](docs/BIONOVEL_IMPLEMENTATION.md).
+
 ## Frontend dashboard
 - **Pages (`/`, `/datasets`, `/analyze`, `/wildlife`, `/acoustic`, `/biodiversity`, `/anomalies`, `/observations`, `/alerts`, `/settings`):** Modular React + Vite + Tailwind CSS + Recharts + Lucide UI connected to FastAPI via [frontend/src/services/apiClient.ts](frontend/src/services/apiClient.ts).
 - **Hackathon Adaptability:** Toggle enabled routes, labels, default monitoring profiles, confidence thresholds, and feature flags from [frontend/src/config/appConfig.ts](frontend/src/config/appConfig.ts) without rewriting page logic.
