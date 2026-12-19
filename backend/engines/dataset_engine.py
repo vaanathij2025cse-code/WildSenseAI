@@ -21,7 +21,7 @@ from backend.schemas.dataset import DatasetSample, SplitRequest
 Annotation = dict[str, str | float | int | bool | None]
 MISSING = {"", "na", "n/a", "none", "null", "unknown", "unreported", "-"}
 RANKS = {"subspecies", "species", "genus", "family", "order", "class", "phylum", "kingdom"}
-MEDIA = {".wav": "audio", ".flac": "audio", ".mp3": "audio",
+MEDIA = {".wav": "audio", ".flac": "audio", ".mp3": "audio", ".ogg": "audio",
          ".jpg": "image", ".jpeg": "image", ".png": "image"}
 
 
@@ -227,7 +227,7 @@ def inspect_media(sample: DatasetSample, data: bytes, settings: Settings) -> Non
                 image.load()
         else:
             with sf.SoundFile(io.BytesIO(data)) as audio:
-                if audio.format not in {"WAV", "WAVEX", "FLAC", "MP3"}:
+                if audio.format not in {"WAV", "WAVEX", "FLAC", "MP3", "OGG"}:
                     sample.errors.append("unsupported_media")
                     return
                 sample.sample_rate = audio.samplerate

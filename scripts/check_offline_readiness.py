@@ -28,6 +28,8 @@ def main() -> int:
         action="store_true",
         help="Run actual offline CPU inference across all 5 pretrained models with proxy-blocked network.",
     )
+    parser.add_argument("--image", default="wildlife/bengal_tiger.jpg", help="Image relative to sample_inputs")
+    parser.add_argument("--audio", default="birdnet/indian_peafowl.wav", help="Recording relative to sample_inputs")
     args = parser.parse_args()
 
     from backend.core.config import Settings
@@ -48,6 +50,7 @@ def main() -> int:
         ("SpeciesNet Taxonomy", "models/speciesnet/taxonomy_release.20260609.txt"),
         ("SpeciesNet Geofence", "models/speciesnet/geofence_release.20260609.json"),
         ("SpeciesNet Info", "models/speciesnet/info.json"),
+        ("SpeciesNet Labels", "models/speciesnet/always_crop_99710272_22x8_v12_epoch_00148.labels.20260609.txt"),
         (
             "MegaDetector v5a",
             "models/speciesnet/https___github.com_agentmorris_MegaDetector_releases_download_v5.0_md_v5a.0.1.pt",
@@ -87,7 +90,8 @@ def main() -> int:
     db_ok, db_msg = check_database_health(settings.sqlite_db_path)
     checks.append(("SQLite Database", db_ok, f"{settings.sqlite_db_path.name} ({db_msg})"))
 
-    samples_count = len([p for p in (PROJECT_ROOT / "sample_inputs").rglob("*") if p.is_file() and p.suffix.lower() in {".jpg", ".jpeg", ".png", ".wav", ".mp3", ".flac", ".mp4"}])
+    samples_count = sum(p.is_file() and p.suffix.lower() in {".jpg", ".jpeg", ".png", ".wav", ".mp3", ".flac", ".mp4"}
+                        for p in settings.sample_inputs_dir.rglob("*"))
     checks.append(("Local Sample Media", samples_count >= 5, f"{samples_count} media files"))
 
     # Optional real offline inference check across ALL 5 models
@@ -102,19 +106,23 @@ def main() -> int:
         from backend.services.vision_service import VisionService
         from backend.services.wildlife_service import WildlifeService
 
-        tiger_img = PROJECT_ROOT / "sample_inputs/wildlife/bengal_tiger.jpg"
-        peafowl_wav = PROJECT_ROOT / "sample_inputs/birdnet/indian_peafowl.wav"
+        from backend.engines.dataset_engine import safe_path
 
-        y_res = VisionService(settings).analyze_image_bytes(tiger_img.read_bytes(), filename=tiger_img.name, save_annotated=False)
+        probe_image = safe_path(settings.sample_inputs_dir, args.image)
+        probe_audio = safe_path(settings.sample_inputs_dir, args.audio)
+        if not probe_image.is_file() or not probe_audio.is_file():
+            parser.error("Missing probe files. Supply --image and --audio relative to sample_inputs.")
+
+        y_res = VisionService(settings).analyze_image_bytes(probe_image.read_bytes(), filename=probe_image.name, save_annotated=False)
         checks.append(("Offline Inference: YOLO11n", y_res.total_count >= 0, f"{y_res.total_count} objects"))
 
-        w_res = WildlifeService(settings).analyze_image_bytes(tiger_img.read_bytes(), filename=tiger_img.name, save_annotated=False)
+        w_res = WildlifeService(settings).analyze_image_bytes(probe_image.read_bytes(), filename=probe_image.name, save_annotated=False)
         checks.append(("Offline Inference: MegaDetector+SpeciesNet", w_res.total_detections >= 1, f"{w_res.total_detections} wildlife ({w_res.inference_latency_ms} ms)"))
 
-        a_res = AudioService(settings).analyze_audio_bytes(peafowl_wav.read_bytes(), filename=peafowl_wav.name, analysis_mode="yamnet")
+        a_res = AudioService(settings).analyze_audio_bytes(probe_audio.read_bytes(), filename=probe_audio.name, analysis_mode="yamnet")
         checks.append(("Offline Inference: YAMNet", len(a_res.predictions) >= 1, f"{len(a_res.predictions)} predictions, emb={a_res.recording_summary.embedding_dim}-D"))
 
-        b_res = BirdNetService(settings).analyze_audio_bytes(peafowl_wav.read_bytes(), filename=peafowl_wav.name, confidence_threshold=0.25)
+        b_res = BirdNetService(settings).analyze_audio_bytes(probe_audio.read_bytes(), filename=probe_audio.name, confidence_threshold=0.25)
         checks.append(("Offline Inference: BirdNET V2.4", len(b_res.predictions) >= 1, f"top={b_res.predictions[0].scientific_name if b_res.predictions else 'none'} ({b_res.inference_latency_ms} ms)"))
 
     print("\n=== WildSense AI Offline Readiness Report ===")

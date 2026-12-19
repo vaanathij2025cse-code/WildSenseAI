@@ -1,0 +1,612 @@
+{
+  "partition": "reference",
+  "audio": [
+    {
+      "source": "3-142005-A-10.wav",
+      "model": "YAMNet",
+      "elapsed_ms": 18067.78,
+      "warnings": [],
+      "top": [
+        [
+          "Water",
+          0.9912
+        ],
+        [
+          "Rain",
+          0.9911
+        ],
+        [
+          "Rain on surface",
+          0.8662
+        ]
+      ],
+      "dimensions": 1024
+    },
+    {
+      "source": "Pavo+cristatus.wav",
+      "model": "YAMNet",
+      "elapsed_ms": 1863.73,
+      "warnings": [],
+      "top": [
+        [
+          "Animal",
+          0.9995
+        ],
+        [
+          "Domestic animals, pets",
+          0.9976
+        ],
+        [
+          "Cat",
+          0.995
+        ]
+      ],
+      "dimensions": 1024
+    },
+    {
+      "source": "4-187769-A-14.wav",
+      "model": "YAMNet",
+      "elapsed_ms": 762.78,
+      "warnings": [],
+      "top": [
+        [
+          "Animal",
+          0.8955
+        ],
+        [
+          "Wild animals",
+          0.891
+        ],
+        [
+          "Bird",
+          0.8892
+        ]
+      ],
+      "dimensions": 1024
+    },
+    {
+      "source": "4-163609-A-16.wav",
+      "model": "YAMNet",
+      "elapsed_ms": 1316.16,
+      "warnings": [],
+      "top": [
+        [
+          "Explosion",
+          0.7152
+        ],
+        [
+          "Vehicle",
+          0.7044
+        ],
+        [
+          "Fireworks",
+          0.6769
+        ]
+      ],
+      "dimensions": 1024
+    },
+    {
+      "source": "2-87781-A-10.wav",
+      "model": "YAMNet",
+      "elapsed_ms": 1814.93,
+      "warnings": [],
+      "top": [
+        [
+          "Rain",
+          0.951
+        ],
+        [
+          "Water",
+          0.9116
+        ],
+        [
+          "Raindrop",
+          0.8484
+        ]
+      ],
+      "dimensions": 1024
+    },
+    {
+      "source": "3-143929-A-10.wav",
+      "model": "YAMNet",
+      "elapsed_ms": 1454.71,
+      "warnings": [],
+      "top": [
+        [
+          "Rain",
+          0.8604
+        ],
+        [
+          "Rain on surface",
+          0.7751
+        ],
+        [
+          "Water",
+          0.7243
+        ]
+      ],
+      "dimensions": 1024
+    },
+    {
+      "source": "4-130584-A-4.wav",
+      "model": "YAMNet",
+      "elapsed_ms": 1819.67,
+      "warnings": [],
+      "top": [
+        [
+          "Speech",
+          0.8006
+        ],
+        [
+          "Telephone",
+          0.2419
+        ],
+        [
+          "Buzzer",
+          0.2304
+        ]
+      ],
+      "dimensions": 1024
+    },
+    {
+      "source": "3-155642-B-11.wav",
+      "model": "YAMNet",
+      "elapsed_ms": 2421.2,
+      "warnings": [],
+      "top": [
+        [
+          "Ocean",
+          0.987
+        ],
+        [
+          "Thunderstorm",
+          0.9805
+        ],
+        [
+          "Water",
+          0.9757
+        ]
+      ],
+      "dimensions": 1024
+    },
+    {
+      "source": "2-108760-A-14.wav",
+      "model": "YAMNet",
+      "elapsed_ms": 2010.59,
+      "warnings": [],
+      "top": [
+        [
+          "Animal",
+          0.9108
+        ],
+        [
+          "Bird",
+          0.9021
+        ],
+        [
+          "Wild animals",
+          0.8986
+        ]
+      ],
+      "dimensions": 1024
+    },
+    {
+      "source": "4-166661-A-10.wav",
+      "model": "YAMNet",
+      "elapsed_ms": 995.51,
+      "warnings": [],
+      "top": [
+        [
+          "Water",
+          0.9165
+        ],
+        [
+          "Rain",
+          0.7748
+        ],
+        [
+          "Ocean",
+          0.7659
+        ]
+      ],
+      "dimensions": 1024
+    },
+    {
+      "source": "1-59513-A-0.wav",
+      "model": "YAMNet",
+      "elapsed_ms": 1054.71,
+      "warnings": [],
+      "top": [
+        [
+          "Animal",
+          0.9974
+        ],
+        [
+          "Domestic animals, pets",
+          0.994
+        ],
+        [
+          "Dog",
+          0.9894
+        ]
+      ],
+      "dimensions": 1024
+    },
+    {
+      "source": "1-51036-A-16.wav",
+      "model": "YAMNet",
+      "elapsed_ms": 1021.23,
+      "warnings": [],
+      "top": [
+        [
+          "Ocean",
+          0.849
+        ],
+        [
+          "Waves, surf",
+          0.8074
+        ],
+        [
+          "Water",
+          0.7937
+        ]
+      ],
+      "dimensions": 1024
+    },
+    {
+      "source": "4-159609-B-14.wav",
+      "model": "YAMNet",
+      "elapsed_ms": 831.34,
+      "warnings": [],
+      "top": [
+        [
+          "Animal",
+          0.9997
+        ],
+        [
+          "Wild animals",
+          0.9992
+        ],
+        [
+          "Bird",
+          0.9991
+        ]
+      ],
+      "dimensions": 1024
+    },
+    {
+      "source": "2-109371-C-16.wav",
+      "model": "YAMNet",
+      "elapsed_ms": 720.18,
+      "warnings": [],
+      "top": [
+        [
+          "Vehicle",
+          0.7993
+        ],
+        [
+          "Bus",
+          0.4146
+        ],
+        [
+          "Rail transport",
+          0.2673
+        ]
+      ],
+      "dimensions": 1024
+    },
+    {
+      "source": "4-204618-A-11.wav",
+      "model": "YAMNet",
+      "elapsed_ms": 661.99,
+      "warnings": [],
+      "top": [
+        [
+          "Ocean",
+          0.8213
+        ],
+        [
+          "Stream",
+          0.7819
+        ],
+        [
+          "Water",
+          0.7663
+        ]
+      ],
+      "dimensions": 1024
+    },
+    {
+      "source": "1-100032-A-0.wav",
+      "model": "YAMNet",
+      "elapsed_ms": 763.26,
+      "warnings": [],
+      "top": [
+        [
+          "Dog",
+          0.7202
+        ],
+        [
+          "Domestic animals, pets",
+          0.6699
+        ],
+        [
+          "Bow-wow",
+          0.5963
+        ]
+      ],
+      "dimensions": 1024
+    },
+    {
+      "source": "1-18755-A-4.wav",
+      "model": "YAMNet",
+      "elapsed_ms": 756.92,
+      "warnings": [],
+      "top": [
+        [
+          "Animal",
+          0.9961
+        ],
+        [
+          "Frog",
+          0.9945
+        ],
+        [
+          "Wild animals",
+          0.9894
+        ]
+      ],
+      "dimensions": 1024
+    },
+    {
+      "source": "5-242490-A-14.wav",
+      "model": "YAMNet",
+      "elapsed_ms": 747.37,
+      "warnings": [],
+      "top": [
+        [
+          "Wild animals",
+          0.9786
+        ],
+        [
+          "Bird",
+          0.9721
+        ],
+        [
+          "Bird vocalization, bird call, bird song",
+          0.9422
+        ]
+      ],
+      "dimensions": 1024
+    },
+    {
+      "source": "5-208810-B-11.wav",
+      "model": "YAMNet",
+      "elapsed_ms": 726.09,
+      "warnings": [],
+      "top": [
+        [
+          "Ocean",
+          0.9905
+        ],
+        [
+          "Water",
+          0.9819
+        ],
+        [
+          "Waves, surf",
+          0.9701
+        ]
+      ],
+      "dimensions": 1024
+    }
+  ],
+  "vision": [
+    {
+      "source": "S1/D04/D04_R4/S1_D04_R4_PICT0120.JPG",
+      "model": "YOLO11n",
+      "elapsed_ms": 12748.87,
+      "warnings": [],
+      "predictions": [
+        [
+          "giraffe",
+          null,
+          0.9047
+        ]
+      ]
+    },
+    {
+      "source": "S1/D04/D04_R4/S1_D04_R4_PICT0120.JPG",
+      "model": "MegaDetector v5a + SpeciesNet 4.0.3a",
+      "elapsed_ms": 183077.56,
+      "warnings": [],
+      "predictions": [
+        [
+          "giraffe",
+          "Giraffa camelopardalis",
+          0.9937
+        ]
+      ]
+    },
+    {
+      "source": "S1/F04/F04_R1/S1_F04_R1_PICT0240.JPG",
+      "model": "YOLO11n",
+      "elapsed_ms": 339.38,
+      "warnings": [],
+      "predictions": [
+        [
+          "horse",
+          null,
+          0.3467
+        ]
+      ]
+    },
+    {
+      "source": "S1/F04/F04_R1/S1_F04_R1_PICT0240.JPG",
+      "model": "MegaDetector v5a + SpeciesNet 4.0.3a",
+      "elapsed_ms": 11568.4,
+      "warnings": [],
+      "predictions": [
+        [
+          "impala",
+          "Aepyceros melampus",
+          0.9541
+        ]
+      ]
+    },
+    {
+      "source": "S1/E13/E13_R1/S1_E13_R1_PICT0140.JPG",
+      "model": "YOLO11n",
+      "elapsed_ms": 62.27,
+      "warnings": [],
+      "predictions": [
+        [
+          "cow",
+          null,
+          0.8954
+        ],
+        [
+          "cow",
+          null,
+          0.6417
+        ],
+        [
+          "cow",
+          null,
+          0.2876
+        ]
+      ]
+    },
+    {
+      "source": "S1/E13/E13_R1/S1_E13_R1_PICT0140.JPG",
+      "model": "MegaDetector v5a + SpeciesNet 4.0.3a",
+      "elapsed_ms": 17432.1,
+      "warnings": [],
+      "predictions": [
+        [
+          "african buffalo",
+          "Syncerus caffer",
+          0.9616
+        ],
+        [
+          "african buffalo",
+          "Syncerus caffer",
+          0.8741
+        ],
+        [
+          "mammal",
+          null,
+          0.6658
+        ]
+      ]
+    }
+  ],
+  "birdnet": {
+    "source": "Pavo+cristatus.wav",
+    "elapsed_ms": 3850.09,
+    "warnings": [
+      "Repeated BirdNET detections across time windows indicate recurring vocal activity, not the number of individual birds present."
+    ],
+    "model": "birdnet-v2.4",
+    "predictions": [
+      {
+        "common_name": "Indian Peafowl",
+        "scientific_name": "Pavo cristatus",
+        "confidence": 0.9092,
+        "start_sec": 0.0,
+        "end_sec": 3.0,
+        "window_index": 0,
+        "is_species": true,
+        "geo_occurrence_score": null,
+        "raw_label": "Pavo cristatus_Indian Peafowl"
+      },
+      {
+        "common_name": "Indian Peafowl",
+        "scientific_name": "Pavo cristatus",
+        "confidence": 0.9585,
+        "start_sec": 3.0,
+        "end_sec": 6.0,
+        "window_index": 1,
+        "is_species": true,
+        "geo_occurrence_score": null,
+        "raw_label": "Pavo cristatus_Indian Peafowl"
+      },
+      {
+        "common_name": "Indian Peafowl",
+        "scientific_name": "Pavo cristatus",
+        "confidence": 0.9417,
+        "start_sec": 6.0,
+        "end_sec": 9.0,
+        "window_index": 2,
+        "is_species": true,
+        "geo_occurrence_score": null,
+        "raw_label": "Pavo cristatus_Indian Peafowl"
+      },
+      {
+        "common_name": "Indian Peafowl",
+        "scientific_name": "Pavo cristatus",
+        "confidence": 0.9267,
+        "start_sec": 9.0,
+        "end_sec": 12.0,
+        "window_index": 3,
+        "is_species": true,
+        "geo_occurrence_score": null,
+        "raw_label": "Pavo cristatus_Indian Peafowl"
+      },
+      {
+        "common_name": "Indian Peafowl",
+        "scientific_name": "Pavo cristatus",
+        "confidence": 0.8573,
+        "start_sec": 12.0,
+        "end_sec": 14.7311,
+        "window_index": 4,
+        "is_species": true,
+        "geo_occurrence_score": null,
+        "raw_label": "Pavo cristatus_Indian Peafowl"
+      }
+    ]
+  },
+  "similarity": {
+    "query": "Pavo+cristatus.wav",
+    "elapsed_ms": 67.12,
+    "warnings": [],
+    "nearest": [
+      [
+        "4-187769-A-14.wav",
+        0.516247
+      ],
+      [
+        "1-59513-A-0.wav",
+        0.498062
+      ],
+      [
+        "1-18755-A-4.wav",
+        0.49635
+      ]
+    ]
+  },
+  "clustering": {
+    "elapsed_ms": 192.54,
+    "warnings": [],
+    "points": 19,
+    "clusters": 3,
+    "outliers": 5,
+    "eps": 0.35,
+    "min_samples": 2
+  },
+  "fusion_image": "S1/D04/D04_R4/S1_D04_R4_PICT0120.JPG",
+  "fusion": {
+    "pairing": "independent sources, no shared session",
+    "elapsed_ms": 7.07,
+    "warnings": [
+      "Visual capture_timestamp is missing; upload/processing timestamps are not assumed to represent actual capture time.",
+      "Missing matching sensor zone/coordinates and no confirmed shared session.",
+      "Audio recording_start_timestamp is missing; window offsets remain relative and absolute temporal alignment cannot be confirmed."
+    ],
+    "relationships": {
+      "visual_only": 1,
+      "acoustic_only": 1
+    },
+    "inputs": 6
+  }
+}

@@ -1,6 +1,6 @@
 # WildSense AI — Model & Sample Data Provenance Inventory
 
-These are historical provenance records, sizes, license notices and performance estimates. See [restoration and verification](ASSET_RESTORATION.md) before using any local copy. The original BirdNET meta-model digest below has **65 hex digits and is invalid**. Obtain a trusted SHA-256 before accepting that file.
+The twelve sizes and SHA-256 digests below were checked against the official files in Phase 2B. Historical performance estimates and sample references are separate from [measured pilot results](RUNTIME_VERIFICATION.md).
 
 ---
 
@@ -55,13 +55,13 @@ These are historical provenance records, sizes, license notices and performance 
 - **Source:** `https://zenodo.org/records/15050749/files/BirdNET_v2.4_tflite.zip`
 - **Licenses (STRICT SEPARATION):**
   - **Code (`birdnet-team/BirdNET-Analyzer` & `birdnet`):** **MIT License**
-  - **Pretrained Model Weights (`audio-model.tflite`, `meta-model.tflite`):** **CC BY-NC-SA 4.0 (Attribution-NonCommercial-ShareAlike 4.0 International)** — **NON-COMMERCIAL RESTRICTION APPLIES.** Commercial deployment requires separate licensing or migrating to an Apache-2.0 release (e.g., BirdNET+ V3.0).
+  - **Pretrained weights** — the [Zenodo record](https://zenodo.org/records/15050749) metadata lists CC BY-NC 4.0. This repository previously recorded CC BY-NC-SA 4.0. Keep noncommercial use and attribution, retain the more restrictive share-alike notice pending clarification and verify terms with the authors before redistribution. The archive MD5 matched the published `c13f7fd28a5f7a3b092cd993087f93f7`. The meta-model SHA-256 below was recalculated from the verified original archive.
 - **Downloaded Files (`models/birdnet/`):**
 
 | File | Size (bytes) | SHA-256 |
 | --- | ---: | --- |
 | `audio-model.tflite` | 51,726,412 | `55f3e4055b1a13bfa9a2452731d0d34f6a02d6b775a334362665892794165e4c` |
-| `meta-model.tflite` | 29,526,096 | Invalid historical value, do not use — `33aea6d21cc887d2414e9596d22531a480a3e5f4770c22aa257f217fb757d4653` |
+| `meta-model.tflite` | 29,526,096 | `33aea6d21cc887d2414e9596d2531a480a3e5f4770c22aa257f217fb757d4653` |
 | `en_us.txt` | 259,740 | `b50b77b7c3dfe40cd637e8cccdca0173a0a4ddee8867b830ff3c1a566f477f16` |
 
 - **Input / Output:** `48,000 Hz` mono `float32` in `3.0 s` (`144,000`-sample) windows → `6,522` classes (`6,421` birds, ~`90` other vocal fauna, `11` non-species classes explicitly masked from `species`), plus optional `[lat, lon, week]` seasonal occurrence filtering.

@@ -35,7 +35,14 @@ Startup initializes `data/wildsense.db` with tables and indexes if absent. Back 
 
 ## Dataset Intelligence
 
-Open `/datasets` to import an authorized local CSV or JSONL manifest, inspect quality findings and prepare evaluation splits. See the [dataset card](docs/DATASET_CARD.md) for the seven API operations, manifest format and dry-run validator. Review the [source register](docs/DATASET_SOURCES.md) for provenance requirements. The catalogue starts empty.
+Open `/datasets` to inspect the local catalogue. The [Phase 2B pilot](docs/DATASET_ACQUISITION.md) has 69 eligible records from four public sources and 43 reference, 13 calibration and 13 test rows. All five model integrations ran locally. See [runtime verification](docs/RUNTIME_VERIFICATION.md), the [dataset card](docs/DATASET_CARD.md) and [source register](docs/DATASET_SOURCES.md). The aggregate evidence is tracked. A fresh checkout begins empty because the media, weights and SQLite database are ignored.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/acquire_dataset.py --dry-run
+.\.venv\Scripts\python.exe scripts/validate_dataset.py
+```
+
+Review the acquisition guide before downloading or replacing a catalogue. Historical CLI examples below refer to the original demonstration pack. Use the guide's reference probes for the new pilot.
 
 ## API and CLI examples
 
@@ -84,7 +91,7 @@ Open `/datasets` to import an authorized local CSV or JSONL manifest, inspect qu
 
 ### Acoustic Modes, Limitations & Licensing
 - **YAMNet (`auto` / `yamnet`):** Runs local Google YAMNet (`models/yamnet/yamnet.tflite`, 521 AudioSet classes, Apache-2.0) on CPU via `ai-edge-litert`. Predictions are timestamped (`0.96 s` window / `0.48 s` hop) with pooled `1024`-D embeddings and measured inference latency. AudioSet labels are general acoustic/environmental categories (`species` remains `null`).
-- **BirdNET V2.4 (`birdnet` / `/api/v1/birdnet/*`):** Runs local BirdNET V2.4 (`models/birdnet/audio-model.tflite`, `6,522` classes across birds and 11 non-species classes) via `ai-edge-litert` at `48,000 Hz` in `3.0 s` windows. **Important License Note:** `BirdNET-Analyzer` code is MIT-licensed, whereas pretrained BirdNET V2.4 weights are licensed under **CC BY-NC-SA 4.0** (non-commercial restriction).
+- **BirdNET V2.4 (`birdnet` / `/api/v1/birdnet/*`):** Runs local BirdNET V2.4 (`models/birdnet/audio-model.tflite`, `6,522` classes across birds and 11 non-species classes) via `ai-edge-litert` at `48,000 Hz` in `3.0 s` windows. **Important License Note:** `BirdNET-Analyzer` code is MIT-licensed, while the pretrained weights carry noncommercial restrictions. See the [license discrepancy](docs/MODEL_INVENTORY.md) before sharing.
 - **Combined Mode (`combined`):** Runs YAMNet (`16 kHz` + `1024`-D embeddings) and BirdNET (`48 kHz` decoded directly from original audio) together without letting broad YAMNet `Bird` labels claim independent species confirmation or conflating repeated call detections with individual bird counts.
 - **Signal Baseline (`signal_baseline`):** Pass `analysis_mode=signal_baseline` (API) or `--mode signal_baseline` (CLI) to extract DSP features without running any classifier (`predictions: []`).
 - **Offline Safeguard:** Missing local YAMNet/BirdNET weights or `AUDIO_MODEL_PATH` targets fail explicitly with HTTP `503` (`ModelNotFoundError`) and never trigger network downloads at inference time.

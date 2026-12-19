@@ -2,7 +2,17 @@
 
 ## Purpose and current inventory
 
-The catalogue supports Mission 02 data inspection, reproducible reference preparation and later evaluation. It does not train models, set thresholds or create observation records. At implementation time `datasets/` contained only .gitkeep. Running `.\.venv\Scripts\python.exe scripts/validate_dataset.py` returned revision 0, no manifest, **0 imported rows, 0 eligible rows, 0 sources and no splits**. The empty result exits 1. Empty error and warning maps provide no evidence of data quality. See [sources and provenance](DATASET_SOURCES.md).
+The [Phase 2B pilot](DATASET_ACQUISITION.md) imported 69 eligible records from four public sources. It contains 32 recordings, 28 photographs and nine ecological rows, with 69 distinct hashes. Ten scientific species names occur across all modalities. Thirty ESC-50 clips and four mixed-label camera sequences have no scientific name. They are not automatically unknown species. A clean Git checkout still has no media or database. See the [source register](DATASET_SOURCES.md) and [validation output](../evaluation/results/dataset_validation.json).
+
+| Partition | Audio | Images | Tabular | Total | Noise | Ambiguous |
+|---|---:|---:|---:|---:|---:|---:|
+| Reference | 20 | 14 | 9 | 43 | 10 | 2 |
+| Calibration | 9 | 4 | 0 | 13 | 3 | 1 |
+| Test | 3 | 10 | 0 | 13 | 2 | 1 |
+
+The last two columns are subsets. All six plains zebra (*Equus quagga*) sequences were explicitly held out because zebra has the same coverage as the three other single-label camera classes. This avoids the default preference for rare classes. Seed 42 initially yielded just one calibration image. Before inference, a metadata-only search selected split seed 2671 for coverage of the three known camera classes, both biological and noise audio, and ambiguous records in every partition, with at least two noise clips per partition and the peafowl WAV in reference. No scores or thresholds were involved. No augmentation was applied.
+
+Validation found zero shared hashes, zero shared declared recording groups and no held-out species outside test. Different sequences may share a station. Different files may share an undocumented source session. Independence beyond recorded group identifiers and hashes is unverified. No geographically independent test, held-out audio taxon or ecological test set exists here. All 69 rows lack canonical habitat, exact coordinate pairs and timezone-qualified capture times. Available locality and local date fields remain in raw metadata. This limits ecological and spatiotemporal conclusions.
 
 ## Import and review
 
@@ -50,7 +60,7 @@ The CLI exits 0 for a nonempty catalogue with no excluded rows, 1 for empty or i
 
 Empty strings and placeholders including NA, N/A, null and unknown are treated as missing in normalized fields. Source scalars remain in separate SQLite annotation JSON. Extra tabular columns remain raw and are not joined to media automatically. CSV scalar strings and JSON numbers can hash differently. Preserve measurement types and units across files.
 
-JPEG and PNG frames are decoded with Pillow, with both sides at least 16 pixels. WAV, FLAC and MP3 are decoded in blocks with SoundFile, checking finite samples, positive frame counts, 8–192 kHz and up to eight channels. Missing or corrupt media are excluded. Identical hashes with divergent scientific names, ranks or biological labels exclude all affected rows. Other duplicates are flagged and retained together. **Counts are rows, not individuals.** Choose a representative per duplicate set before estimating biological prevalence or computing weighted metrics.
+JPEG and PNG frames are decoded with Pillow, with both sides at least 16 pixels. WAV, FLAC, MP3 and OGG are decoded in blocks with SoundFile, checking finite samples, positive frame counts, 8–192 kHz and up to eight channels. Missing or corrupt media are excluded. Identical hashes with divergent scientific names, ranks or biological labels exclude all affected rows. Other duplicates are flagged and retained together. **Counts are rows, not individuals.** Choose a representative per duplicate set before estimating biological prevalence or computing weighted metrics.
 
 ## Storage, endpoints and bounds
 
@@ -75,4 +85,4 @@ Configure through the root environment. Control requests are limited to 32 KiB. 
 2. Supply `held_out_species` as an array of normalized scientific binomials to pre-register withheld species. An empty array disables withholding. When omitted and at least two eligible species exist, the default withholds one fifth rounded down, at least one and at most 100. Species present in fewer components are selected first, with seeded tie breaking. This favors rare species and may bias scores. Report that choice or pre-register an independent list.
 3. Pin every component containing a withheld binomial, including subspecies and matching unranked names, to test. Reserve reference coverage for each remaining ranked species. Aim for 20% each of **groups** in calibration and test, with the remainder in reference. Constraints take precedence over proportions. If these partitions cannot all be populated, preparation fails. Review session links and the holdout list. Never split a session to hit a target.
 4. Review held_out, known, other and unlabelled assignments. A test group may contain both known and withheld taxa. A catalogue with no withheld species cannot establish open-set performance. Reference-level withholding cannot establish that a pretrained model has never encountered a taxon.
-5. Use reference to build the comparison set and calibration alone to tune thresholds. Freeze the protocol and evaluate test once. The local API exposes assignments for auditing and does not enforce researcher access separation. No evaluation metrics are available for the current empty catalogue.
+5. Use reference to build the comparison set and calibration alone to tune thresholds. Freeze the protocol and evaluate test once. The local API exposes assignments for auditing and does not enforce researcher access separation. Only reference smoke tests have run. Field metrics are unmeasured.

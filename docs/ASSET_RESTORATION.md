@@ -4,7 +4,7 @@ Only placeholders ship in `models/`, `sample_inputs/` and `datasets/`. Work from
 
 ## Verify before loading
 
-Stage files outside the repository first. The [inventory](MODEL_INVENTORY.md) records the release, exact filename, byte count and historical SHA-256 for each of 12 model files. Eleven digests have the expected length. **BirdNET meta-model.tflite has a malformed 65-digit digest.** Recover the correct digest from a trusted independent release manifest or verified original backup. Never truncate it or trust a digest calculated only from the unverified candidate. Keep that file quarantined until verified.
+Stage files outside the tracked tree. All 12 model SHA-256 values in the [inventory](MODEL_INVENTORY.md) were checked against official releases in Phase 2B. See [reproduction commands](DATASET_ACQUISITION.md) for the exact archives and verified Python 3.11 environment.
 
 Use this PowerShell function for each file, supplying the expected size and digest from the trusted record. The example checks YOLO in a sibling staging directory. A mismatch stops verification. Check provenance and release version before replacing anything. Only load trusted PyTorch and joblib files.
 
@@ -27,9 +27,9 @@ Copy only verified files to the following destinations. The notices here summari
 | `models/yolo11n.pt` | Ultralytics YOLO11n release, §1.1, AGPL-3.0 notice |
 | `models/speciesnet/` | All six §1.2 files for SpeciesNet v4.0.3a and MegaDetector v5a. Preserve the encoded detector filename and dated labels, taxonomy and geofence referenced by info.json. Apache-2.0 and MIT notices respectively |
 | `models/yamnet/` | TFLite release 1 and matching 521-class CSV, §1.3, Apache-2.0 notice |
-| `models/birdnet/` | Zenodo 15050749 v2.4 audio model, en_us.txt and seasonal meta model, §1.4. MIT code and CC BY-NC-SA 4.0 weights have different terms |
+| `models/birdnet/` | Zenodo 15050749 v2.4 audio model, en_us.txt and seasonal meta model, §1.4. MIT code and noncommercial weights have different terms. Review the Zenodo notice discrepancy in the inventory |
 
-Use the [main setup](../README.md) first. Create the isolated worker separately with `py -3.11 -m venv .venv_speciesnet`, then run `.\.venv_speciesnet\Scripts\python.exe -m pip install -r requirements-speciesnet-lock.txt`. For disconnected installations add `--no-index --find-links ../wheelhouse` to pip install with a compatible, complete local wheel collection. The worker snapshot targets speciesnet 5.0.6. Do not install it into the main environment.
+Use the [main setup](../README.md) first. Install the worker separately as described in [acquisition](DATASET_ACQUISITION.md). The original frozen worker lock contains packages requiring Python 3.12. Do not install it into the main environment.
 
 ## Restore recordings, images and datasets
 
@@ -59,4 +59,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check_environment.ps
 .\.venv\Scripts\python.exe -m pytest tests -q -rs
 ```
 
-The first two checks inspect presence and environment health. Neither authenticates weights. The Python checker counts media and omits the separate SpeciesNet classifier labels from its file list. Check those labels and both named probe inputs explicitly before inference. Review skips and failures before using the [demo guide](DEMO_GUIDE.md).
+The first two checks inspect presence and environment health. Neither authenticates weights. The Python checker now includes the separate SpeciesNet classifier labels. Use the [pilot probe arguments](DATASET_ACQUISITION.md) if the historical tiger and peafowl files are missing.

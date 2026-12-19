@@ -1,0 +1,124 @@
+{
+  "licenses": {
+    "CC BY 3.0": 15,
+    "CDLA-Permissive-1.0": 28,
+    "CC BY-SA 4.0": 2,
+    "CC0 1.0": 9,
+    "CC BY-NC 3.0": 15
+  },
+  "species_count": 10,
+  "partitions": {
+    "reference": {
+      "modalities": {
+        "audio": 20,
+        "tabular": 9,
+        "image": 14
+      },
+      "labels": {
+        "noise": 10,
+        "biological": 31,
+        "ambiguous": 2
+      },
+      "evaluation_groups": {
+        "other": 20,
+        "known": 23
+      }
+    },
+    "calibration": {
+      "modalities": {
+        "image": 4,
+        "audio": 9
+      },
+      "labels": {
+        "biological": 9,
+        "noise": 3,
+        "ambiguous": 1
+      },
+      "evaluation_groups": {
+        "known": 3,
+        "other": 10
+      }
+    },
+    "test": {
+      "modalities": {
+        "image": 10,
+        "audio": 3
+      },
+      "labels": {
+        "biological": 10,
+        "noise": 2,
+        "ambiguous": 1
+      },
+      "evaluation_groups": {
+        "known": 3,
+        "held_out": 6,
+        "other": 4
+      }
+    }
+  },
+  "leakage": {
+    "shared_hashes": 0,
+    "shared_sessions": 0,
+    "withheld_outside_test": 0,
+    "unassigned": 0
+  },
+  "summary": {
+    "revision": 3,
+    "manifest_path": "pilot/manifest.jsonl",
+    "total": 69,
+    "eligible": 69,
+    "ready": true,
+    "split_plan": {
+      "seed": 2671,
+      "held_out_species": [
+        "Equus quagga"
+      ]
+    },
+    "modalities": {
+      "audio": 32,
+      "image": 28,
+      "tabular": 9
+    },
+    "sources": {
+      "ESC-50": 30,
+      "Snapshot Serengeti S1": 28,
+      "Wikimedia Commons": 2,
+      "GBIF": 9
+    },
+    "classes": {
+      "noise": 15,
+      "Giraffa camelopardalis": 6,
+      "Pavo cristatus": 2,
+      "Dicrurus macrocercus": 2,
+      "biological": 15,
+      "Equus quagga": 6,
+      "Anhinga melanogaster": 2,
+      "Aepyceros melampus": 6,
+      "Syncerus caffer": 6,
+      "Ocyceros griseus": 2,
+      "ambiguous": 4,
+      "Oriolus xanthornus": 2,
+      "Eudynamys scolopaceus": 1
+    },
+    "splits": {
+      "reference": 43,
+      "test": 13,
+      "calibration": 13
+    },
+    "unique_hashes": 69
+  },
+  "quality": {
+    "revision": 3,
+    "invalid": 0,
+    "warnings": {
+      "missing_scientific_name": 34,
+      "missing_habitat": 69,
+      "missing_capture_timestamp": 69,
+      "missing_location": 69
+    },
+    "errors": {},
+    "duplicate_groups": 0,
+    "duplicate_rows": 0
+  },
+  "invalid_rows": []
+}

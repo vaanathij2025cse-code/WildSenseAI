@@ -2,9 +2,23 @@
 
 ## Current sources
 
-There are **no imported sources** in the local catalogue. The inspected datasets and sample_inputs directories held only Git placeholders. No competition archive, field survey, source manifest or attributable recording was available for this phase. No external dataset was fetched.
+The [frozen selection](../configs/dataset_sources.json) contains 69 real records. The [acquisition guide](DATASET_ACQUISITION.md) reproduces their import. External files remain ignored. The selected licenses apply per source. Do not redistribute the combined pilot as uniformly licensed.
 
-The [model inventory](MODEL_INVENTORY.md) describes historical models and sample references. Its Wikimedia Commons, ESC-50/Freesound, and Xeno-canto references are restoration leads only. They do not establish possession of the files, permission for a new use, or independent evaluation coverage. Model label maps and detector outputs do not constitute ground truth. The ephemeral files in [dataset tests](../tests/test_dataset_engine.py) exercise codecs and metadata rules only. They never enter the working catalogue.
+| Source | Included | Evidence and scope |
+|---|---:|---|
+| [ESC-50](https://github.com/karolpiczak/ESC-50) | 30 WAV | Five original dataset clips each for frogs, chirping birds, dogs, rain, wind and sea waves. 15 ESC-10 subset files under CC BY 3.0 and 15 other ESC-50 files under CC BY-NC 3.0. Preserve the [clip-level credits](https://github.com/karolpiczak/ESC-50/blob/master/LICENSE) in the config. |
+| [Snapshot Serengeti](https://lila.science/datasets/snapshot-serengeti) | 28 JPEG | Swanson et al., [Scientific Data 2015](https://doi.org/10.1038/sdata.2015.26), University of Minnesota Lion Center. [CDLA Permissive 1.0](https://cdla.dev/permissive-1-0/). Six sequences each of giraffe, impala, buffalo and plains zebra plus four sequences with multiple category annotations. |
+| Wikimedia Commons | 2 recordings | Pamela Rasmussen, AVoCet 17702, [Indian peafowl WAV](https://commons.wikimedia.org/wiki/File:Pavo%2Bcristatus.wav) and Philip Eapen, [Asian koel OGG](https://commons.wikimedia.org/wiki/File:Asian_Koel.ogg), Kochi. Both pages list [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Original bytes retained. |
+| [GBIF](https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7) | 9 occurrence rows | CC0 1.0 iNaturalist research-grade records from Kerala. No associated media downloaded. Keys, source links, state, country, event dates, record basis and species are retained. Precise coordinates and observer identifiers are omitted. |
+
+Selection details
+
+- Piczak, K. J. (2015), [ESC dataset](https://doi.org/10.7910/DVN/YDEPUT). Reviewed original source identifiers against the provider license file and selected distinct Freesound IDs. Use the same source key for all takes and derivatives. Categories are broad acoustic labels. The 15 environmental clips provide noise controls, not verified absence of other sounds.
+- Used the [season 1 annotation index](https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-v-2-0/SnapshotSerengetiS01.json.zip) and [LILA taxonomy mapping](https://lila.science/public/lila-taxonomy-mapping_release.csv). The convenience sample comes from the early annotation block with distinct stations within each class. Selected one frame per sequence. Sequence labels may not describe an individual frame. The mixed group indicates ambiguous attribution to a single taxon, not measured blur. Local timestamps lack offsets. Station codes are not coordinates.
+- [GBIF source query](https://api.gbif.org/v1/occurrence/search?country=IN&stateProvince=Kerala&license=CC0_1_0&limit=30&taxonKey=212) was projected to selected records and frozen by ID. The date within the provider dataset is a conservative grouping proxy. Native media rights do not follow from the occurrence license. GBIF accepted-name lookups supported [peafowl](https://api.gbif.org/v1/species/match?name=Pavo%20cristatus) and [koel](https://api.gbif.org/v1/species/match?name=Eudynamys%20scolopaceus).
+- [Xeno-canto API](https://xeno-canto.org/explore/api) requires a verified account key. No key was used. Wikimedia returned HTTP 429 for three additional photographs and two recordings. Those were excluded without circumventing rate limits. No organizer data was available. The pilot cannot represent Nilgiris-wide biodiversity.
+
+Historical sample filenames in the [model inventory](MODEL_INVENTORY.md) are separate from this selection. Test fixtures are ephemeral and excluded from the catalogue.
 
 ## Intake checklist
 
