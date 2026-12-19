@@ -97,6 +97,12 @@ class Settings(BaseModel):
     sqlite_db_path: Path = Field(default_factory=lambda: _resolve_path("data/wildsense.db"))
     models_dir: Path = Field(default_factory=lambda: _resolve_path("models"))
     datasets_dir: Path = Field(default_factory=lambda: _resolve_path("datasets"))
+    dataset_max_rows: int = Field(default=5000, ge=1, le=50000)
+    dataset_manifest_bytes: int = Field(default=4194304, ge=1, le=33554432)
+    dataset_file_bytes: int = Field(default=33554432, ge=1, le=134217728)
+    dataset_batch_bytes: int = Field(default=536870912, ge=1, le=4294967296)
+    dataset_max_pixels: int = Field(default=20000000, ge=1, le=50000000)
+    dataset_max_frames: int = Field(default=14400000, ge=1, le=50000000)
     sample_inputs_dir: Path = Field(default_factory=lambda: _resolve_path("sample_inputs"))
     outputs_dir: Path = Field(default_factory=lambda: _resolve_path("outputs"))
 
@@ -232,6 +238,14 @@ class Settings(BaseModel):
             "sqlite_db_path": _resolve_sqlite_path(),
             "models_dir": _resolve_path(os.getenv("MODELS_DIR", "models")),
             "datasets_dir": _resolve_path(os.getenv("DATASETS_DIR", "datasets")),
+            **{
+                key: int(os.environ[key.upper()])
+                for key in (
+                    "dataset_max_rows", "dataset_manifest_bytes", "dataset_file_bytes",
+                    "dataset_batch_bytes", "dataset_max_pixels", "dataset_max_frames",
+                )
+                if key.upper() in os.environ
+            },
             "sample_inputs_dir": _resolve_path(os.getenv("SAMPLE_INPUTS_DIR", "sample_inputs")),
             "outputs_dir": _resolve_path(os.getenv("OUTPUTS_DIR", "outputs")),
             "yolo_model_path": _resolve_path(os.getenv("YOLO_MODEL_PATH", "models/yolo11n.pt")),

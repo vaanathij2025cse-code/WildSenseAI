@@ -2,6 +2,7 @@ export type AnalysisMode = "fast" | "wildlife_discovery" | "deep_analysis";
 
 export type PageKey =
   | "overview"
+  | "datasets"
   | "analyze"
   | "wildlife"
   | "acoustic"
@@ -92,6 +93,14 @@ export const appConfig: AppConfig = {
       label: "Overview",
       shortLabel: "Overview",
       description: "Live database counts, alerts & system readiness",
+      enabled: true,
+    },
+    {
+      key: "datasets",
+      path: "/datasets",
+      label: "Dataset Intelligence",
+      shortLabel: "Datasets",
+      description: "Local sources, sample quality and evaluation splits",
       enabled: true,
     },
     {

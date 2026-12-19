@@ -16,6 +16,7 @@ from backend.api.routes.analytics import router as analytics_router
 from backend.api.routes.audio import router as audio_router
 from backend.api.routes.birdnet import router as birdnet_router
 from backend.api.routes.dashboard import router as dashboard_router
+from backend.api.routes.datasets import router as datasets_router
 from backend.api.routes.fusion import router as fusion_router
 from backend.api.routes.health import router as health_router
 from backend.api.routes.media import router as media_router
@@ -107,6 +108,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.include_router(
         dashboard_router,
+        prefix=resolved_settings.api_prefix,
+    )
+    app.include_router(
+        datasets_router,
         prefix=resolved_settings.api_prefix,
     )
     app.include_router(

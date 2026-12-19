@@ -1,6 +1,6 @@
 # WildSense AI
 
-WildSense AI is a local FastAPI and SQLite application with a nine-page React and TypeScript dashboard. It processes images, sampled video frames and audio, correlates evidence by time and place, and stores observations for review. Saved records support verification, exports, configurable alerts and biodiversity summaries.
+WildSense AI is a local FastAPI and SQLite application with a ten-page React and TypeScript dashboard. It processes images, sampled video frames and audio, correlates evidence by time and place, and stores observations for review. Saved records support verification, exports, configurable alerts and biodiversity summaries.
 
 YOLO11n detects broad object classes. MegaDetector and SpeciesNet handle camera-trap images. YAMNet provides sound categories and acoustic embeddings, and BirdNET v2.4 produces species candidates. Similarity search, DBSCAN and Isolation Forest help inspect recordings. An outlier or cluster alone does not establish an unfamiliar species.
 
@@ -32,6 +32,10 @@ Visit [the dashboard](http://127.0.0.1:8000/), [health](http://127.0.0.1:8000/ap
 Defaults are in [backend settings](backend/core/config.py). For local overrides copy [.env.example](.env.example) or [frontend/.env.example](frontend/.env.example) to the adjacent `.env` if absent. No API key is required. Keep credentials out of templates, logs and all browser settings including `VITE_*`. Keep the server on loopback as the API has no login.
 
 Startup initializes `data/wildsense.db` with tables and indexes if absent. Back up existing databases before schema changes. There is no versioned upgrade runner. The test suite uses temporary storage and skips asset-dependent cases on a clean clone. For an initial audio check without models use `signal_baseline`.
+
+## Dataset Intelligence
+
+Open `/datasets` to import an authorized local CSV or JSONL manifest, inspect quality findings and prepare evaluation splits. See the [dataset card](docs/DATASET_CARD.md) for the seven API operations, manifest format and dry-run validator. Review the [source register](docs/DATASET_SOURCES.md) for provenance requirements. The catalogue starts empty.
 
 ## API and CLI examples
 
@@ -99,7 +103,7 @@ Startup initializes `data/wildsense.db` with tables and indexes if absent. Back 
 - **Dashboard Summary:** `GET /api/v1/dashboard/summary` aggregates SQLite observations, alerts, and disk model readiness without triggering inference.
 
 ## Frontend dashboard
-- **Pages (`/`, `/analyze`, `/wildlife`, `/acoustic`, `/biodiversity`, `/anomalies`, `/observations`, `/alerts`, `/settings`):** Modular React + Vite + Tailwind CSS + Recharts + Lucide UI connected to FastAPI via [frontend/src/services/apiClient.ts](frontend/src/services/apiClient.ts).
+- **Pages (`/`, `/datasets`, `/analyze`, `/wildlife`, `/acoustic`, `/biodiversity`, `/anomalies`, `/observations`, `/alerts`, `/settings`):** Modular React + Vite + Tailwind CSS + Recharts + Lucide UI connected to FastAPI via [frontend/src/services/apiClient.ts](frontend/src/services/apiClient.ts).
 - **Hackathon Adaptability:** Toggle enabled routes, labels, default monitoring profiles, confidence thresholds, and feature flags from [frontend/src/config/appConfig.ts](frontend/src/config/appConfig.ts) without rewriting page logic.
 - **Offline Assets:** Uses system typography, bundled Lucide SVG icons, client-side Web Audio waveform decoding, and local licensed sample media served via `/api/v1/media/samples/*` and `/api/v1/media/outputs/*` (zero external CDNs).
 

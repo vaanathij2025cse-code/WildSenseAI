@@ -10,6 +10,9 @@ import type {
   BirdNetModelStatus,
   ClusterResult,
   DashboardSummaryResponse,
+  DatasetPage,
+  DatasetQuality,
+  DatasetSummary,
   DecisionRule,
   DetectionEvent,
   EmbeddingRecord,
@@ -144,6 +147,18 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 }
 
 export const apiClient = {
+  datasetSummary: () => request<DatasetSummary>("/api/v1/datasets/summary"),
+  datasetQuality: () => request<DatasetQuality>("/api/v1/datasets/quality"),
+  datasetSamples: (offset: number, limit: number, issues: boolean) =>
+    request<DatasetPage>(`/api/v1/datasets/samples?offset=${offset}&limit=${limit}&issues_only=${issues}`),
+  importDataset: (manifest_path: string, replace_revision: number) =>
+    request<DatasetSummary>("/api/v1/datasets/import", {
+      method: "POST", body: JSON.stringify({ manifest_path, replace_revision }),
+    }),
+  validateDataset: () => request<DatasetQuality>("/api/v1/datasets/validate", { method: "POST" }),
+  prepareDatasetSplits: () => request<DatasetSummary>("/api/v1/datasets/prepare-splits", {
+    method: "POST", body: "{}",
+  }),
   // Health & Model Status
   fetchHealth: (signal?: AbortSignal) => request<HealthResponse>("/api/health", { signal }),
   fetchAudioStatus: (analysisMode?: string, signal?: AbortSignal) =>

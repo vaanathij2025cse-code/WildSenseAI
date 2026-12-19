@@ -4,6 +4,7 @@ import { appConfig } from "./config/appConfig";
 import { Layout } from "./components/Layout";
 import { ToastProvider } from "./components/ToastProvider";
 import { OverviewPage } from "./pages/OverviewPage";
+import { DatasetsPage } from "./pages/DatasetsPage";
 import { AnalyzePage } from "./pages/AnalyzePage";
 import { WildlifePage } from "./pages/WildlifePage";
 import { AcousticPage } from "./pages/AcousticPage";
@@ -15,6 +16,7 @@ import { SettingsPage } from "./pages/SettingsPage";
 
 const PAGE_ELEMENTS = {
   overview: <OverviewPage />,
+  datasets: <DatasetsPage />,
   analyze: <AnalyzePage />,
   wildlife: <WildlifePage />,
   acoustic: <AcousticPage />,

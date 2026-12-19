@@ -18,22 +18,24 @@
 
 ## Dataset environment (§3)
 
+The [dataset card](DATASET_CARD.md) describes import, validation and split preparation. The [source register](DATASET_SOURCES.md) has no real records. Open-set recognition and field accuracy remain unverified.
+
 | ID and requirement | Existing source | Status | Missing work | Acceptance test | Evidence artifact |
 |---|---|---|---|---|---|
 | 3.1 Wildlife recordings | backend/services/audio_service.py | Present | Restore attributed clips | Decode WAV, FLAC and MP3 with duration preserved | test_audio.py, +clips.csv |
 | 3.2 Camera traps | backend/services/wildlife_service.py | Present | Restore field images and worker | Process occupied and empty frames | test_wildlife.py, +frames.json |
 | 3.3 Acoustic features | backend/engines/embedding_engine.py | Partial | External feature format mapping | Round-trip dimensioned feature rows with IDs | test_analytics.py |
 | 3.4 Environmental noise | backend/engines/yamnet_adapter.py | Partial | Labelled interference controls | Compare rain alone with rain plus calls | +noise.csv |
-| 3.5 Species references and taxonomy | backend/engines/speciesnet_adapter.py, backend/engines/birdnet_adapter.py | Partial | Reconcile external names and ranks | Match synonyms without promoting a family to species | test_wildlife.py, +taxa.csv |
-| 3.6 Ecological and environmental metadata | backend/schemas/fusion.py | Partial | Link habitat and conditions to events | Join site and weather rows by time and zone | +joined.csv |
-| 3.7 Incomplete, inconsistent, unlabelled, imbalanced and misleading data | backend/schemas/detection.py, backend/repositories/observation_repository.py | Partial | Measure missingness, class skew and misleading backgrounds | Replay mixed formats with rare labels, blanks and noise decoys, report rejects by class | +quality.csv |
+| 3.5 Species references and taxonomy | backend/engines/dataset_engine.py, backend/engines/speciesnet_adapter.py | Partial | Resolve synonyms against an authoritative release | Normalize case, underscores and subspecies without inferring rank | test_dataset_engine.py, test_wildlife.py |
+| 3.6 Ecological and environmental metadata | backend/schemas/dataset.py, backend/schemas/fusion.py | Partial | Join weather and habitat by site and time | Preserve raw measures, validate coordinates and normalize UTC | test_dataset_engine.py, +joined.csv |
+| 3.7 Incomplete, inconsistent, unlabelled, imbalanced and misleading data | backend/services/dataset_service.py, frontend/src/pages/DatasetsPage.tsx | Partial | Evaluate background decoys and real class imbalance | Inspect missing fields, invalid rows, duplicate groups and eligible classes | test_dataset_engine.py, +quality.csv |
 
 ## Core technical requirements (§4)
 
 | ID and requirement | Existing source | Status | Missing work | Acceptance test | Evidence artifact |
 |---|---|---|---|---|---|
-| A1 Audio, image and tabular processing | backend/preprocessing/audio.py, backend/preprocessing/vision.py | Partial | Tabular ingestion and schema mapping | Import a mixed batch and trace each row to media | +import.json |
-| A2 Missing values, duplicates and inconsistent annotations | backend/services/observation_service.py | Partial | Cross-source reconciliation and null policy | Import repeated, contradictory and incomplete rows twice without losing originals | test_persistence_decision.py, +rejects.csv |
+| A1 Audio, image and tabular processing | backend/engines/dataset_engine.py, backend/api/routes/datasets.py | Present | Verify authorized field manifests | Import a mixed batch, decode media and trace tabular rows to raw annotations | test_dataset_engine.py, docs/DATASET_CARD.md |
+| A2 Missing values, duplicates and inconsistent annotations | backend/engines/dataset_engine.py, backend/services/dataset_service.py | Present | Review source conflicts with experts | Quarantine conflicting labels and repeated IDs, preserve raw fields and repeat import without duplication | test_dataset_engine.py, docs/DATASET_CARD.md |
 | A3 Biological features | backend/engines/acoustic_engine.py, backend/engines/yamnet_adapter.py | Partial | Validate discriminative visual and acoustic features | Compare same-species retrieval against background controls | test_audio.py, +retrieval.csv |
 | A4 Independent ecological sources | backend/engines/fusion_engine.py | Partial | Join external ecology by site and time | Match valid pairs only and preserve unmatched rows | test_fusion.py, +joins.csv |
 | B1 Known species by voice and image | backend/engines/birdnet_adapter.py, backend/engines/speciesnet_adapter.py | Present | Evaluate restored models on labelled inputs | Compare ranked names with reference labels for both modalities | test_birdnet.py, test_wildlife.py |
@@ -75,8 +77,8 @@ Use independent labelled references and disjoint recording sessions for evaluati
 
 | ID and criterion | Existing source | Status | Missing work | Acceptance test | Evidence artifact |
 |---|---|---|---|---|---|
-| 6.1 Known accuracy | tests/test_birdnet.py, tests/test_wildlife.py | Unmeasured | Labelled evaluation split | Report per-modality top-1 accuracy and macro F1 | +accuracy.csv |
-| 6.2 Unknown detection | backend/engines/anomaly_engine.py | Unmeasured | Withheld-taxon evaluation | Report unknown recall, false acceptance and known rejection | +open-set.csv |
+| 6.1 Known accuracy | backend/engines/dataset_engine.py, tests/test_wildlife.py, tests/test_birdnet.py | Unmeasured | Obtain independent labelled records | Reserve reference coverage and report top-1 accuracy and macro F1 on frozen test rows | test_dataset_engine.py, +accuracy.csv |
+| 6.2 Unknown detection | backend/engines/dataset_engine.py, backend/engines/anomaly_engine.py | Unmeasured | Run a benchmark with withheld taxa | Verify species, session and hash isolation, then measure unknown recall and false acceptance | test_dataset_engine.py, +open-set.csv |
 | 6.3 Multimodal integration | tests/test_fusion.py | Unmeasured | Paired benchmark | Compare joint, single, mismatched and missing-source results | +ablation.csv |
 | 6.4 Noise resilience and uncertainty | tests/test_audio.py, tests/test_fusion.py | Unmeasured | Controlled degradation and calibration | Plot accuracy and abstention against signal quality | +robustness.csv |
 | 6.5 Biological clustering quality | tests/test_analytics.py | Unmeasured | Independent expert groups | Compare assignments with expert labels using adjusted Rand index and report outlier rate | +clusters.csv |

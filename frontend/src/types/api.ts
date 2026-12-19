@@ -649,3 +649,45 @@ export interface SampleMediaItem {
   url: string;
   demonstration_only: boolean;
 }
+
+export interface DatasetSummary {
+  revision: number;
+  manifest_path: string | null;
+  total: number;
+  eligible: number;
+  unique_hashes: number;
+  modalities: Record<string, number>;
+  sources: Record<string, number>;
+  classes: Record<string, number>;
+  splits: Record<string, number>;
+  split_plan: { seed: number; held_out_species: string[] } | null;
+}
+
+export interface DatasetQuality {
+  revision: number;
+  invalid: number;
+  duplicate_groups: number;
+  duplicate_rows: number;
+  errors: Record<string, number>;
+  warnings: Record<string, number>;
+}
+
+export interface DatasetPage {
+  revision: number;
+  total: number;
+  items: Array<{
+    sample_id: string;
+    row_number: number;
+    modality: string | null;
+    relative_path: string | null;
+    source_dataset: string | null;
+    source_record_id: string | null;
+    scientific_name: string | null;
+    biological_label: string | null;
+    split: string | null;
+    evaluation_group: string | null;
+    license: string | null;
+    errors: string[];
+    warnings: string[];
+  }>;
+}

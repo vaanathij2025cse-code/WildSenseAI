@@ -200,6 +200,18 @@ CREATE TABLE IF NOT EXISTS alerts (
 CREATE INDEX IF NOT EXISTS idx_alerts_status ON alerts (status);
 CREATE INDEX IF NOT EXISTS idx_alerts_rule ON alerts (rule_id);
 CREATE INDEX IF NOT EXISTS idx_alerts_sig ON alerts (dedup_signature, created_at);
+
+CREATE TABLE IF NOT EXISTS dataset_catalog (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    revision INTEGER NOT NULL,
+    manifest_path TEXT NOT NULL,
+    plan_json TEXT
+);
+CREATE TABLE IF NOT EXISTS dataset_samples (
+    row_number INTEGER PRIMARY KEY,
+    canonical_json TEXT NOT NULL,
+    annotation_json TEXT NOT NULL
+);
 """
 
 

@@ -8,6 +8,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Database,
+  Files,
   LayoutDashboard,
   Menu,
   Radar,
@@ -22,6 +23,7 @@ import type { HealthResponse } from "../types/api";
 
 const PAGE_ICONS: Record<PageKey, React.ComponentType<{ className?: string }>> = {
   overview: LayoutDashboard,
+  datasets: Files,
   analyze: ScanSearch,
   wildlife: Binoculars,
   acoustic: AudioLines,

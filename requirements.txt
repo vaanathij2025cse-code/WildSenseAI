@@ -10,6 +10,7 @@ python-dotenv>=1.0.0,<2.0.0
 # Computer vision engine (Phase 2)
 ultralytics>=8.3.0
 opencv-python>=4.10.0
+pillow>=10.0.0
 numpy>=1.26.0
 
 # Acoustic intelligence engine (Phase 3A & 3B)
