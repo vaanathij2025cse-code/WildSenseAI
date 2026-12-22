@@ -17,7 +17,7 @@ from backend.engines.ghost_engine import (
     run_ghost_pipeline,
     sha256_file,
 )
-from backend.engines.ghost_intelligence_engine import check_artifact_staleness
+from backend.engines.ghost_intelligence_engine import FEATURE_SCHEMA_HASH, check_artifact_staleness
 from backend.engines.ghost_optimizer import (
     compute_site_priorities,
     load_optimization_config,
@@ -383,10 +383,24 @@ class GhostPopulationService:
     def get_evaluation(self) -> dict[str, Any]:
         data = dict(self._load_json(self.eval_dir / "ghost_evaluation.json"))
         data["staleness"] = check_artifact_staleness(self.processed_dir, self.settings.ghost_models_dir)
+        path = self.eval_dir / "ghost_nested_validation.json"
+        if path.is_file() and not data["staleness"]["is_stale"]:
+            audit = self._load_json(path)
+            if (audit.get("dataset_zip_sha256") == data.get("dataset_zip_sha256")
+                    and audit.get("family") == data.get("selected_model")
+                    and audit.get("feature_schema_hash") == FEATURE_SCHEMA_HASH):
+                data["nested_validation"] = audit
         return data
 
     def get_trends(self) -> dict[str, Any]:
-        return self._load_json(self.eval_dir / "ghost_sampling_bias.json")
+        data = dict(self._load_json(self.eval_dir / "ghost_sampling_bias.json"))
+        # Keep original local evaluation artifacts intact.
+        data["regional_trend_classifications"] = [
+            dict(row, trend_classification="lower_effort_coincides_with_decline")
+            if row["trend_classification"] == "low_effort_explains_absence" else row
+            for row in data["regional_trend_classifications"]
+        ]
+        return data
 
     def list_predictions(
         self,

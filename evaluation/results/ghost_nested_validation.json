@@ -1,0 +1,99 @@
+{
+  "dataset_zip_sha256": "cc5dfdde8e29bfee61c97bd6eaff807b1d61e50f390a42802ff867a7c0db2fe6",
+  "family": "logistic_regression",
+  "feature_schema_hash": "c23950579949414f",
+  "folds": [
+    {
+      "test_sites": [
+        "SITE-012",
+        "SITE-019",
+        "SITE-033",
+        "SITE-045",
+        "SITE-053",
+        "SITE-060",
+        "SITE-069",
+        "SITE-079",
+        "SITE-090",
+        "SITE-104",
+        "SITE-110",
+        "SITE-119"
+      ],
+      "threshold": 0.25
+    },
+    {
+      "test_sites": [
+        "SITE-008",
+        "SITE-018",
+        "SITE-027",
+        "SITE-042",
+        "SITE-052",
+        "SITE-057",
+        "SITE-068",
+        "SITE-076",
+        "SITE-086",
+        "SITE-103",
+        "SITE-108",
+        "SITE-118"
+      ],
+      "threshold": 0.4
+    },
+    {
+      "test_sites": [
+        "SITE-006",
+        "SITE-016",
+        "SITE-024",
+        "SITE-037",
+        "SITE-051",
+        "SITE-056",
+        "SITE-066",
+        "SITE-075",
+        "SITE-084",
+        "SITE-097",
+        "SITE-107",
+        "SITE-115"
+      ],
+      "threshold": 0.25
+    },
+    {
+      "test_sites": [
+        "SITE-003",
+        "SITE-014",
+        "SITE-023",
+        "SITE-036",
+        "SITE-048",
+        "SITE-055",
+        "SITE-064",
+        "SITE-071",
+        "SITE-081",
+        "SITE-092",
+        "SITE-106",
+        "SITE-112"
+      ],
+      "threshold": 0.3
+    },
+    {
+      "test_sites": [
+        "SITE-002",
+        "SITE-013",
+        "SITE-020",
+        "SITE-035",
+        "SITE-046",
+        "SITE-054",
+        "SITE-061",
+        "SITE-070",
+        "SITE-080",
+        "SITE-091",
+        "SITE-105",
+        "SITE-111"
+      ],
+      "threshold": 0.25
+    }
+  ],
+  "occupancy_rows": 2400,
+  "loss_pairs": 600,
+  "raw_brier": 0.09485439884651813,
+  "sigmoid_brier": 0.09466635683976632,
+  "loss_f1": 0.6571428571428571,
+  "loss_precision": 0.6330275229357798,
+  "loss_recall": 0.6831683168316832
+}

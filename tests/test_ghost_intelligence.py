@@ -222,3 +222,30 @@ def test_phase_4b_4d_api_endpoints_and_exports():
         assert client.get("/api/v1/ghost/export?artifact=predictions&format=csv").status_code == 200
         assert client.get("/api/v1/ghost/export?artifact=model-comparison&format=json").status_code == 200
         assert client.get("/api/v1/ghost/export?artifact=nonexistent&format=json").status_code == 404
+
+
+def test_ghost_report_compatibility(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    from backend.services import ghost_service as service
+
+    monkeypatch.setattr(service.GhostPopulationService, "eval_dir", property(lambda self: tmp_path))
+    settings = SimpleNamespace(ghost_population_processed_dir=tmp_path, ghost_models_dir=tmp_path)
+    api = service.GhostPopulationService(settings)
+    status = {"is_stale": False}
+    monkeypatch.setattr(service, "check_artifact_staleness", lambda *_: status)
+    (tmp_path / "ghost_evaluation.json").write_text(
+        '{"dataset_zip_sha256":"abc","selected_model":"logistic_regression"}')
+    assert "nested_validation" not in api.get_evaluation()
+    import json
+    (tmp_path / "ghost_nested_validation.json").write_text(json.dumps({
+        "dataset_zip_sha256": "abc", "family": "logistic_regression",
+        "feature_schema_hash": service.FEATURE_SCHEMA_HASH, "loss_f1": 0.5,
+    }))
+    assert api.get_evaluation()["nested_validation"]["loss_f1"] == 0.5
+    status["is_stale"] = True
+    assert "nested_validation" not in api.get_evaluation()
+    path = tmp_path / "ghost_sampling_bias.json"
+    path.write_text('{"regional_trend_classifications":[{"trend_classification":"low_effort_explains_absence"}]}')
+    assert api.get_trends()["regional_trend_classifications"][0]["trend_classification"] == (
+        "lower_effort_coincides_with_decline")
+    assert "explains_absence" in path.read_text()

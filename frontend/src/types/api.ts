@@ -1453,6 +1453,12 @@ export interface GhostModelComparisonResponse {
 }
 
 export interface GhostEvaluationResponse {
+  nested_validation?: {
+    raw_brier: number;
+    sigmoid_brier: number;
+    loss_f1: number;
+    loss_pairs: number;
+  };
   selected_model: string;
   calibration_applied: boolean;
   prediction_counts: {

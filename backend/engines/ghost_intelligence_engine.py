@@ -875,7 +875,7 @@ def _run_local_loss_analysis(
     y_cal_arr = np.array(y_loss_cal, dtype=int)
     cal_sites_arr = np.array([trans_meta[i]["site_id"] for i in cal_rows_idx])
 
-    # Leakage-safe GroupKFold(5) for supervised transition classifier on CAL pairs
+    # Development GroupKFold(5) for supervised transition classifier on CAL pairs
     loss_pipe = Pipeline(
         [
             ("imp", SimpleImputer(strategy="median")),
@@ -1134,7 +1134,7 @@ def _run_sampling_bias_analysis(
                 f"associated with firmware F2 shift {d_f2:+.2f} (association, not proven causation)."
             )
         elif d_eff < -0.10 and d_obs < 0:
-            cls = "low_effort_explains_absence"
+            cls = "lower_effort_coincides_with_decline"
             ev = f"Effort dropped {d_eff:+.2f} alongside raw richness change {d_obs:+.2f}."
         elif d_f2 > 0.25 and r3["difference_obs_minus_corr"] > 0.5:
             cls = "firmware_or_env_fp_risk"
@@ -1264,6 +1264,7 @@ def run_ghost_intelligence_pipeline(
         }
     }
 
+    raw_by_model = {}
     for mname in candidate_models:
         oof_raw = np.zeros(len(cal_records), dtype=float)
         for X_tr, y_tr, X_va, va_idx in fold_matrices:
@@ -1271,7 +1272,8 @@ def run_ghost_intelligence_pipeline(
             pipe.fit(X_tr, y_tr)
             oof_raw[va_idx] = pipe.predict_proba(X_va)[:, 1]
 
-        # Test sigmoid (Platt) calibration strictly out-of-fold by site group
+        raw_by_model[mname] = oof_raw
+        # Development comparison only. See scripts.audit_ghost_validation for nested scoring.
         oof_cal = np.zeros(len(cal_records), dtype=float)
         for tr, va in folds:
             scaler = _fit_platt_scaler(oof_raw[tr], y_cal[tr])
@@ -1309,7 +1311,7 @@ def run_ghost_intelligence_pipeline(
     blind_raw = final_pipe.predict_proba(X_blind_full)[:, 1]
     final_calibrator: LogisticRegression | None = None
     if best_use_cal:
-        final_calibrator = _fit_platt_scaler(best_cal_oof, y_cal)
+        final_calibrator = _fit_platt_scaler(raw_by_model[best_model_name], y_cal)
         blind_probs = _apply_platt_scaler(final_calibrator, blind_raw)
     else:
         blind_probs = blind_raw

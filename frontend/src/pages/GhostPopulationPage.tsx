@@ -90,6 +90,7 @@ export function GhostPopulationPage() {
   const [modelComp, setModelComp] = useState<GhostModelComparisonResponse | null>(null);
   const [evaluation, setEvaluation] = useState<GhostEvaluationResponse | null>(null);
   const [trends, setTrends] = useState<GhostSamplingBiasResponse | null>(null);
+  const [officialPlan, setOfficialPlan] = useState<GhostVerificationPlanResponse | null>(null);
   const [verPlan, setVerPlan] = useState<GhostVerificationPlanResponse | null>(null);
   const [localLoss, setLocalLoss] = useState<{
     total: number;
@@ -145,6 +146,7 @@ export function GhostPopulationPage() {
             setModelComp(mc);
             setEvaluation(ev);
             setTrends(tr);
+            setOfficialPlan(vp);
             setVerPlan(vp);
             setUncertainty(unc.items);
             setModelsMissing(false);
@@ -345,20 +347,77 @@ export function GhostPopulationPage() {
                 />
                 <MetricCard
                   label="Field Audit Budget"
-                  value={verPlan ? `${verPlan.total_cost ?? 0} / ${verPlan.budget}` : "30 units"}
+                  value={officialPlan ? `${officialPlan.total_cost ?? 0} / ${officialPlan.budget}` : "Unavailable"}
                   subtext={
-                    verPlan?.validation.feasible
-                      ? `${verPlan.selected_sites.length} sites · all region constraints met`
+                    officialPlan?.validation.feasible
+                      ? `${officialPlan.selected_sites.length} sites · all region constraints met`
                       : "Constraints pending"
                   }
                 />
               </div>
 
+              {modelComp && evaluation && (
+                <Card>
+                  <SectionHeader title="Occupancy model comparison"
+                    subtitle="Development scores on CAL sites grouped by site. Lowest Brier score wins." />
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-sm text-slate-200">
+                      <thead><tr>{["Model", "Accuracy", "ROC-AUC", "Brier"].map(h =>
+                        <th key={h} className="py-2 pr-4 text-slate-400">{h}</th>)}</tr></thead>
+                      <tbody>{Object.values(modelComp.models).map(m => {
+                        const selected = m.model_name === modelComp.selected_model;
+                        const score = m.cal_oof_metrics;
+                        return <tr key={m.model_name} className={selected ? "text-emerald-300" : ""}>
+                          <td className="py-2 pr-4 capitalize">{m.model_name.replace(/_/g, " ")}{selected && " (selected)"}</td>
+                          <td>{fmtPct(score.accuracy)}</td><td>{fmtNum(score.roc_auc, 4)}</td>
+                          <td>{fmtNum(score.brier_score, 6)}</td>
+                        </tr>;
+                      })}</tbody>
+                    </table>
+                  </div>
+                  {evaluation.accuracy_improvement_vs_naive != null &&
+                    <p className="mt-3 text-sm text-emerald-300">Accuracy change vs. naive detection: {(100 * evaluation.accuracy_improvement_vs_naive).toFixed(2)} percentage points</p>}
+                  {evaluation.nested_validation && (
+                    <p className="mt-3 text-sm text-slate-300">
+                      Nested CAL audit for fixed logistic regression. Raw Brier {fmtNum(evaluation.nested_validation.raw_brier, 6)},
+                      sigmoid Brier {fmtNum(evaluation.nested_validation.sigmoid_brier, 6)}.
+                      Local loss F1 {fmtNum(evaluation.nested_validation.loss_f1, 4)} over {evaluation.nested_validation.loss_pairs} pairs
+                      with thresholds tuned inside each training fold.
+                    </p>
+                  )}
+                </Card>
+              )}
+              {trends && (
+                <Card>
+                  <SectionHeader title="Regional changes and field verification"
+                    subtitle="W3 minus W0. Richness is measured in species per site. Associations alone cannot establish causes." />
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-sm text-slate-200">
+                      <thead><tr>{["Region", "Observed", "Estimated", "Effort ratio change", "Sites planned"].map(h =>
+                        <th key={h} className="py-2 pr-3 text-slate-400">{h}</th>)}</tr></thead>
+                      <tbody>{trends.regional_trend_classifications.map(r => (
+                        <tr key={r.region}>
+                          <td className="py-2 pr-3">{r.region}</td>
+                          <td>{fmtNum(r.observed_richness_delta, 3)}</td>
+                          <td>{fmtNum(r.corrected_richness_delta, 3)}</td>
+                          <td>{fmtNum(r.effort_ratio_delta, 3)}</td>
+                          <td>{officialPlan?.validation.region_counts?.[r.region] ?? "-"}</td>
+                        </tr>
+                      ))}</tbody>
+                    </table>
+                  </div>
+                  {officialPlan && <p className="mt-3 text-sm text-slate-300">
+                    Official MILP plan ({officialPlan.status}) covers {officialPlan.selected_sites.length} sites
+                    for {officialPlan.total_cost}/{officialPlan.budget} units. Field observations are pending.
+                  </p>}
+                </Card>
+              )}
+
               <div className="grid gap-6 lg:grid-cols-2">
                 <Card>
                   <SectionHeader
                     title="CAL Detection vs. Actual Occupancy &amp; Effort"
-                    subtitle="Why raw detection declines and false positives distort naive biodiversity trends."
+                    subtitle="Compare recorded detections with CAL reference occupancy as survey effort changes."
                   />
                   <div className="h-64 w-full">
                     <ResponsiveContainer width="100%" height="100%">
@@ -606,7 +665,7 @@ export function GhostPopulationPage() {
                   <MetricCard
                     label="Loss F1 (CAL OOF)"
                     value={fmtPct(evaluation.local_loss_evaluation.supervised_loss_cal_oof.f1_score)}
-                    subtext={`Threshold ${evaluation.local_loss_evaluation.selected_threshold}`}
+                    subtext={`Development threshold ${evaluation.local_loss_evaluation.selected_threshold}`}
                   />
                   <MetricCard
                     label="Loss PR-AUC (CAL OOF)"

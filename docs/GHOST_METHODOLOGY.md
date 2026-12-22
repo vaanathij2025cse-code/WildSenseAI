@@ -7,7 +7,7 @@ $$P(\text{occupied} = 1 \mid \text{observations}, \text{survey effort}, \text{in
 
 **Important scientific disclosure:** This implementation is a **supervised detection-aware probabilistic estimator** enhanced with cross-fitted visit-level conditional detection and false-positive likelihood-ratio features. It is **not** a Bayesian/MCMC hierarchical occupancy model (e.g., MacKenzie et al. 2002 Gibbs/HMC solver).
 
-## 2. Leakage-Safe Validation Protocol
+## 2. Site-grouped development protocol
 - **Training/validation pool:** Strictly the **60 labelled CAL sites** (`2,400` rows).
 - **Holdout/prediction pool:** **60 unlabelled BLIND sites** (`2,400` rows) never used for imputation, scaling, encoding, feature fitting, calibration, hyperparameter selection, or model choice.
 - **Grouping:** Deterministic `GroupKFold(n_splits=5)` grouped strictly by `site_id` so all species and waves of a site remain in the same fold.
@@ -34,3 +34,10 @@ Set-Location E:\WildlifeAI\WildSenseAI
 .\.venv\Scripts\python.exe scripts\prepare_ghost_dataset.py
 .\.venv\Scripts\python.exe scripts\train_ghost_models.py
 ```
+
+
+## Interpreting the CAL scores
+
+The original comparison is for development. The threshold of 0.25 maximized F1 on the same predictions used to report it. The original sigmoid comparison reused scores from models that could have seen other folds' labels. The selected logistic model uses raw probabilities.
+
+Run `python -m scripts.audit_ghost_validation` for a separate check of the fixed logistic family. Each of five outer folds withholds complete sites. Four inner folds generate training probabilities for the sigmoid fit and transition features. The transition model selects its threshold by grouped validation within the outer training sites. Only then are outer outcomes scored. This checks calibration and threshold tuning conditional on the previously chosen family. Model selection still needs independent evaluation.

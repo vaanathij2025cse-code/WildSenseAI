@@ -20,7 +20,7 @@ Scope covers both pages of the supplied Mission 02 Beyond the Canopy brief, the 
 | Investigation and explainability | Operational saved observation, acoustic, image, discovery, fusion and Ghost guidance, reasons and provenance. 34 independent scenarios produced structurally valid rule outputs and correct abstention behavior. Expected method appeared in 23/32 eligible outputs. Nine missing-evidence cases passed. No unsupported discovery or extinction assertions flagged. | **Partial**. These automated checks assume the supplied upstream evidence. No assisted relevance at K or latency measurement on an authentic export, expert accuracy study or validated cross-mission ranking. |
 | Dashboard and offline operation | TypeScript and Vite passed. Chrome visited 12 routes and all seven Ghost tabs, exercised live media and saved record review, plus five Ghost review contexts. Research fit a 390 px screen. | Offline after dependencies, local models and restricted assets are restored. Ten original media-dependent tests skipped. No independent laptop installation or zero-network operating-system audit. Vite warned about the roughly 981 kB minified main bundle. |
 
-The local suite passed 102 tests with 10 skips. An isolated source export without private data or weights passed 95 with 17 skips using the installed interpreter and dependencies. The additional skips include real Ghost artifact checks, which ran against the full installation.
+The updated local suite passed 103 tests with 10 skips. An isolated source export without private data or weights passed 95 with 17 skips using the installed interpreter and dependencies. The additional skips include real Ghost artifact checks, which ran against the full installation.
 
 ## Ghost Population verification
 
@@ -28,7 +28,31 @@ The local suite passed 102 tests with 10 skips. An isolated source export withou
 
 - The 120 sites comprise 60 CAL and 60 BLIND. There are 4,800 occupancy and uncertainty rows across 10 species and four waves, including 2,400 BLIND estimates. CAL uses five folds grouped by site. BLIND predictions come from fitting on CAL. The model input excludes the target and site ID.
 - CAL out-of-fold Brier scores were 0.254999 naive, 0.094854 logistic, 0.098327 random forest and 0.095457 histogram gradient boosting. Selected logistic ROC AUC was 0.941997, accuracy 0.866667. The selected model uses no additional sigmoid calibration.
-- W0–W3 produced 1,200 local-change rows including 276 potential losses across both partitions. CAL loss precision was 0.608333, recall 0.722772 and F1 0.660633 at the selected threshold 0.25. Southern raw richness rose 1.325 while corrected richness fell 0.3087. Northern and Central effort declined. These are associations. No causal attribution or confirmed disappearance follows.
+- W0–W3 produced 1,200 local-change rows including 276 potential losses across both partitions. Development CAL loss precision was 0.608333, recall 0.722772 and F1 0.660633 at the selected threshold 0.25. Southern raw richness rose 1.325 while corrected richness fell 0.3087. Northern and Central effort declined. These are associations. No causal attribution or confirmed disappearance follows.
 - Thirty site bootstrap replicates gave mean 90% interval width 0.120173. The exact optimizer selected 20 distinct BLIND sites for 30/30 units, Central 6, North 9, South 5. All regions meet the minimum two. The model is a supervised proxy for occupancy. Interval coverage, the effect of calibration/model selection and local-loss threshold selection on the same CAL predictions, and hidden BLIND outcomes remain unverified.
 
 See [frozen open-set outcomes](../evaluation/results/open_set_evaluation.json), [pilot validation](../evaluation/results/dataset_validation.json), [CAL model comparison](../evaluation/results/ghost_model_comparison.json), [Ghost evaluation](../evaluation/results/ghost_evaluation.json), [bias report](../evaluation/results/ghost_sampling_bias.json), [official plan](../evaluation/results/ghost_verification_plan.json) and [independent guidance checks](../evaluation/results/adaption_retrieval_evaluation.json).
+
+
+## Offline pilot and skipped tests
+
+The offline run used the original reference partition, local weights, offline model flags and a copy of SQLite. BirdNET detected Indian Peafowl in five windows (peak 0.9585). YAMNet produced 19 recording embeddings. YOLO11n detected giraffe (0.9047) and misclassified an impala as horse (0.3467). MegaDetector v5a located animals and SpeciesNet 4.0.3a returned giraffe, impala (0.9541) and African buffalo. YOLO classified the buffalo as cattle. The wildlife pipeline reports combined outputs. No per-stage accuracy estimate follows from these few cases. Fusion left the independent sources unpaired.
+
+The ten skips concern absent test media. All five model runtimes executed with available weights. Paths below are relative to the sample input directory.
+
+| Suite | Skips | Missing fixtures |
+|---|---:|---|
+| Vision | 4 | sample_bus.jpg |
+| Audio | 2 | audio/frog_call.wav, bird_chirping.wav, rain_environment.wav, dog_bark.wav in the audio folder |
+| BirdNET | 2 | birdnet/indian_peafowl.wav, asian_koel.flac, common_myna.mp3, red_whiskered_bulbul.mp3 in the birdnet folder |
+| Fusion | 1 | bird_sample.jpg and audio/bird_chirping.wav |
+| Wildlife | 1 | wildlife/bengal_tiger.jpg and wildlife/nilgiri_tahr.jpg |
+
+Keep the missing fixture tests separate from the reference-media checks. Do not rename unrelated media to make a fixture pass.
+
+
+## Nested validation and dashboard check
+
+The [fixed-family check](../evaluation/results/ghost_nested_validation.json) covers 60 distinct outer test sites, 2,400 occupancy rows and 600 site-species transitions. Training-only thresholds were 0.25, 0.40, 0.25, 0.30 and 0.25. Pooled precision was 0.633028, recall 0.683168 and F1 0.657143. Brier was 0.094854 raw and 0.094666 with sigmoid scaling. This small observed difference does not establish superiority. The earlier choice of family still used CAL. See the [methodology](GHOST_METHODOLOGY.md) for scope.
+
+A headless Chrome run against the built dashboard and local API confirmed the model comparison, 12.17 percentage point improvement, nested metrics, regional table and 20-site plan. Actual field visits remain unverified. TypeScript and Vite passed with a bundle size warning (983 kB).
