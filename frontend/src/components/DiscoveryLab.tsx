@@ -8,7 +8,7 @@ type Point = { id:string; split:string; cluster:number; x:number; y:number; warn
 type Group = { cluster:number; representative:string; size:number; distinct:number; priority:number; ids:string[] };
 type Catalog = {points:Point[];groups:Group[]};
 type Summary = {model:string;snr:number;changes:number;count:number;similarity:number};
-type Sample = { nearest:Hit[]; masked?:Hit[]; mel?:number[][]; hz:number[]; hop:number;
+export type Sample = { nearest:Hit[]; masked?:Hit[]; mel?:number[][]; hz:number[]; hop:number;
   events:{label:string;confidence:number;start:number}[];
   advice?:{added:string[];rules:string[];fallback:string;matches:{record_id:string}[]} };
 const base = API_BASE_URL + "/api/v1/discovery/";
@@ -19,7 +19,7 @@ async function get<T>(url:string, signal:AbortSignal, id?:string):Promise<T> {
   return res.json();
 }
 
-function Spectrum({data,id}:{data:Sample;id:string}) {
+export function Spectrum({data,id,src}:{data:Sample;id:string;src?:string}) {
   const canvas=useRef<HTMLCanvasElement>(null), audio=useRef<HTMLAudioElement>(null);
   const [time,setTime]=useState(0), [hz,setHz]=useState(0);
   const frames=data.mel?.[0].length || 1;
@@ -35,7 +35,7 @@ function Spectrum({data,id}:{data:Sample;id:string}) {
   const seek=(t:number)=>{setTime(t);if(audio.current) audio.current.currentTime=t};
   const event=[...data.events].reverse().find(e=>e.start<=time && e.start+.96>=time);
   return <div className="space-y-2">
-    <audio ref={audio} className="w-full" controls src={media(id)} onTimeUpdate={e=>setTime(e.currentTarget.currentTime)} />
+    <audio ref={audio} className="w-full" controls src={src || media(id)} onTimeUpdate={e=>setTime(e.currentTarget.currentTime)} />
     <div className="flex justify-between"><span>8 kHz · log-Mel energy</span><span>Click to seek</span></div>
     <div className="relative"><canvas ref={canvas} width={frames} height={64} className="h-40 w-full cursor-crosshair" onClick={e=>{
       const r=e.currentTarget.getBoundingClientRect();

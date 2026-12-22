@@ -1,5 +1,9 @@
 # WildSense AI
 
+**Multimodal Biodiversity Discovery & Ecological Intelligence**
+
+Start with the [local product demonstration](docs/PRODUCT_DEMO.md) for live uploads, interactive reference comparisons, scientific reports and the browser verification command. The [demo picker](http://127.0.0.1:8000/analyze#demo) runs local inference on selected pilot media.
+
 [Phase 6 discovery laboratory and reproduction commands](docs/DISCOVERY_INTELLIGENCE.md) cover masked acoustic training, noise experiments, visual similarity, candidate groups and the [Adaption comparison](docs/ADAPTION_AI_INTEGRATION.md). The original recognition workflow remains active.
 
 WildSense AI is a local FastAPI and SQLite application with a twelve-page React and TypeScript dashboard. It processes images, sampled video frames and audio, correlates evidence by time and place, and stores observations for review. Saved records support verification, exports, configurable alerts and biodiversity summaries.

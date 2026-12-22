@@ -56,6 +56,7 @@ function MetricsColumn({ title, metrics }: { title: string; metrics: ReasoningEv
   );
 }
 
+import { Science } from "../components/FieldOverview";
 export function ResearchLabPage() {
   const [research, setResearch] = useState<ResearchStatusResponse | null>(null);
   const [adaption, setAdaption] = useState<AdaptionStatusResponse | null>(null);
@@ -103,6 +104,7 @@ export function ResearchLabPage() {
     <div className="space-y-6" aria-busy={busy}>
       {error && <ErrorBanner message={error} onRetry={() => void load()} />}
 
+      <Science challenge={evaluation?.research_challenge}/>
       <ResearchExplorer
         key={research.research_dataset.status + research.research_dataset.sha256}
         provenance={research.research_dataset} quality={quality}

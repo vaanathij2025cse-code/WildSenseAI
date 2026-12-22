@@ -648,6 +648,7 @@ export const apiClient = {
     request<GhostSpeciesListResponse>("/api/v1/ghost/species", { signal }),
   fetchGhostFeatures: (
     params: {
+      site_id?: string;
       wave?: string;
       region?: string;
       species_id?: string;
@@ -662,6 +663,7 @@ export const apiClient = {
     if (params.region) qs.set("region", params.region);
     if (params.species_id) qs.set("species_id", params.species_id);
     if (params.split) qs.set("split", params.split);
+    if (params.site_id) qs.set("site_id", params.site_id);
     if (params.limit != null) qs.set("limit", String(params.limit));
     if (params.offset != null) qs.set("offset", String(params.offset));
     const qstr = qs.toString();
@@ -709,6 +711,7 @@ export const apiClient = {
   },
   fetchGhostLocalLoss: (
     params: {
+      site_id?: string;
       region?: string;
       species_id?: string;
       partition?: string;

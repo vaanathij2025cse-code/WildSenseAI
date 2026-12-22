@@ -3,18 +3,18 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { appConfig } from "./config/appConfig";
 import { Layout } from "./components/Layout";
 import { ToastProvider } from "./components/ToastProvider";
-import { OverviewPage } from "./pages/OverviewPage";
-import { DatasetsPage } from "./pages/DatasetsPage";
-import { AnalyzePage } from "./pages/AnalyzePage";
-import { WildlifePage } from "./pages/WildlifePage";
-import { AcousticPage } from "./pages/AcousticPage";
-import { BiodiversityPage } from "./pages/BiodiversityPage";
-import { AnomaliesPage } from "./pages/AnomaliesPage";
-import { ObservationsPage } from "./pages/ObservationsPage";
-import { AlertsPage } from "./pages/AlertsPage";
-import { ResearchLabPage } from "./pages/ResearchLabPage";
-import { GhostPopulationPage } from "./pages/GhostPopulationPage";
-import { SettingsPage } from "./pages/SettingsPage";
+const OverviewPage = React.lazy(() => import("./pages/OverviewPage").then(m => ({default:m.OverviewPage})));
+const DatasetsPage = React.lazy(() => import("./pages/DatasetsPage").then(m => ({default:m.DatasetsPage})));
+const AnalyzePage = React.lazy(() => import("./pages/AnalyzePage").then(m => ({default:m.AnalyzePage})));
+const WildlifePage = React.lazy(() => import("./pages/WildlifePage").then(m => ({default:m.WildlifePage})));
+const AcousticPage = React.lazy(() => import("./pages/AcousticPage").then(m => ({default:m.AcousticPage})));
+const BiodiversityPage = React.lazy(() => import("./pages/BiodiversityPage").then(m => ({default:m.BiodiversityPage})));
+const AnomaliesPage = React.lazy(() => import("./pages/AnomaliesPage").then(m => ({default:m.AnomaliesPage})));
+const ObservationsPage = React.lazy(() => import("./pages/ObservationsPage").then(m => ({default:m.ObservationsPage})));
+const AlertsPage = React.lazy(() => import("./pages/AlertsPage").then(m => ({default:m.AlertsPage})));
+const ResearchLabPage = React.lazy(() => import("./pages/ResearchLabPage").then(m => ({default:m.ResearchLabPage})));
+const GhostPopulationPage = React.lazy(() => import("./pages/GhostPopulationPage").then(m => ({default:m.GhostPopulationPage})));
+const SettingsPage = React.lazy(() => import("./pages/SettingsPage").then(m => ({default:m.SettingsPage})));
 
 const PAGE_ELEMENTS = {
   overview: <OverviewPage />,
@@ -37,6 +37,7 @@ export function App() {
   return (
     <ToastProvider>
       <BrowserRouter>
+        <React.Suspense fallback={<p role="status" className="p-6">Loading workspace...</p>}>
         <Routes>
           <Route element={<Layout />}>
             {enabledPages.map((item) => (
@@ -48,7 +49,7 @@ export function App() {
             ))}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
-        </Routes>
+        </Routes></React.Suspense>
       </BrowserRouter>
     </ToastProvider>
   );

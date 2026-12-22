@@ -59,7 +59,7 @@ export interface AppConfig {
 
 export const appConfig: AppConfig = {
   appName: "WildSense AI",
-  tagline: "Echoes of the Wild — Every Sound. Every Shadow. A Discovery.",
+  tagline: "Multimodal Biodiversity Discovery & Ecological Intelligence",
   versionLabel: "Offline Field Stack v1.0",
   defaultAnalysisMode: "wildlife_discovery",
   defaultMonitoringProfile: "biodiversity_monitoring",

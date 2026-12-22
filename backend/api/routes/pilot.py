@@ -3,7 +3,7 @@ import json
 from functools import lru_cache
 from typing import Literal
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
@@ -36,8 +36,23 @@ def pilot(settings):
 @router.get("/representation-status")
 def status(settings: Settings = Depends(get_settings)):
     root = pilot(settings)
+    from backend.services.observation_service import _model_availability_snapshot
+    weights = {k:v["available"] for k,v in _model_availability_snapshot(settings).items()}
+    package = settings.speciesnet_model_path
+    worker = settings.speciesnet_python_path.is_file() and settings.speciesnet_enabled
+    weights["megadetector"] = worker and any(package.glob("*MegaDetector*.pt"))
+    weights["speciesnet"] = worker and weights["speciesnet"] and any(package.glob("always_crop*.pt"))
+    counts = {}
+    if (root / "catalog.json").is_file():
+        items = load(root / "catalog.json")
+        counts = {kind:sum(r["kind"] == kind for r in items.values()) for kind in ("image","audio")}
+    candidates = None
+    if (settings.project_root / "evaluation/results/discovery_clusters.json").exists():
+        candidates = sum(p["decision"]=="potentially_unfamiliar_biology"
+                         for group in report(settings,"clusters").values() for p in group["points"])
     return dict(ready=all((root / name).is_file() for name in
                          ("features.npz", "catalog.json", "masked-mel-v1.pt")),
+                models=weights, counts=counts, candidates=candidates,
                 version="pilot-v2", dimensions={"masked_mel":128, "yamnet":1024, "yolo11n":256})
 
 
@@ -124,3 +139,41 @@ def acoustic(query: Query, settings: Settings = Depends(get_settings)):
 @router.post("/visual-similarity")
 def visual(query: Query, settings: Settings = Depends(get_settings)):
     return matches(settings, query, "image")
+
+
+@router.post("/query/{kind}")
+def query_upload(kind: Literal["audio", "image"], file: UploadFile, settings: Settings = Depends(get_settings)):
+    from backend.services.upload_discovery import infer, LIMITS
+    limit = LIMITS[kind]*1024*1024
+    try:
+        data = file.file.read(limit+1)
+    finally:
+        file.file.close()
+    if len(data) > limit:
+        raise HTTPException(413, f"Maximum {kind} size is {LIMITS[kind]} MiB.")
+    root = pilot(settings)
+    index = root / "features.npz"
+    try:
+        return infer(settings, kind, data, file.filename or "", load(root / "catalog.json"),
+                     report(settings,"clusters")[kind]["references"], vectors(index,index.stat().st_mtime_ns),
+                     root / "masked-mel-v1.pt")
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(503, "Reference comparison unavailable. Restore local weights and pilot index.") from exc
+
+
+@router.get("/demo")
+def demo(settings: Settings = Depends(get_settings)):
+    items = load(pilot(settings) / "catalog.json")
+    examples = []
+    for prefix, title in [("e03ef47b1a88","Giraffe camera trap"), ("fb01aebace1c","Indian Peafowl call"),
+                          ("17947b540724","Rain and background noise"), ("1329cf69681c","Reference holdout · zebra")]:
+        key = next((k for k in items if k.startswith(prefix)), None)
+        if key:
+            try:
+                row, path = source(settings, key)
+                examples.append(dict(id=key, title=title, kind=row["kind"], extension=path.suffix))
+            except HTTPException:
+                continue
+    return examples

@@ -15,6 +15,7 @@ import {
 } from "recharts";
 import { AlertTriangle, CheckCircle2, Download, ShieldCheck, XCircle } from "lucide-react";
 import { API_BASE_URL, apiClient } from "../services/apiClient";
+import { GhostSpotlight } from "../components/FieldOverview";
 import type {
   GhostBaselineResponse,
   GhostDataQualityResponse,
@@ -81,7 +82,7 @@ function SurveyReview({ records, focus }: { records: GhostCase[]; focus: GhostCa
 }
 
 export function GhostPopulationPage() {
-  const [tab, setTab] = useState<TabKey>("overview");
+  const [tab, setTab] = useState<TabKey>(new URLSearchParams(location.search).get("tab")==="verification"?"verification":"overview");
   const [status, setStatus] = useState<GhostStatusResponse | null>(null);
   const [overview, setOverview] = useState<GhostOverviewResponse | null>(null);
   const [quality, setQuality] = useState<GhostDataQualityResponse | null>(null);
@@ -321,6 +322,7 @@ export function GhostPopulationPage() {
           {/* 1. OVERVIEW */}
           {tab === "overview" && overview && (
             <div className="space-y-6">
+              <GhostSpotlight trends={trends} plan={officialPlan}/>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <MetricCard
                   label="Sites (CAL / BLIND)"

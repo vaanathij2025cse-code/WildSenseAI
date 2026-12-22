@@ -85,6 +85,11 @@ function Review({ payload }: { payload: ResearchRequest }) {
           <p className="text-xs text-slate-400">{advice.provenance.verified && advice.retrieved_examples.length
             ? "Scientific recommendation examples generated using Adaption AI."
             : "Rule guidance · " + (advice.fallback_reason ?? advice.provenance.status)}</p>
+          {advice.retrieved_examples.length>0 && <div className="flex flex-wrap gap-2">
+            {advice.retrieved_examples.map(h=><span className="rounded bg-[#20382f] px-2 py-1 font-mono text-xs text-emerald-100" key={h.record_id}>
+              {h.record_id} · cosine {h.similarity.toFixed(3)}
+            </span>)}
+          </div>}
           <details className="group border-t border-[#254435] pt-3 text-xs text-slate-300">
             <summary className="cursor-pointer font-semibold text-emerald-200">Why this recommendation?</summary>
             <div className="my-3 grid gap-4 md:grid-cols-2">
