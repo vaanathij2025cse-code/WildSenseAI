@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 from typing import Annotated
 
+from starlette.concurrency import run_in_threadpool
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile, status
 
 from backend.core.config import Settings, get_settings
@@ -82,7 +83,8 @@ async def analyze_image(
     filename = file.filename or "upload.jpg"
     try:
         payload = await file.read()
-        result = service.analyze_image_bytes(
+        result = await run_in_threadpool(
+            service.analyze_image_bytes,
             payload,
             filename=filename,
             source=source,
@@ -150,7 +152,8 @@ async def analyze_video(
     filename = file.filename or "upload.mp4"
     try:
         payload = await file.read()
-        result = service.analyze_video_bytes(
+        result = await run_in_threadpool(
+            service.analyze_video_bytes,
             payload,
             filename=filename,
             source=source,

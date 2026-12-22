@@ -1,0 +1,1356 @@
+{
+  "checksum": "10258b0a347fb3593c2df59cd878f78e8bf795f063531fc0383e7da80a7b0a23",
+  "version": "tfidf-eco-2",
+  "examples": {
+    "17947b540724322c7b5779bc59634a68400a390d3d4000478ed447dc49d6f343": {
+      "category": "environmental_noise",
+      "evidence": [
+        "Nearest local reference cosine 0.918",
+        "Similar to environmental control",
+        "Acoustic recording window labels Gurgling, Rain, Water"
+      ],
+      "rules": [
+        "Log as non-biological environmental/background event; spot-check only if background trends shift.",
+        "Check for environmental interference using a nearby control capture under similar conditions."
+      ],
+      "matches": [
+        {
+          "record_id": "eco-3510f2d9967e6a53",
+          "category": "environmental_noise",
+          "similarity": 0.12779,
+          "methods": [
+            "Check for environmental interference using a nearby control capture under similar conditions.",
+            "Collect independent repeat observations across times of day with capture metadata.",
+            "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+            "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+            "Inspect the original record and document the evidence needed for verification."
+          ],
+          "synthetic": true
+        }
+      ],
+      "added": [
+        "Collect independent repeat observations across times of day with capture metadata.",
+        "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+        "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "fallback": null
+    },
+    "fb01aebace1cbadf6caef92f89b44e2fec2f5d1a927ecb73eabe92670bc46e3f": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.681",
+        "Insufficient species-level acoustic coverage",
+        "Acoustic recording window labels Air horn, truck horn, Animal, Cat, Crying, sobbing, Domestic animals, pets, Inside, small room, Screaming, Water"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "9283e5519339c7eb447b598466fdf80afae8e8a751c4f4b536886de9c5111628": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.814",
+        "Insufficient species-level acoustic coverage",
+        "Acoustic recording window labels Animal, Bird, Environmental noise, Rail transport, Vehicle"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "941f41dbaa7fe50614936199be5299b2ec9e5f07427a225d2226d3e01cff56c8": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.620",
+        "Insufficient species-level acoustic coverage",
+        "Acoustic recording window labels Aircraft, Explosion, Vehicle"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "72a2680e759624f7b5de513f4462604e5a341651ec34d8ccce3b4287c52b3aff": {
+      "category": "environmental_noise",
+      "evidence": [
+        "Nearest local reference cosine 0.777",
+        "Similar to environmental control",
+        "Acoustic recording window labels Boat, Water vehicle, Gurgling, Liquid, Rain, Water"
+      ],
+      "rules": [
+        "Log as non-biological environmental/background event; spot-check only if background trends shift.",
+        "Check for environmental interference using a nearby control capture under similar conditions."
+      ],
+      "matches": [
+        {
+          "record_id": "eco-3510f2d9967e6a53",
+          "category": "environmental_noise",
+          "similarity": 0.153257,
+          "methods": [
+            "Check for environmental interference using a nearby control capture under similar conditions.",
+            "Collect independent repeat observations across times of day with capture metadata.",
+            "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+            "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+            "Inspect the original record and document the evidence needed for verification."
+          ],
+          "synthetic": true
+        }
+      ],
+      "added": [
+        "Collect independent repeat observations across times of day with capture metadata.",
+        "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+        "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "fallback": null
+    },
+    "69c853b6286406bad9d676112b3671de205e96ea6af879c874122f6a07f40ffc": {
+      "category": "environmental_noise",
+      "evidence": [
+        "Nearest local reference cosine 0.653",
+        "Similar to environmental control",
+        "Acoustic recording window labels Eruption, Rain"
+      ],
+      "rules": [
+        "Log as non-biological environmental/background event; spot-check only if background trends shift.",
+        "Check for environmental interference using a nearby control capture under similar conditions."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "47ac73ec71c567d0c60cc4be8514e4deb88f01576b3785d7ae0d228d85596e87": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.746",
+        "Insufficient species-level acoustic coverage",
+        "Acoustic recording window labels Buzzer, Speech, Telephone"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "1542fd84f1debe7316a76b85c9a6b1a2ac59e0549b246af725af3a7fc0e4234c": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.527",
+        "Insufficient species-level acoustic coverage",
+        "Acoustic recording window labels Alarm, Engine, Rail transport, Vehicle"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "dafa46062dc74bc04c78d34efbd8e363cfc5e4ba6353425bd7de8fac69a3c23f": {
+      "category": "environmental_noise",
+      "evidence": [
+        "Nearest local reference cosine 0.827",
+        "Similar to environmental control",
+        "Acoustic recording window labels Ocean, Thunderstorm, Water"
+      ],
+      "rules": [
+        "Log as non-biological environmental/background event; spot-check only if background trends shift.",
+        "Check for environmental interference using a nearby control capture under similar conditions."
+      ],
+      "matches": [
+        {
+          "record_id": "eco-3510f2d9967e6a53",
+          "category": "environmental_noise",
+          "similarity": 0.124391,
+          "methods": [
+            "Check for environmental interference using a nearby control capture under similar conditions.",
+            "Collect independent repeat observations across times of day with capture metadata.",
+            "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+            "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+            "Inspect the original record and document the evidence needed for verification."
+          ],
+          "synthetic": true
+        }
+      ],
+      "added": [
+        "Collect independent repeat observations across times of day with capture metadata.",
+        "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+        "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "fallback": null
+    },
+    "529705b57ea93fc898b052ba176e98dd42d8f9c7e64681b2b439054b762f6815": {
+      "category": "environmental_noise",
+      "evidence": [
+        "Nearest local reference cosine 0.908",
+        "Similar to environmental control",
+        "Acoustic recording window labels Ocean, Slosh, Water"
+      ],
+      "rules": [
+        "Log as non-biological environmental/background event; spot-check only if background trends shift.",
+        "Check for environmental interference using a nearby control capture under similar conditions."
+      ],
+      "matches": [
+        {
+          "record_id": "eco-3510f2d9967e6a53",
+          "category": "environmental_noise",
+          "similarity": 0.124391,
+          "methods": [
+            "Check for environmental interference using a nearby control capture under similar conditions.",
+            "Collect independent repeat observations across times of day with capture metadata.",
+            "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+            "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+            "Inspect the original record and document the evidence needed for verification."
+          ],
+          "synthetic": true
+        }
+      ],
+      "added": [
+        "Collect independent repeat observations across times of day with capture metadata.",
+        "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+        "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "fallback": null
+    },
+    "cf313a1a8dea55e43518396c1b249e028df7824f42ff69d6d2092d8ff899820d": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.864",
+        "Insufficient species-level acoustic coverage",
+        "Acoustic recording window labels Animal, Bird, Rail transport, Wild animals"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "ad822b6c75634acfbfabfc3033a4ef20861eccd1814c48023e281aae67a3191d": {
+      "category": "environmental_noise",
+      "evidence": [
+        "Nearest local reference cosine 0.918",
+        "Similar to environmental control",
+        "Acoustic recording window labels Ocean, Water"
+      ],
+      "rules": [
+        "Log as non-biological environmental/background event; spot-check only if background trends shift.",
+        "Check for environmental interference using a nearby control capture under similar conditions."
+      ],
+      "matches": [
+        {
+          "record_id": "eco-3510f2d9967e6a53",
+          "category": "environmental_noise",
+          "similarity": 0.124391,
+          "methods": [
+            "Check for environmental interference using a nearby control capture under similar conditions.",
+            "Collect independent repeat observations across times of day with capture metadata.",
+            "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+            "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+            "Inspect the original record and document the evidence needed for verification."
+          ],
+          "synthetic": true
+        }
+      ],
+      "added": [
+        "Collect independent repeat observations across times of day with capture metadata.",
+        "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+        "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "fallback": null
+    },
+    "9a2970522b6b6c2425d233dee1673494c8c75e77cba48db96ef7eeaddb5d2edc": {
+      "category": "environmental_noise",
+      "evidence": [
+        "Nearest local reference cosine 0.734",
+        "Similar to environmental control",
+        "Acoustic recording window labels Aircraft, Rail transport, Siren, Vehicle"
+      ],
+      "rules": [
+        "Log as non-biological environmental/background event; spot-check only if background trends shift.",
+        "Check for environmental interference using a nearby control capture under similar conditions."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "c0410a1413ef0b5e475cb67d7af3c7b9587ac8c3bcce2509ac7a257ddf159a63": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.495",
+        "Insufficient species-level acoustic coverage",
+        "Acoustic recording window labels Animal, Dog, Domestic animals, pets"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "28ce5801d115a14157680382f01fdd771e28b5c33d082a673bf8f0b6ad426424": {
+      "category": "environmental_noise",
+      "evidence": [
+        "Nearest local reference cosine 0.830",
+        "Similar to environmental control",
+        "Acoustic recording window labels Ocean, Water"
+      ],
+      "rules": [
+        "Log as non-biological environmental/background event; spot-check only if background trends shift.",
+        "Check for environmental interference using a nearby control capture under similar conditions."
+      ],
+      "matches": [
+        {
+          "record_id": "eco-3510f2d9967e6a53",
+          "category": "environmental_noise",
+          "similarity": 0.124391,
+          "methods": [
+            "Check for environmental interference using a nearby control capture under similar conditions.",
+            "Collect independent repeat observations across times of day with capture metadata.",
+            "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+            "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+            "Inspect the original record and document the evidence needed for verification."
+          ],
+          "synthetic": true
+        }
+      ],
+      "added": [
+        "Collect independent repeat observations across times of day with capture metadata.",
+        "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+        "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "fallback": null
+    },
+    "2f4ec52fd795b24bf1f8cfe1cb802a25cc6d5d85e544893070c43b8561bd7ff2": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.735",
+        "Insufficient species-level acoustic coverage",
+        "Acoustic recording window labels Animal, Bird, Glass, Rustling leaves, Wild animals"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "e9530551a0d81e479cca6e9e9c96b8a80249a5c1db42aae0bfe2eb3b4597e5d0": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.613",
+        "Insufficient species-level acoustic coverage",
+        "Acoustic recording window labels Bus, Vehicle"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "dbb7fd434db456945ab838d5403fb749096950055527be796b089d395e7df777": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.937",
+        "Insufficient species-level acoustic coverage",
+        "Acoustic recording window labels Animal, Speech"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "f7f9279f77deb50de894c3bf78b5d87182c527fb80f2ba284c768ffdc0fed862": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.723",
+        "Insufficient species-level acoustic coverage",
+        "Acoustic recording window labels Animal, Frog, Vehicle"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "56584ed2a0b535888dec290bfef7a72ea1376de99c26c2a70bde373ac6d6c53e": {
+      "category": "environmental_noise",
+      "evidence": [
+        "Nearest local reference cosine 0.880",
+        "Similar to environmental control",
+        "Acoustic recording window labels Ocean, Speech, Stream, Water"
+      ],
+      "rules": [
+        "Log as non-biological environmental/background event; spot-check only if background trends shift.",
+        "Check for environmental interference using a nearby control capture under similar conditions."
+      ],
+      "matches": [
+        {
+          "record_id": "eco-3510f2d9967e6a53",
+          "category": "environmental_noise",
+          "similarity": 0.121963,
+          "methods": [
+            "Check for environmental interference using a nearby control capture under similar conditions.",
+            "Collect independent repeat observations across times of day with capture metadata.",
+            "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+            "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+            "Inspect the original record and document the evidence needed for verification."
+          ],
+          "synthetic": true
+        }
+      ],
+      "added": [
+        "Collect independent repeat observations across times of day with capture metadata.",
+        "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+        "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "fallback": null
+    },
+    "de1db2b74a9f41730e3aad187458109582864635794ccf271f23493494bd923a": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.746",
+        "Insufficient species-level acoustic coverage",
+        "Acoustic recording window labels Dog, Domestic animals, pets, Sound effect, Speech"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "9f1a17741c85385b37745766495f0dadb8b3aa8d1bc36d0882293e8654847a0b": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.934",
+        "Insufficient species-level acoustic coverage",
+        "Acoustic recording window labels Animal, Domestic animals, pets, Hiccup"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "1fecf44e87b75873b18e712825e08c82a4a6037bbfd573f5d24c7116e448f093": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.535",
+        "Insufficient species-level acoustic coverage",
+        "Acoustic recording window labels Animal, Frog, Laughter, Speech"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "43dfc320f42a49ad5a83f79e4b4897c11e755cb38e584c74cdc7e0a4938f17b4": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.658",
+        "Insufficient species-level acoustic coverage",
+        "Acoustic recording window labels Animal, Frog"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "3291ba776a7a074b8ce6f5167927ee0965ef8f11db319410c6caccfff3e49345": {
+      "category": "environmental_noise",
+      "evidence": [
+        "Nearest local reference cosine 0.898",
+        "Similar to environmental control",
+        "Acoustic recording window labels Boat, Water vehicle, Ocean, Water"
+      ],
+      "rules": [
+        "Log as non-biological environmental/background event; spot-check only if background trends shift.",
+        "Check for environmental interference using a nearby control capture under similar conditions."
+      ],
+      "matches": [
+        {
+          "record_id": "eco-3510f2d9967e6a53",
+          "category": "environmental_noise",
+          "similarity": 0.150129,
+          "methods": [
+            "Check for environmental interference using a nearby control capture under similar conditions.",
+            "Collect independent repeat observations across times of day with capture metadata.",
+            "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+            "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+            "Inspect the original record and document the evidence needed for verification."
+          ],
+          "synthetic": true
+        }
+      ],
+      "added": [
+        "Collect independent repeat observations across times of day with capture metadata.",
+        "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+        "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "fallback": null
+    },
+    "01b861d2c8cc746ee121851877909a2e5045bdbade787cb64cd8a25614a8848e": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.747",
+        "Insufficient species-level acoustic coverage",
+        "Acoustic recording window labels Animal, Engine, Squawk, Whistle"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "90c6f7932f804d6a9d30a9580d75f92fd98623e180862cd9f71998457b764b93": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.864",
+        "Insufficient species-level acoustic coverage",
+        "Acoustic recording window labels Animal, Bird, Bird vocalization, bird call, bird song, Heart murmur, Outside, urban or manmade, Sonar, Wild animals"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "18e2994cd27533153b95b6426dd150db651226a5fa225424186890851316eec4": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.502",
+        "Insufficient species-level acoustic coverage",
+        "Acoustic recording window labels Animal, Pigeon, dove, Rain on surface, Vehicle, Wild animals"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "081fabef8539f4f5e343e6b63d54bfac76a39ef5096faff2d1ddd54150eaa6a1": {
+      "category": "environmental_noise",
+      "evidence": [
+        "Nearest local reference cosine 0.880",
+        "Similar to environmental control",
+        "Acoustic recording window labels Ocean, Stream, Water"
+      ],
+      "rules": [
+        "Log as non-biological environmental/background event; spot-check only if background trends shift.",
+        "Check for environmental interference using a nearby control capture under similar conditions."
+      ],
+      "matches": [
+        {
+          "record_id": "eco-3510f2d9967e6a53",
+          "category": "environmental_noise",
+          "similarity": 0.121963,
+          "methods": [
+            "Check for environmental interference using a nearby control capture under similar conditions.",
+            "Collect independent repeat observations across times of day with capture metadata.",
+            "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+            "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+            "Inspect the original record and document the evidence needed for verification."
+          ],
+          "synthetic": true
+        }
+      ],
+      "added": [
+        "Collect independent repeat observations across times of day with capture metadata.",
+        "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+        "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "fallback": null
+    },
+    "5a9a71f89df5fa2c455a48f3b6bfbbdeb54bffc83f92247ccc8023c73baede53": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.681",
+        "Insufficient species-level acoustic coverage",
+        "Acoustic recording window labels Animal, Police car (siren), Whistling"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "3e8494ca7c14eca4efb4f05ebd365335bfbbc2394082bf929c62ddba8a744195": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.649",
+        "Insufficient species-level acoustic coverage",
+        "Acoustic recording window labels Frog"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "976565ef89702304269fce5bc1642c77150f76482dace44605fe34a6d8ecd32a": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.999",
+        "Insufficient species-level acoustic coverage",
+        "Acoustic recording window labels Animal, Sound effect, Speech"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "06579eb26e02aa6e7bd14c25c10a6f418d560a2fc82fb39ccdd55feceb2e8627": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.863",
+        "Weak or missing animal crop"
+      ],
+      "rules": [
+        "Recover the original evidence or repeat collection before interpretation.",
+        "Seek additional evidence where possible (Usable observation evidence)."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "Insufficient observation evidence"
+    },
+    "1329cf69681cf616d2a6c833fee7edaca4df70915e41f8982ceaee3e316ba74c": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.876",
+        "Local coverage gap without corroboration",
+        "Camera image detection cow confidence 0.60",
+        "SpeciesNet classifier plains zebra confidence 0.97"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "4362cb8d8f3ce2db5e252a0cdad4b21c830bbf70eb31f5eef79dcbaa1f034cf2": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.859",
+        "SpeciesNet and local visual support differ",
+        "SpeciesNet classifier giraffe confidence 1.00"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "c9423bb37d2db4163b6723b01b6b148dcdd71adf3bff6fcef1ebdacca8432078": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.954",
+        "Insufficient agreement between detector and local references",
+        "Camera image detection horse confidence 0.51"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "9ae25a0a362c646a102c2af5cccc37ee177ad008179c843088c2518a5b286dbe": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.833",
+        "Local coverage gap without corroboration",
+        "SpeciesNet classifier plains zebra confidence 0.77"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "8f1a75e1ad0b93eb321d862d5dc9e93b80a2f61be0ad4bd73fb65b8e33441bfc": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.926",
+        "Insufficient agreement between detector and local references",
+        "Camera image detection cow confidence 0.67"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "5b70ee3d4783bca8e86386f149af4076ffe8c812ec1926201f0db32f967624ec": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.924",
+        "Weak or missing animal crop",
+        "Camera image detection horse confidence 0.32"
+      ],
+      "rules": [
+        "Recover the original evidence or repeat collection before interpretation.",
+        "Seek additional evidence where possible (Usable observation evidence)."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "Insufficient observation evidence"
+    },
+    "31a626d929e465f1f1122633131055d145c2e1b360a60b0b967bf3d2d34e9ab6": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.958",
+        "Weak or missing animal crop"
+      ],
+      "rules": [
+        "Recover the original evidence or repeat collection before interpretation.",
+        "Seek additional evidence where possible (Usable observation evidence)."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "Insufficient observation evidence"
+    },
+    "147b66d91f4680809c216bf65a9f7ef5f2a2ee0dc1b71ef6a9be431ccfd0e3ff": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.813",
+        "SpeciesNet and local visual support differ",
+        "SpeciesNet classifier impala confidence 0.88"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "8e46979ed9a674c58aae39d43ec68975776b9cf90d4f697d3bf9805c6a38cdc6": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.926",
+        "Insufficient agreement between detector and local references",
+        "Camera image detection horse confidence 0.83"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "e03ef47b1a88d16260b69b6738d2d301386dd8ff12501e32858d332694fd1334": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.809",
+        "Insufficient agreement between detector and local references",
+        "Camera image detection giraffe confidence 0.89"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "076add52a1aaf439092e1c6dbbc709d7e965f8ba1e7f27af8e51b44b05b30cd3": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.851",
+        "Weak or missing animal crop",
+        "Camera image detection elephant confidence 0.33"
+      ],
+      "rules": [
+        "Recover the original evidence or repeat collection before interpretation.",
+        "Seek additional evidence where possible (Usable observation evidence)."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "Insufficient observation evidence"
+    },
+    "a96b2414197a7d2a431f73287d6ade6d7570c9be95c80006bce89ba2149024be": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.854",
+        "Weak or missing animal crop"
+      ],
+      "rules": [
+        "Recover the original evidence or repeat collection before interpretation.",
+        "Seek additional evidence where possible (Usable observation evidence)."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "Insufficient observation evidence"
+    },
+    "5f5b170908c1106b713a08206700b3cc10bcc11db9df86f3012b25a8285ee3d4": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.883",
+        "Insufficient agreement between detector and local references",
+        "Camera image detection giraffe confidence 0.77"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "005864c513b31ec333055e81eccb0040b78a0295214748e00433fa994362b59f": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.924",
+        "Insufficient agreement between detector and local references",
+        "Camera image detection giraffe confidence 0.47"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "6aa208a5bdaa947e4f8f92f0159e54a3004d88277a7117ce9e8308794c4cc8c9": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.854",
+        "Multiple high-confidence taxa",
+        "Camera image detection elephant confidence 0.52",
+        "SpeciesNet classifier cape buffalo confidence 0.97"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "946fabef21bb86f8d3c746c337358d5faf2375a530f8b98defc1915144796c98": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.841",
+        "Multiple high-confidence taxa",
+        "Camera image detection giraffe confidence 0.35",
+        "SpeciesNet classifier giraffe confidence 0.99"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "63b274736c699aadfb178daf7d17325fffaf6fa4bd15000e6a6461d1a55048a4": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.839",
+        "Insufficient agreement between detector and local references",
+        "Camera image detection horse confidence 0.67"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "72abbe4b5bf0fcd0b262810e2afafc7ed502173d52d592b6fed65ba114cac0ae": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.958",
+        "Weak or missing animal crop"
+      ],
+      "rules": [
+        "Recover the original evidence or repeat collection before interpretation.",
+        "Seek additional evidence where possible (Usable observation evidence)."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "Insufficient observation evidence"
+    },
+    "da90aed19c2b7d5b9630e30aa0254fcadbe889a09a556b3d5e6b1eafc778216c": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.883",
+        "Insufficient agreement between detector and local references",
+        "Camera image detection horse confidence 0.95"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "8ad7c22a1f911e7c1208faec63e1d807395d4c7ba82f10f922576076d57fb109": {
+      "category": "potentially_unfamiliar_biology",
+      "evidence": [
+        "Nearest local reference cosine 0.798",
+        "Pretrained taxon outside local coverage",
+        "SpeciesNet classifier plains zebra confidence 0.94"
+      ],
+      "rules": [
+        "Compare diagnostic traits with curated regional references and check coverage gaps.",
+        "Request independent expert review of the original evidence before reporting.",
+        "Check for environmental interference using a nearby control capture under similar conditions.",
+        "Collect synchronized audio and camera recordings in independent sessions."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "84e535d271fe829e3e606b078b61bdc51fdd2fdbbee6113d24196409f3558734": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.838",
+        "Multiple high-confidence taxa",
+        "Camera image detection giraffe confidence 0.78",
+        "SpeciesNet classifier giraffe confidence 0.97"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "efe3a66d5a5120d78f84dc8a8063243dd1645a754d8ed95c23ab45965c6195f6": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.974",
+        "Local coverage gap without corroboration",
+        "SpeciesNet classifier plains zebra confidence 0.99"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "ee17f6d3ec727a90149517f72912a33ceaa91fc3700a21a84783f38d40ccca53": {
+      "category": "potentially_unfamiliar_biology",
+      "evidence": [
+        "Nearest local reference cosine 0.778",
+        "Pretrained taxon outside local coverage",
+        "SpeciesNet classifier plains zebra confidence 0.96"
+      ],
+      "rules": [
+        "Compare diagnostic traits with curated regional references and check coverage gaps.",
+        "Request independent expert review of the original evidence before reporting.",
+        "Check for environmental interference using a nearby control capture under similar conditions.",
+        "Collect synchronized audio and camera recordings in independent sessions."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "1ff48b0923496be324fb45cc7b5732a90b4d0418e37177af905770d0da8c3efa": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.883",
+        "Weak or missing animal crop",
+        "Camera image detection cow confidence 0.27"
+      ],
+      "rules": [
+        "Recover the original evidence or repeat collection before interpretation.",
+        "Seek additional evidence where possible (Usable observation evidence)."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "Insufficient observation evidence"
+    },
+    "1c97be88a77ade53adf64b369092f0c1ffb818aa767d4d766c0db1e63e46ae23": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.852",
+        "Insufficient agreement between detector and local references",
+        "Camera image detection sheep confidence 0.90"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "5d4fdc47d65b9d6a75e4b420fe211f2dc5a329eacff85fdbd2924acf42b9ac1f": {
+      "category": "known_species",
+      "evidence": [
+        "Nearest local reference cosine 0.899",
+        "Camera image detection cow confidence 0.68",
+        "SpeciesNet classifier cape buffalo confidence 0.94"
+      ],
+      "rules": [
+        "Confirm candidate species record in Observation History.",
+        "Compare diagnostic traits with curated regional references and check coverage gaps."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "c52dacc8949ca1e30c372a06f08e73aa0ca69078de1e8774ca29ebb3c13bad0b": {
+      "category": "ambiguous",
+      "evidence": [
+        "Nearest local reference cosine 0.878",
+        "Local coverage gap without corroboration",
+        "Camera image detection horse confidence 0.59",
+        "SpeciesNet classifier plains zebra confidence 0.94"
+      ],
+      "rules": [
+        "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context.",
+        "Inspect the original record and document the evidence needed for verification."
+      ],
+      "matches": [],
+      "added": [],
+      "fallback": "No sufficiently similar compatible example"
+    },
+    "SITE-113 \u00b7 SP07 \u00b7 W3": {
+      "category": "potential_local_loss",
+      "evidence": [
+        "BLIND \u00b7 CENTRAL \u00b7 logistic_regression occupancy 0.108469.",
+        "Valid visits=11, pos=0, effort=0.360556, mean_score=0.222873, agree=both_negative.",
+        "Failed surveys 1 of 12.",
+        "Official plan selected \u00b7 total cost 30.0 of 30.0.",
+        "Occupancy 1.00 (W0) -> 0.11 (W3); decline score 0.89; raw det 1->0; effort delta -0.29.",
+        "W0 to W3 local loss probability 0.752394.",
+        "Disturbance index change +0.097.",
+        "Regional richness change, observed -0.8, corrected -1.2782."
+      ],
+      "rules": [
+        "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+        "Compare equal operational hours and replicate visits across survey periods.",
+        "Priority field verification (acoustic + camera check) to confirm suspected local disappearance."
+      ],
+      "matches": [
+        {
+          "record_id": "eco-7fa7d0e9ae096338",
+          "category": "occupancy",
+          "similarity": 0.222731,
+          "methods": [
+            "Verify on a repeat survey under comparable conditions within the approved field plan."
+          ],
+          "synthetic": true
+        },
+        {
+          "record_id": "eco-d53458bf211afede",
+          "category": "occupancy",
+          "similarity": 0.209362,
+          "methods": [
+            "Review uncertainty drivers and compare results across replicate samples.",
+            "Verify on a repeat survey under comparable conditions within the approved field plan."
+          ],
+          "synthetic": true
+        },
+        {
+          "record_id": "eco-5bd9afc804879c2a",
+          "category": "sampling_bias",
+          "similarity": 0.173814,
+          "methods": [
+            "Compare raw detections with effort-adjusted occupancy and document changes in detectability.",
+            "Compare equal operational hours and replicate visits across survey periods."
+          ],
+          "synthetic": true
+        }
+      ],
+      "added": [
+        "Verify on a repeat survey under comparable conditions within the approved field plan.",
+        "Review uncertainty drivers and compare results across replicate samples.",
+        "Compare raw detections with effort-adjusted occupancy and document changes in detectability."
+      ],
+      "fallback": null
+    },
+    "SITE-001 \u00b7 SP01 \u00b7 W3": {
+      "category": "potential_local_loss",
+      "evidence": [
+        "BLIND \u00b7 CENTRAL \u00b7 logistic_regression occupancy 0.369629.",
+        "Valid visits=12, pos=1, effort=0.386667, mean_score=0.254558, agree=conflict.",
+        "Failed surveys 0 of 12.",
+        "Official plan selected \u00b7 total cost 30.0 of 30.0.",
+        "Occupancy 0.91 (W0) -> 0.37 (W3); decline score 0.58; raw det 1->1; effort delta -0.28.",
+        "W0 to W3 local loss probability 0.168485.",
+        "Disturbance index change -0.057.",
+        "Regional richness change, observed -0.8, corrected -1.2782."
+      ],
+      "rules": [
+        "Compare equal operational hours and replicate visits across survey periods.",
+        "Priority field verification (acoustic + camera check) to confirm suspected local disappearance."
+      ],
+      "matches": [
+        {
+          "record_id": "eco-5bd9afc804879c2a",
+          "category": "sampling_bias",
+          "similarity": 0.179711,
+          "methods": [
+            "Compare raw detections with effort-adjusted occupancy and document changes in detectability.",
+            "Compare equal operational hours and replicate visits across survey periods."
+          ],
+          "synthetic": true
+        },
+        {
+          "record_id": "eco-272f2a487d4670fa",
+          "category": "low_effort",
+          "similarity": 0.173963,
+          "methods": [
+            "Verify on a repeat survey under comparable conditions within the approved field plan."
+          ],
+          "synthetic": true
+        },
+        {
+          "record_id": "eco-f6f39ce5b72ab044",
+          "category": "occupancy",
+          "similarity": 0.171176,
+          "methods": [
+            "Review uncertainty drivers and compare results across replicate samples.",
+            "Compare raw detections with effort-adjusted occupancy and document changes in detectability.",
+            "Verify on a repeat survey under comparable conditions within the approved field plan."
+          ],
+          "synthetic": true
+        }
+      ],
+      "added": [
+        "Compare raw detections with effort-adjusted occupancy and document changes in detectability.",
+        "Verify on a repeat survey under comparable conditions within the approved field plan.",
+        "Review uncertainty drivers and compare results across replicate samples."
+      ],
+      "fallback": null
+    },
+    "SITE-041 \u00b7 SP04 \u00b7 W3": {
+      "category": "low_effort",
+      "evidence": [
+        "BLIND \u00b7 CENTRAL \u00b7 logistic_regression occupancy 0.905481.",
+        "Valid visits=8, pos=1, effort=0.301111, mean_score=0.2028, agree=conflict.",
+        "Failed surveys 3 of 12.",
+        "Official plan selected \u00b7 total cost 30.0 of 30.0.",
+        "Occupancy 0.98 (W0) -> 0.91 (W3); decline score 0.09; raw det 1->1; effort delta -0.48.",
+        "W0 to W3 local loss probability 0.026197.",
+        "Disturbance index change -0.065.",
+        "Regional richness change, observed -0.8, corrected -1.2782."
+      ],
+      "rules": [
+        "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+        "Compare equal operational hours and replicate visits across survey periods."
+      ],
+      "matches": [
+        {
+          "record_id": "eco-2f7065a6e97bce84",
+          "category": "low_effort",
+          "similarity": 0.164993,
+          "methods": [
+            "Verify on a repeat survey under comparable conditions within the approved field plan.",
+            "Inspect the original record and document the evidence needed for verification."
+          ],
+          "synthetic": true
+        },
+        {
+          "record_id": "eco-b1bca73c16db2fa5",
+          "category": "sensor_failure",
+          "similarity": 0.270541,
+          "methods": [
+            "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+            "Compare equal operational hours and replicate visits across survey periods.",
+            "Verify on a repeat survey under comparable conditions within the approved field plan."
+          ],
+          "synthetic": true
+        },
+        {
+          "record_id": "eco-b882b4e086706a9a",
+          "category": "sampling_bias",
+          "similarity": 0.140752,
+          "methods": [
+            "Compare raw detections with effort-adjusted occupancy and document changes in detectability.",
+            "Check device power, clocks, firmware and uptime logs before interpreting gaps."
+          ],
+          "synthetic": true
+        }
+      ],
+      "added": [
+        "Verify on a repeat survey under comparable conditions within the approved field plan.",
+        "Inspect the original record and document the evidence needed for verification.",
+        "Compare raw detections with effort-adjusted occupancy and document changes in detectability."
+      ],
+      "fallback": null
+    },
+    "SITE-070 \u00b7 SP02 \u00b7 W3": {
+      "category": "low_effort",
+      "evidence": [
+        "CAL \u00b7 CENTRAL \u00b7 logistic_regression occupancy 0.955957.",
+        "Valid visits=10, pos=3, effort=0.326111, mean_score=0.35095, agree=both_positive.",
+        "Failed surveys 1 of 12.",
+        "Official plan unselected \u00b7 total cost 30.0 of 30.0.",
+        "Occupancy 0.19 (W0) -> 0.96 (W3); decline score 0.01; raw det 0->1; effort delta -0.37.",
+        "W0 to W3 local loss probability 0.000562.",
+        "Disturbance index change +0.037.",
+        "Regional richness change, observed -0.8, corrected -1.2782."
+      ],
+      "rules": [
+        "Review remotely. This site has no allocation in the official field plan.",
+        "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+        "Compare equal operational hours and replicate visits across survey periods."
+      ],
+      "matches": [
+        {
+          "record_id": "eco-2f7065a6e97bce84",
+          "category": "low_effort",
+          "similarity": 0.169218,
+          "methods": [
+            "Inspect the original record and document the evidence needed for verification."
+          ],
+          "synthetic": true
+        },
+        {
+          "record_id": "eco-b1bca73c16db2fa5",
+          "category": "sensor_failure",
+          "similarity": 0.26924,
+          "methods": [
+            "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+            "Compare equal operational hours and replicate visits across survey periods."
+          ],
+          "synthetic": true
+        },
+        {
+          "record_id": "eco-b882b4e086706a9a",
+          "category": "sampling_bias",
+          "similarity": 0.140075,
+          "methods": [
+            "Compare raw detections with effort-adjusted occupancy and document changes in detectability.",
+            "Check device power, clocks, firmware and uptime logs before interpreting gaps."
+          ],
+          "synthetic": true
+        }
+      ],
+      "added": [
+        "Inspect the original record and document the evidence needed for verification.",
+        "Compare raw detections with effort-adjusted occupancy and document changes in detectability."
+      ],
+      "fallback": null
+    },
+    "SITE-095 \u00b7 SP05 \u00b7 W3": {
+      "category": "low_effort",
+      "evidence": [
+        "BLIND \u00b7 NORTH \u00b7 logistic_regression occupancy 0.064536.",
+        "Valid visits=8, pos=1, effort=0.314444, mean_score=0.2264, agree=conflict.",
+        "Failed surveys 4 of 12.",
+        "Official plan unselected \u00b7 total cost 30.0 of 30.0.",
+        "Occupancy 0.07 (W0) -> 0.06 (W3); decline score 0.06; raw det 1->1; effort delta -0.35.",
+        "W0 to W3 local loss probability 0.115739.",
+        "Disturbance index change +0.111.",
+        "Regional richness change, observed -1.1, corrected -0.414."
+      ],
+      "rules": [
+        "Review remotely. This site has no allocation in the official field plan.",
+        "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+        "Compare equal operational hours and replicate visits across survey periods."
+      ],
+      "matches": [
+        {
+          "record_id": "eco-2f7065a6e97bce84",
+          "category": "low_effort",
+          "similarity": 0.202431,
+          "methods": [
+            "Inspect the original record and document the evidence needed for verification."
+          ],
+          "synthetic": true
+        },
+        {
+          "record_id": "eco-272f2a487d4670fa",
+          "category": "low_effort",
+          "similarity": 0.153312,
+          "methods": [
+            "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+            "Inspect the original record and document the evidence needed for verification."
+          ],
+          "synthetic": true
+        },
+        {
+          "record_id": "eco-e5603d5c871f9271",
+          "category": "low_effort",
+          "similarity": 0.143588,
+          "methods": [
+            "Compare equal operational hours and replicate visits across survey periods.",
+            "Compare raw detections with effort-adjusted occupancy and document changes in detectability."
+          ],
+          "synthetic": true
+        }
+      ],
+      "added": [
+        "Inspect the original record and document the evidence needed for verification.",
+        "Compare raw detections with effort-adjusted occupancy and document changes in detectability."
+      ],
+      "fallback": null
+    }
+  }
+}

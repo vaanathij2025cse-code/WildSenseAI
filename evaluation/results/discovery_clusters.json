@@ -1,0 +1,3019 @@
+{
+  "audio": {
+    "points": [
+      {
+        "id": "17947b540724322c7b5779bc59634a68400a390d3d4000478ed447dc49d6f343",
+        "group": "freesound:142005",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "ad822b6c75634acfbfabfc3033a4ef20861eccd1814c48023e281aae67a3191d",
+            "score": 0.9178860187530518,
+            "label": "noise"
+          },
+          {
+            "id": "081fabef8539f4f5e343e6b63d54bfac76a39ef5096faff2d1ddd54150eaa6a1",
+            "score": 0.8380691409111023,
+            "label": "noise"
+          },
+          {
+            "id": "56584ed2a0b535888dec290bfef7a72ea1376de99c26c2a70bde373ac6d6c53e",
+            "score": 0.7633629441261292,
+            "label": "noise"
+          }
+        ],
+        "decision": "environmental_noise",
+        "warnings": [
+          "Similar to environmental control"
+        ],
+        "novelty": 0.08211398124694824,
+        "masked": [
+          {
+            "id": "081fabef8539f4f5e343e6b63d54bfac76a39ef5096faff2d1ddd54150eaa6a1",
+            "score": 0.9980881214141846,
+            "label": "noise"
+          },
+          {
+            "id": "dafa46062dc74bc04c78d34efbd8e363cfc5e4ba6353425bd7de8fac69a3c23f",
+            "score": 0.9972367286682129,
+            "label": "noise"
+          },
+          {
+            "id": "ad822b6c75634acfbfabfc3033a4ef20861eccd1814c48023e281aae67a3191d",
+            "score": 0.9964224696159363,
+            "label": "noise"
+          }
+        ],
+        "x": 0.509746789932251,
+        "y": 0.03400341421365738,
+        "cluster": 0
+      },
+      {
+        "id": "fb01aebace1cbadf6caef92f89b44e2fec2f5d1a927ecb73eabe92670bc46e3f",
+        "group": "commons:Pamela Rasmussen",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "5a9a71f89df5fa2c455a48f3b6bfbbdeb54bffc83f92247ccc8023c73baede53",
+            "score": 0.6805477142333984,
+            "label": "asian koel"
+          },
+          {
+            "id": "9283e5519339c7eb447b598466fdf80afae8e8a751c4f4b536886de9c5111628",
+            "score": 0.5154483318328857,
+            "label": "biological"
+          },
+          {
+            "id": "c0410a1413ef0b5e475cb67d7af3c7b9587ac8c3bcce2509ac7a257ddf159a63",
+            "score": 0.4952777922153473,
+            "label": "biological"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient species-level acoustic coverage"
+        ],
+        "novelty": 0.31945228576660156,
+        "masked": [
+          {
+            "id": "47ac73ec71c567d0c60cc4be8514e4deb88f01576b3785d7ae0d228d85596e87",
+            "score": 0.9896013736724854,
+            "label": "biological"
+          },
+          {
+            "id": "1fecf44e87b75873b18e712825e08c82a4a6037bbfd573f5d24c7116e448f093",
+            "score": 0.9795146584510803,
+            "label": "biological"
+          },
+          {
+            "id": "72a2680e759624f7b5de513f4462604e5a341651ec34d8ccce3b4287c52b3aff",
+            "score": 0.973185122013092,
+            "label": "noise"
+          }
+        ],
+        "x": -0.3011794984340668,
+        "y": -0.019756970927119255,
+        "cluster": 1
+      },
+      {
+        "id": "9283e5519339c7eb447b598466fdf80afae8e8a751c4f4b536886de9c5111628",
+        "group": "freesound:187769",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "cf313a1a8dea55e43518396c1b249e028df7824f42ff69d6d2092d8ff899820d",
+            "score": 0.8141120672225952,
+            "label": "biological"
+          },
+          {
+            "id": "90c6f7932f804d6a9d30a9580d75f92fd98623e180862cd9f71998457b764b93",
+            "score": 0.7883966565132141,
+            "label": "biological"
+          },
+          {
+            "id": "2f4ec52fd795b24bf1f8cfe1cb802a25cc6d5d85e544893070c43b8561bd7ff2",
+            "score": 0.6814830303192139,
+            "label": "biological"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient species-level acoustic coverage"
+        ],
+        "novelty": 0.18588793277740479,
+        "masked": [
+          {
+            "id": "5a9a71f89df5fa2c455a48f3b6bfbbdeb54bffc83f92247ccc8023c73baede53",
+            "score": 0.9970249533653259,
+            "label": "asian koel"
+          },
+          {
+            "id": "cf313a1a8dea55e43518396c1b249e028df7824f42ff69d6d2092d8ff899820d",
+            "score": 0.9891844391822815,
+            "label": "biological"
+          },
+          {
+            "id": "941f41dbaa7fe50614936199be5299b2ec9e5f07427a225d2226d3e01cff56c8",
+            "score": 0.9862227439880371,
+            "label": "noise"
+          }
+        ],
+        "x": -0.1743820756673813,
+        "y": 0.3557330369949341,
+        "cluster": 1
+      },
+      {
+        "id": "941f41dbaa7fe50614936199be5299b2ec9e5f07427a225d2226d3e01cff56c8",
+        "group": "freesound:163609",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "dafa46062dc74bc04c78d34efbd8e363cfc5e4ba6353425bd7de8fac69a3c23f",
+            "score": 0.6204507350921631,
+            "label": "noise"
+          },
+          {
+            "id": "e9530551a0d81e479cca6e9e9c96b8a80249a5c1db42aae0bfe2eb3b4597e5d0",
+            "score": 0.6127678155899048,
+            "label": "noise"
+          },
+          {
+            "id": "69c853b6286406bad9d676112b3671de205e96ea6af879c874122f6a07f40ffc",
+            "score": 0.5873302221298218,
+            "label": "noise"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient species-level acoustic coverage"
+        ],
+        "novelty": 0.3795492649078369,
+        "masked": [
+          {
+            "id": "c0410a1413ef0b5e475cb67d7af3c7b9587ac8c3bcce2509ac7a257ddf159a63",
+            "score": 0.9883694648742676,
+            "label": "biological"
+          },
+          {
+            "id": "9283e5519339c7eb447b598466fdf80afae8e8a751c4f4b536886de9c5111628",
+            "score": 0.9862227439880371,
+            "label": "biological"
+          },
+          {
+            "id": "cf313a1a8dea55e43518396c1b249e028df7824f42ff69d6d2092d8ff899820d",
+            "score": 0.9856157302856445,
+            "label": "biological"
+          }
+        ],
+        "x": 0.33627229928970337,
+        "y": 0.025708401575684547,
+        "cluster": -1
+      },
+      {
+        "id": "72a2680e759624f7b5de513f4462604e5a341651ec34d8ccce3b4287c52b3aff",
+        "group": "freesound:87781",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "ad822b6c75634acfbfabfc3033a4ef20861eccd1814c48023e281aae67a3191d",
+            "score": 0.7771599292755127,
+            "label": "noise"
+          },
+          {
+            "id": "17947b540724322c7b5779bc59634a68400a390d3d4000478ed447dc49d6f343",
+            "score": 0.7157300114631653,
+            "label": "noise"
+          },
+          {
+            "id": "56584ed2a0b535888dec290bfef7a72ea1376de99c26c2a70bde373ac6d6c53e",
+            "score": 0.6540994644165039,
+            "label": "noise"
+          }
+        ],
+        "decision": "environmental_noise",
+        "warnings": [
+          "Similar to environmental control"
+        ],
+        "novelty": 0.2228400707244873,
+        "masked": [
+          {
+            "id": "69c853b6286406bad9d676112b3671de205e96ea6af879c874122f6a07f40ffc",
+            "score": 0.9964358806610107,
+            "label": "noise"
+          },
+          {
+            "id": "1fecf44e87b75873b18e712825e08c82a4a6037bbfd573f5d24c7116e448f093",
+            "score": 0.9959067702293396,
+            "label": "biological"
+          },
+          {
+            "id": "17947b540724322c7b5779bc59634a68400a390d3d4000478ed447dc49d6f343",
+            "score": 0.9942522644996643,
+            "label": "noise"
+          }
+        ],
+        "x": 0.3427692651748657,
+        "y": 0.04112865403294563,
+        "cluster": 0
+      },
+      {
+        "id": "69c853b6286406bad9d676112b3671de205e96ea6af879c874122f6a07f40ffc",
+        "group": "freesound:143929",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "72a2680e759624f7b5de513f4462604e5a341651ec34d8ccce3b4287c52b3aff",
+            "score": 0.6528428792953491,
+            "label": "noise"
+          },
+          {
+            "id": "941f41dbaa7fe50614936199be5299b2ec9e5f07427a225d2226d3e01cff56c8",
+            "score": 0.5873302221298218,
+            "label": "noise"
+          },
+          {
+            "id": "17947b540724322c7b5779bc59634a68400a390d3d4000478ed447dc49d6f343",
+            "score": 0.5403171181678772,
+            "label": "noise"
+          }
+        ],
+        "decision": "environmental_noise",
+        "warnings": [
+          "Similar to environmental control"
+        ],
+        "novelty": 0.3471571207046509,
+        "masked": [
+          {
+            "id": "72a2680e759624f7b5de513f4462604e5a341651ec34d8ccce3b4287c52b3aff",
+            "score": 0.9964358806610107,
+            "label": "noise"
+          },
+          {
+            "id": "1fecf44e87b75873b18e712825e08c82a4a6037bbfd573f5d24c7116e448f093",
+            "score": 0.9957501292228699,
+            "label": "biological"
+          },
+          {
+            "id": "47ac73ec71c567d0c60cc4be8514e4deb88f01576b3785d7ae0d228d85596e87",
+            "score": 0.9919564127922058,
+            "label": "biological"
+          }
+        ],
+        "x": 0.25263550877571106,
+        "y": 0.05334233120083809,
+        "cluster": 0
+      },
+      {
+        "id": "47ac73ec71c567d0c60cc4be8514e4deb88f01576b3785d7ae0d228d85596e87",
+        "group": "freesound:130584",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "de1db2b74a9f41730e3aad187458109582864635794ccf271f23493494bd923a",
+            "score": 0.746411919593811,
+            "label": "biological"
+          },
+          {
+            "id": "fb01aebace1cbadf6caef92f89b44e2fec2f5d1a927ecb73eabe92670bc46e3f",
+            "score": 0.3755911588668823,
+            "label": "indian peafowl"
+          },
+          {
+            "id": "1fecf44e87b75873b18e712825e08c82a4a6037bbfd573f5d24c7116e448f093",
+            "score": 0.3670400381088257,
+            "label": "biological"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient species-level acoustic coverage"
+        ],
+        "novelty": 0.25358808040618896,
+        "masked": [
+          {
+            "id": "1fecf44e87b75873b18e712825e08c82a4a6037bbfd573f5d24c7116e448f093",
+            "score": 0.9956013560295105,
+            "label": "biological"
+          },
+          {
+            "id": "72a2680e759624f7b5de513f4462604e5a341651ec34d8ccce3b4287c52b3aff",
+            "score": 0.9941886067390442,
+            "label": "noise"
+          },
+          {
+            "id": "69c853b6286406bad9d676112b3671de205e96ea6af879c874122f6a07f40ffc",
+            "score": 0.9919564127922058,
+            "label": "noise"
+          }
+        ],
+        "x": -0.35676470398902893,
+        "y": -0.5773928165435791,
+        "cluster": 2
+      },
+      {
+        "id": "1542fd84f1debe7316a76b85c9a6b1a2ac59e0549b246af725af3a7fc0e4234c",
+        "group": "freesound:179496",
+        "split": "calibration",
+        "nearest": [
+          {
+            "id": "e9530551a0d81e479cca6e9e9c96b8a80249a5c1db42aae0bfe2eb3b4597e5d0",
+            "score": 0.5269798636436462,
+            "label": "noise"
+          },
+          {
+            "id": "69c853b6286406bad9d676112b3671de205e96ea6af879c874122f6a07f40ffc",
+            "score": 0.5264986753463745,
+            "label": "noise"
+          },
+          {
+            "id": "941f41dbaa7fe50614936199be5299b2ec9e5f07427a225d2226d3e01cff56c8",
+            "score": 0.4467470049858093,
+            "label": "noise"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient species-level acoustic coverage"
+        ],
+        "novelty": 0.47302013635635376,
+        "masked": [
+          {
+            "id": "dafa46062dc74bc04c78d34efbd8e363cfc5e4ba6353425bd7de8fac69a3c23f",
+            "score": 0.9992077946662903,
+            "label": "noise"
+          },
+          {
+            "id": "17947b540724322c7b5779bc59634a68400a390d3d4000478ed447dc49d6f343",
+            "score": 0.9977239370346069,
+            "label": "noise"
+          },
+          {
+            "id": "69c853b6286406bad9d676112b3671de205e96ea6af879c874122f6a07f40ffc",
+            "score": 0.9950127601623535,
+            "label": "noise"
+          }
+        ],
+        "x": 0.1131320372223854,
+        "y": 0.058079615235328674,
+        "cluster": -1
+      },
+      {
+        "id": "dafa46062dc74bc04c78d34efbd8e363cfc5e4ba6353425bd7de8fac69a3c23f",
+        "group": "freesound:155642",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "28ce5801d115a14157680382f01fdd771e28b5c33d082a673bf8f0b6ad426424",
+            "score": 0.8266046643257141,
+            "label": "noise"
+          },
+          {
+            "id": "17947b540724322c7b5779bc59634a68400a390d3d4000478ed447dc49d6f343",
+            "score": 0.7523635625839233,
+            "label": "noise"
+          },
+          {
+            "id": "56584ed2a0b535888dec290bfef7a72ea1376de99c26c2a70bde373ac6d6c53e",
+            "score": 0.7512261271476746,
+            "label": "noise"
+          }
+        ],
+        "decision": "environmental_noise",
+        "warnings": [
+          "Similar to environmental control"
+        ],
+        "novelty": 0.1733953356742859,
+        "masked": [
+          {
+            "id": "17947b540724322c7b5779bc59634a68400a390d3d4000478ed447dc49d6f343",
+            "score": 0.9972367286682129,
+            "label": "noise"
+          },
+          {
+            "id": "081fabef8539f4f5e343e6b63d54bfac76a39ef5096faff2d1ddd54150eaa6a1",
+            "score": 0.9919209480285645,
+            "label": "noise"
+          },
+          {
+            "id": "ad822b6c75634acfbfabfc3033a4ef20861eccd1814c48023e281aae67a3191d",
+            "score": 0.9915710687637329,
+            "label": "noise"
+          }
+        ],
+        "x": 0.5600581169128418,
+        "y": -0.09454832226037979,
+        "cluster": 0
+      },
+      {
+        "id": "529705b57ea93fc898b052ba176e98dd42d8f9c7e64681b2b439054b762f6815",
+        "group": "freesound:61252",
+        "split": "test",
+        "nearest": [
+          {
+            "id": "dafa46062dc74bc04c78d34efbd8e363cfc5e4ba6353425bd7de8fac69a3c23f",
+            "score": 0.9077548980712891,
+            "label": "noise"
+          },
+          {
+            "id": "081fabef8539f4f5e343e6b63d54bfac76a39ef5096faff2d1ddd54150eaa6a1",
+            "score": 0.8705354928970337,
+            "label": "noise"
+          },
+          {
+            "id": "28ce5801d115a14157680382f01fdd771e28b5c33d082a673bf8f0b6ad426424",
+            "score": 0.8528465032577515,
+            "label": "noise"
+          }
+        ],
+        "decision": "environmental_noise",
+        "warnings": [
+          "Similar to environmental control"
+        ],
+        "novelty": 0.09224510192871094,
+        "masked": [
+          {
+            "id": "17947b540724322c7b5779bc59634a68400a390d3d4000478ed447dc49d6f343",
+            "score": 0.999685525894165,
+            "label": "noise"
+          },
+          {
+            "id": "081fabef8539f4f5e343e6b63d54bfac76a39ef5096faff2d1ddd54150eaa6a1",
+            "score": 0.998431921005249,
+            "label": "noise"
+          },
+          {
+            "id": "ad822b6c75634acfbfabfc3033a4ef20861eccd1814c48023e281aae67a3191d",
+            "score": 0.9975221157073975,
+            "label": "noise"
+          }
+        ],
+        "x": 0.5614992380142212,
+        "y": -0.13959050178527832,
+        "cluster": 0
+      },
+      {
+        "id": "cf313a1a8dea55e43518396c1b249e028df7824f42ff69d6d2092d8ff899820d",
+        "group": "freesound:108760",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "90c6f7932f804d6a9d30a9580d75f92fd98623e180862cd9f71998457b764b93",
+            "score": 0.864273190498352,
+            "label": "biological"
+          },
+          {
+            "id": "9283e5519339c7eb447b598466fdf80afae8e8a751c4f4b536886de9c5111628",
+            "score": 0.8141120672225952,
+            "label": "biological"
+          },
+          {
+            "id": "2f4ec52fd795b24bf1f8cfe1cb802a25cc6d5d85e544893070c43b8561bd7ff2",
+            "score": 0.6084831357002258,
+            "label": "biological"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient species-level acoustic coverage"
+        ],
+        "novelty": 0.13572680950164795,
+        "masked": [
+          {
+            "id": "28ce5801d115a14157680382f01fdd771e28b5c33d082a673bf8f0b6ad426424",
+            "score": 0.9984740018844604,
+            "label": "noise"
+          },
+          {
+            "id": "e9530551a0d81e479cca6e9e9c96b8a80249a5c1db42aae0bfe2eb3b4597e5d0",
+            "score": 0.9984490871429443,
+            "label": "noise"
+          },
+          {
+            "id": "5a9a71f89df5fa2c455a48f3b6bfbbdeb54bffc83f92247ccc8023c73baede53",
+            "score": 0.9952954649925232,
+            "label": "asian koel"
+          }
+        ],
+        "x": -0.07347381114959717,
+        "y": 0.3524409234523773,
+        "cluster": 1
+      },
+      {
+        "id": "ad822b6c75634acfbfabfc3033a4ef20861eccd1814c48023e281aae67a3191d",
+        "group": "freesound:166661",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "17947b540724322c7b5779bc59634a68400a390d3d4000478ed447dc49d6f343",
+            "score": 0.9178860187530518,
+            "label": "noise"
+          },
+          {
+            "id": "081fabef8539f4f5e343e6b63d54bfac76a39ef5096faff2d1ddd54150eaa6a1",
+            "score": 0.8461267948150635,
+            "label": "noise"
+          },
+          {
+            "id": "56584ed2a0b535888dec290bfef7a72ea1376de99c26c2a70bde373ac6d6c53e",
+            "score": 0.8294814825057983,
+            "label": "noise"
+          }
+        ],
+        "decision": "environmental_noise",
+        "warnings": [
+          "Similar to environmental control"
+        ],
+        "novelty": 0.08211398124694824,
+        "masked": [
+          {
+            "id": "56584ed2a0b535888dec290bfef7a72ea1376de99c26c2a70bde373ac6d6c53e",
+            "score": 0.9979620575904846,
+            "label": "noise"
+          },
+          {
+            "id": "081fabef8539f4f5e343e6b63d54bfac76a39ef5096faff2d1ddd54150eaa6a1",
+            "score": 0.9979461431503296,
+            "label": "noise"
+          },
+          {
+            "id": "17947b540724322c7b5779bc59634a68400a390d3d4000478ed447dc49d6f343",
+            "score": 0.9964224696159363,
+            "label": "noise"
+          }
+        ],
+        "x": 0.5429592728614807,
+        "y": -0.01315847784280777,
+        "cluster": 0
+      },
+      {
+        "id": "9a2970522b6b6c2425d233dee1673494c8c75e77cba48db96ef7eeaddb5d2edc",
+        "group": "freesound:217186",
+        "split": "test",
+        "nearest": [
+          {
+            "id": "e9530551a0d81e479cca6e9e9c96b8a80249a5c1db42aae0bfe2eb3b4597e5d0",
+            "score": 0.733995795249939,
+            "label": "noise"
+          },
+          {
+            "id": "cf313a1a8dea55e43518396c1b249e028df7824f42ff69d6d2092d8ff899820d",
+            "score": 0.6665493249893188,
+            "label": "biological"
+          },
+          {
+            "id": "941f41dbaa7fe50614936199be5299b2ec9e5f07427a225d2226d3e01cff56c8",
+            "score": 0.6483196020126343,
+            "label": "noise"
+          }
+        ],
+        "decision": "environmental_noise",
+        "warnings": [
+          "Similar to environmental control"
+        ],
+        "novelty": 0.26600420475006104,
+        "masked": [
+          {
+            "id": "e9530551a0d81e479cca6e9e9c96b8a80249a5c1db42aae0bfe2eb3b4597e5d0",
+            "score": 0.9955702424049377,
+            "label": "noise"
+          },
+          {
+            "id": "cf313a1a8dea55e43518396c1b249e028df7824f42ff69d6d2092d8ff899820d",
+            "score": 0.9936943054199219,
+            "label": "biological"
+          },
+          {
+            "id": "941f41dbaa7fe50614936199be5299b2ec9e5f07427a225d2226d3e01cff56c8",
+            "score": 0.9931184649467468,
+            "label": "noise"
+          }
+        ],
+        "x": 0.16037887334823608,
+        "y": 0.1668708175420761,
+        "cluster": 1
+      },
+      {
+        "id": "c0410a1413ef0b5e475cb67d7af3c7b9587ac8c3bcce2509ac7a257ddf159a63",
+        "group": "freesound:59513",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "fb01aebace1cbadf6caef92f89b44e2fec2f5d1a927ecb73eabe92670bc46e3f",
+            "score": 0.4952777922153473,
+            "label": "indian peafowl"
+          },
+          {
+            "id": "5a9a71f89df5fa2c455a48f3b6bfbbdeb54bffc83f92247ccc8023c73baede53",
+            "score": 0.43689557909965515,
+            "label": "asian koel"
+          },
+          {
+            "id": "9283e5519339c7eb447b598466fdf80afae8e8a751c4f4b536886de9c5111628",
+            "score": 0.374173641204834,
+            "label": "biological"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient species-level acoustic coverage"
+        ],
+        "novelty": 0.5047222077846527,
+        "masked": [
+          {
+            "id": "941f41dbaa7fe50614936199be5299b2ec9e5f07427a225d2226d3e01cff56c8",
+            "score": 0.9883694648742676,
+            "label": "noise"
+          },
+          {
+            "id": "9283e5519339c7eb447b598466fdf80afae8e8a751c4f4b536886de9c5111628",
+            "score": 0.980449914932251,
+            "label": "biological"
+          },
+          {
+            "id": "5a9a71f89df5fa2c455a48f3b6bfbbdeb54bffc83f92247ccc8023c73baede53",
+            "score": 0.9660825133323669,
+            "label": "asian koel"
+          }
+        ],
+        "x": -0.35499653220176697,
+        "y": -0.23530369997024536,
+        "cluster": 3
+      },
+      {
+        "id": "28ce5801d115a14157680382f01fdd771e28b5c33d082a673bf8f0b6ad426424",
+        "group": "freesound:51036",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "081fabef8539f4f5e343e6b63d54bfac76a39ef5096faff2d1ddd54150eaa6a1",
+            "score": 0.8303169012069702,
+            "label": "noise"
+          },
+          {
+            "id": "dafa46062dc74bc04c78d34efbd8e363cfc5e4ba6353425bd7de8fac69a3c23f",
+            "score": 0.8266046643257141,
+            "label": "noise"
+          },
+          {
+            "id": "56584ed2a0b535888dec290bfef7a72ea1376de99c26c2a70bde373ac6d6c53e",
+            "score": 0.7849664688110352,
+            "label": "noise"
+          }
+        ],
+        "decision": "environmental_noise",
+        "warnings": [
+          "Similar to environmental control"
+        ],
+        "novelty": 0.16968309879302979,
+        "masked": [
+          {
+            "id": "cf313a1a8dea55e43518396c1b249e028df7824f42ff69d6d2092d8ff899820d",
+            "score": 0.9984740018844604,
+            "label": "biological"
+          },
+          {
+            "id": "e9530551a0d81e479cca6e9e9c96b8a80249a5c1db42aae0bfe2eb3b4597e5d0",
+            "score": 0.9978502988815308,
+            "label": "noise"
+          },
+          {
+            "id": "5a9a71f89df5fa2c455a48f3b6bfbbdeb54bffc83f92247ccc8023c73baede53",
+            "score": 0.9940869212150574,
+            "label": "asian koel"
+          }
+        ],
+        "x": 0.5270783305168152,
+        "y": -0.042414650321006775,
+        "cluster": 0
+      },
+      {
+        "id": "2f4ec52fd795b24bf1f8cfe1cb802a25cc6d5d85e544893070c43b8561bd7ff2",
+        "group": "freesound:159609",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "90c6f7932f804d6a9d30a9580d75f92fd98623e180862cd9f71998457b764b93",
+            "score": 0.7353983521461487,
+            "label": "biological"
+          },
+          {
+            "id": "9283e5519339c7eb447b598466fdf80afae8e8a751c4f4b536886de9c5111628",
+            "score": 0.6814830303192139,
+            "label": "biological"
+          },
+          {
+            "id": "5a9a71f89df5fa2c455a48f3b6bfbbdeb54bffc83f92247ccc8023c73baede53",
+            "score": 0.6541624665260315,
+            "label": "asian koel"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient species-level acoustic coverage"
+        ],
+        "novelty": 0.2646016478538513,
+        "masked": [
+          {
+            "id": "90c6f7932f804d6a9d30a9580d75f92fd98623e180862cd9f71998457b764b93",
+            "score": 0.9741252660751343,
+            "label": "biological"
+          },
+          {
+            "id": "fb01aebace1cbadf6caef92f89b44e2fec2f5d1a927ecb73eabe92670bc46e3f",
+            "score": 0.9725430011749268,
+            "label": "indian peafowl"
+          },
+          {
+            "id": "9283e5519339c7eb447b598466fdf80afae8e8a751c4f4b536886de9c5111628",
+            "score": 0.9631531238555908,
+            "label": "biological"
+          }
+        ],
+        "x": -0.3577263057231903,
+        "y": 0.26799920201301575,
+        "cluster": 1
+      },
+      {
+        "id": "e9530551a0d81e479cca6e9e9c96b8a80249a5c1db42aae0bfe2eb3b4597e5d0",
+        "group": "freesound:109371",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "941f41dbaa7fe50614936199be5299b2ec9e5f07427a225d2226d3e01cff56c8",
+            "score": 0.6127678155899048,
+            "label": "noise"
+          },
+          {
+            "id": "69c853b6286406bad9d676112b3671de205e96ea6af879c874122f6a07f40ffc",
+            "score": 0.5341140627861023,
+            "label": "noise"
+          },
+          {
+            "id": "cf313a1a8dea55e43518396c1b249e028df7824f42ff69d6d2092d8ff899820d",
+            "score": 0.5113121271133423,
+            "label": "biological"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient species-level acoustic coverage"
+        ],
+        "novelty": 0.3872321844100952,
+        "masked": [
+          {
+            "id": "cf313a1a8dea55e43518396c1b249e028df7824f42ff69d6d2092d8ff899820d",
+            "score": 0.9984490871429443,
+            "label": "biological"
+          },
+          {
+            "id": "28ce5801d115a14157680382f01fdd771e28b5c33d082a673bf8f0b6ad426424",
+            "score": 0.9978502988815308,
+            "label": "noise"
+          },
+          {
+            "id": "5a9a71f89df5fa2c455a48f3b6bfbbdeb54bffc83f92247ccc8023c73baede53",
+            "score": 0.991297721862793,
+            "label": "asian koel"
+          }
+        ],
+        "x": 0.10207168012857437,
+        "y": 0.1668938547372818,
+        "cluster": 1
+      },
+      {
+        "id": "dbb7fd434db456945ab838d5403fb749096950055527be796b089d395e7df777",
+        "group": "freesound:199261",
+        "split": "calibration",
+        "nearest": [
+          {
+            "id": "c0410a1413ef0b5e475cb67d7af3c7b9587ac8c3bcce2509ac7a257ddf159a63",
+            "score": 0.936822772026062,
+            "label": "biological"
+          },
+          {
+            "id": "fb01aebace1cbadf6caef92f89b44e2fec2f5d1a927ecb73eabe92670bc46e3f",
+            "score": 0.5467812418937683,
+            "label": "indian peafowl"
+          },
+          {
+            "id": "5a9a71f89df5fa2c455a48f3b6bfbbdeb54bffc83f92247ccc8023c73baede53",
+            "score": 0.5040512681007385,
+            "label": "asian koel"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient species-level acoustic coverage"
+        ],
+        "novelty": 0.06317722797393799,
+        "masked": [
+          {
+            "id": "90c6f7932f804d6a9d30a9580d75f92fd98623e180862cd9f71998457b764b93",
+            "score": 0.9863495826721191,
+            "label": "biological"
+          },
+          {
+            "id": "c0410a1413ef0b5e475cb67d7af3c7b9587ac8c3bcce2509ac7a257ddf159a63",
+            "score": 0.9789838790893555,
+            "label": "biological"
+          },
+          {
+            "id": "2f4ec52fd795b24bf1f8cfe1cb802a25cc6d5d85e544893070c43b8561bd7ff2",
+            "score": 0.9589366912841797,
+            "label": "biological"
+          }
+        ],
+        "x": -0.44044843316078186,
+        "y": -0.20084719359874725,
+        "cluster": 3
+      },
+      {
+        "id": "f7f9279f77deb50de894c3bf78b5d87182c527fb80f2ba284c768ffdc0fed862",
+        "group": "freesound:32515",
+        "split": "calibration",
+        "nearest": [
+          {
+            "id": "1fecf44e87b75873b18e712825e08c82a4a6037bbfd573f5d24c7116e448f093",
+            "score": 0.7227222919464111,
+            "label": "biological"
+          },
+          {
+            "id": "9283e5519339c7eb447b598466fdf80afae8e8a751c4f4b536886de9c5111628",
+            "score": 0.5516575574874878,
+            "label": "biological"
+          },
+          {
+            "id": "cf313a1a8dea55e43518396c1b249e028df7824f42ff69d6d2092d8ff899820d",
+            "score": 0.5295647382736206,
+            "label": "biological"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient species-level acoustic coverage"
+        ],
+        "novelty": 0.27727770805358887,
+        "masked": [
+          {
+            "id": "1fecf44e87b75873b18e712825e08c82a4a6037bbfd573f5d24c7116e448f093",
+            "score": 0.9960486888885498,
+            "label": "biological"
+          },
+          {
+            "id": "69c853b6286406bad9d676112b3671de205e96ea6af879c874122f6a07f40ffc",
+            "score": 0.9951918125152588,
+            "label": "noise"
+          },
+          {
+            "id": "28ce5801d115a14157680382f01fdd771e28b5c33d082a673bf8f0b6ad426424",
+            "score": 0.9935373663902283,
+            "label": "noise"
+          }
+        ],
+        "x": -0.37287637591362,
+        "y": 0.31795063614845276,
+        "cluster": 1
+      },
+      {
+        "id": "56584ed2a0b535888dec290bfef7a72ea1376de99c26c2a70bde373ac6d6c53e",
+        "group": "freesound:204618",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "081fabef8539f4f5e343e6b63d54bfac76a39ef5096faff2d1ddd54150eaa6a1",
+            "score": 0.8798331022262573,
+            "label": "noise"
+          },
+          {
+            "id": "ad822b6c75634acfbfabfc3033a4ef20861eccd1814c48023e281aae67a3191d",
+            "score": 0.8294814825057983,
+            "label": "noise"
+          },
+          {
+            "id": "28ce5801d115a14157680382f01fdd771e28b5c33d082a673bf8f0b6ad426424",
+            "score": 0.7849664688110352,
+            "label": "noise"
+          }
+        ],
+        "decision": "environmental_noise",
+        "warnings": [
+          "Similar to environmental control"
+        ],
+        "novelty": 0.12016689777374268,
+        "masked": [
+          {
+            "id": "081fabef8539f4f5e343e6b63d54bfac76a39ef5096faff2d1ddd54150eaa6a1",
+            "score": 0.9996249079704285,
+            "label": "noise"
+          },
+          {
+            "id": "ad822b6c75634acfbfabfc3033a4ef20861eccd1814c48023e281aae67a3191d",
+            "score": 0.9979620575904846,
+            "label": "noise"
+          },
+          {
+            "id": "17947b540724322c7b5779bc59634a68400a390d3d4000478ed447dc49d6f343",
+            "score": 0.9962025284767151,
+            "label": "noise"
+          }
+        ],
+        "x": 0.4737684726715088,
+        "y": -0.06673827767372131,
+        "cluster": 0
+      },
+      {
+        "id": "de1db2b74a9f41730e3aad187458109582864635794ccf271f23493494bd923a",
+        "group": "freesound:100032",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "47ac73ec71c567d0c60cc4be8514e4deb88f01576b3785d7ae0d228d85596e87",
+            "score": 0.746411919593811,
+            "label": "biological"
+          },
+          {
+            "id": "c0410a1413ef0b5e475cb67d7af3c7b9587ac8c3bcce2509ac7a257ddf159a63",
+            "score": 0.12230488657951355,
+            "label": "biological"
+          },
+          {
+            "id": "fb01aebace1cbadf6caef92f89b44e2fec2f5d1a927ecb73eabe92670bc46e3f",
+            "score": 0.10241629183292389,
+            "label": "indian peafowl"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient species-level acoustic coverage"
+        ],
+        "novelty": 0.25358808040618896,
+        "masked": [
+          {
+            "id": "90c6f7932f804d6a9d30a9580d75f92fd98623e180862cd9f71998457b764b93",
+            "score": 0.8877013921737671,
+            "label": "biological"
+          },
+          {
+            "id": "c0410a1413ef0b5e475cb67d7af3c7b9587ac8c3bcce2509ac7a257ddf159a63",
+            "score": 0.7941317558288574,
+            "label": "biological"
+          },
+          {
+            "id": "2f4ec52fd795b24bf1f8cfe1cb802a25cc6d5d85e544893070c43b8561bd7ff2",
+            "score": 0.7845765352249146,
+            "label": "biological"
+          }
+        ],
+        "x": -0.29260963201522827,
+        "y": -0.8397448062896729,
+        "cluster": 2
+      },
+      {
+        "id": "9f1a17741c85385b37745766495f0dadb8b3aa8d1bc36d0882293e8654847a0b",
+        "group": "freesound:192236",
+        "split": "calibration",
+        "nearest": [
+          {
+            "id": "c0410a1413ef0b5e475cb67d7af3c7b9587ac8c3bcce2509ac7a257ddf159a63",
+            "score": 0.9341243505477905,
+            "label": "biological"
+          },
+          {
+            "id": "fb01aebace1cbadf6caef92f89b44e2fec2f5d1a927ecb73eabe92670bc46e3f",
+            "score": 0.5339930057525635,
+            "label": "indian peafowl"
+          },
+          {
+            "id": "5a9a71f89df5fa2c455a48f3b6bfbbdeb54bffc83f92247ccc8023c73baede53",
+            "score": 0.5029298663139343,
+            "label": "asian koel"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient species-level acoustic coverage"
+        ],
+        "novelty": 0.06587564945220947,
+        "masked": [
+          {
+            "id": "c0410a1413ef0b5e475cb67d7af3c7b9587ac8c3bcce2509ac7a257ddf159a63",
+            "score": 0.9938074946403503,
+            "label": "biological"
+          },
+          {
+            "id": "9283e5519339c7eb447b598466fdf80afae8e8a751c4f4b536886de9c5111628",
+            "score": 0.9791449308395386,
+            "label": "biological"
+          },
+          {
+            "id": "941f41dbaa7fe50614936199be5299b2ec9e5f07427a225d2226d3e01cff56c8",
+            "score": 0.9756840467453003,
+            "label": "noise"
+          }
+        ],
+        "x": -0.39441394805908203,
+        "y": -0.24419142305850983,
+        "cluster": 3
+      },
+      {
+        "id": "1fecf44e87b75873b18e712825e08c82a4a6037bbfd573f5d24c7116e448f093",
+        "group": "freesound:18755",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "2f4ec52fd795b24bf1f8cfe1cb802a25cc6d5d85e544893070c43b8561bd7ff2",
+            "score": 0.535412609577179,
+            "label": "biological"
+          },
+          {
+            "id": "9283e5519339c7eb447b598466fdf80afae8e8a751c4f4b536886de9c5111628",
+            "score": 0.5309721827507019,
+            "label": "biological"
+          },
+          {
+            "id": "fb01aebace1cbadf6caef92f89b44e2fec2f5d1a927ecb73eabe92670bc46e3f",
+            "score": 0.48632627725601196,
+            "label": "indian peafowl"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient species-level acoustic coverage"
+        ],
+        "novelty": 0.46458739042282104,
+        "masked": [
+          {
+            "id": "72a2680e759624f7b5de513f4462604e5a341651ec34d8ccce3b4287c52b3aff",
+            "score": 0.9959067702293396,
+            "label": "noise"
+          },
+          {
+            "id": "69c853b6286406bad9d676112b3671de205e96ea6af879c874122f6a07f40ffc",
+            "score": 0.9957501292228699,
+            "label": "noise"
+          },
+          {
+            "id": "47ac73ec71c567d0c60cc4be8514e4deb88f01576b3785d7ae0d228d85596e87",
+            "score": 0.9956013560295105,
+            "label": "biological"
+          }
+        ],
+        "x": -0.46168753504753113,
+        "y": 0.2083016186952591,
+        "cluster": 1
+      },
+      {
+        "id": "43dfc320f42a49ad5a83f79e4b4897c11e755cb38e584c74cdc7e0a4938f17b4",
+        "group": "freesound:187201",
+        "split": "test",
+        "nearest": [
+          {
+            "id": "1fecf44e87b75873b18e712825e08c82a4a6037bbfd573f5d24c7116e448f093",
+            "score": 0.6576011180877686,
+            "label": "biological"
+          },
+          {
+            "id": "cf313a1a8dea55e43518396c1b249e028df7824f42ff69d6d2092d8ff899820d",
+            "score": 0.5710608959197998,
+            "label": "biological"
+          },
+          {
+            "id": "2f4ec52fd795b24bf1f8cfe1cb802a25cc6d5d85e544893070c43b8561bd7ff2",
+            "score": 0.569401741027832,
+            "label": "biological"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient species-level acoustic coverage"
+        ],
+        "novelty": 0.34239888191223145,
+        "masked": [
+          {
+            "id": "2f4ec52fd795b24bf1f8cfe1cb802a25cc6d5d85e544893070c43b8561bd7ff2",
+            "score": 0.9924167990684509,
+            "label": "biological"
+          },
+          {
+            "id": "fb01aebace1cbadf6caef92f89b44e2fec2f5d1a927ecb73eabe92670bc46e3f",
+            "score": 0.9895411133766174,
+            "label": "indian peafowl"
+          },
+          {
+            "id": "5a9a71f89df5fa2c455a48f3b6bfbbdeb54bffc83f92247ccc8023c73baede53",
+            "score": 0.9786925911903381,
+            "label": "asian koel"
+          }
+        ],
+        "x": -0.35509660840034485,
+        "y": 0.343454509973526,
+        "cluster": 1
+      },
+      {
+        "id": "3291ba776a7a074b8ce6f5167927ee0965ef8f11db319410c6caccfff3e49345",
+        "group": "freesound:133863",
+        "split": "calibration",
+        "nearest": [
+          {
+            "id": "081fabef8539f4f5e343e6b63d54bfac76a39ef5096faff2d1ddd54150eaa6a1",
+            "score": 0.8975066542625427,
+            "label": "noise"
+          },
+          {
+            "id": "28ce5801d115a14157680382f01fdd771e28b5c33d082a673bf8f0b6ad426424",
+            "score": 0.8118946552276611,
+            "label": "noise"
+          },
+          {
+            "id": "56584ed2a0b535888dec290bfef7a72ea1376de99c26c2a70bde373ac6d6c53e",
+            "score": 0.799241304397583,
+            "label": "noise"
+          }
+        ],
+        "decision": "environmental_noise",
+        "warnings": [
+          "Similar to environmental control"
+        ],
+        "novelty": 0.10249334573745728,
+        "masked": [
+          {
+            "id": "69c853b6286406bad9d676112b3671de205e96ea6af879c874122f6a07f40ffc",
+            "score": 0.997306764125824,
+            "label": "noise"
+          },
+          {
+            "id": "72a2680e759624f7b5de513f4462604e5a341651ec34d8ccce3b4287c52b3aff",
+            "score": 0.9971334934234619,
+            "label": "noise"
+          },
+          {
+            "id": "dafa46062dc74bc04c78d34efbd8e363cfc5e4ba6353425bd7de8fac69a3c23f",
+            "score": 0.9970360994338989,
+            "label": "noise"
+          }
+        ],
+        "x": 0.5043740272521973,
+        "y": -0.11004222184419632,
+        "cluster": 0
+      },
+      {
+        "id": "01b861d2c8cc746ee121851877909a2e5045bdbade787cb64cd8a25614a8848e",
+        "group": "freesound:100038",
+        "split": "calibration",
+        "nearest": [
+          {
+            "id": "1fecf44e87b75873b18e712825e08c82a4a6037bbfd573f5d24c7116e448f093",
+            "score": 0.7467734813690186,
+            "label": "biological"
+          },
+          {
+            "id": "9283e5519339c7eb447b598466fdf80afae8e8a751c4f4b536886de9c5111628",
+            "score": 0.7429043054580688,
+            "label": "biological"
+          },
+          {
+            "id": "5a9a71f89df5fa2c455a48f3b6bfbbdeb54bffc83f92247ccc8023c73baede53",
+            "score": 0.6590580940246582,
+            "label": "asian koel"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient species-level acoustic coverage"
+        ],
+        "novelty": 0.25322651863098145,
+        "masked": [
+          {
+            "id": "fb01aebace1cbadf6caef92f89b44e2fec2f5d1a927ecb73eabe92670bc46e3f",
+            "score": 0.9941505789756775,
+            "label": "indian peafowl"
+          },
+          {
+            "id": "47ac73ec71c567d0c60cc4be8514e4deb88f01576b3785d7ae0d228d85596e87",
+            "score": 0.9919520616531372,
+            "label": "biological"
+          },
+          {
+            "id": "72a2680e759624f7b5de513f4462604e5a341651ec34d8ccce3b4287c52b3aff",
+            "score": 0.9824090003967285,
+            "label": "noise"
+          }
+        ],
+        "x": -0.4026532471179962,
+        "y": 0.2490376979112625,
+        "cluster": 1
+      },
+      {
+        "id": "90c6f7932f804d6a9d30a9580d75f92fd98623e180862cd9f71998457b764b93",
+        "group": "freesound:242490",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "cf313a1a8dea55e43518396c1b249e028df7824f42ff69d6d2092d8ff899820d",
+            "score": 0.864273190498352,
+            "label": "biological"
+          },
+          {
+            "id": "9283e5519339c7eb447b598466fdf80afae8e8a751c4f4b536886de9c5111628",
+            "score": 0.7883966565132141,
+            "label": "biological"
+          },
+          {
+            "id": "2f4ec52fd795b24bf1f8cfe1cb802a25cc6d5d85e544893070c43b8561bd7ff2",
+            "score": 0.7353983521461487,
+            "label": "biological"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient species-level acoustic coverage"
+        ],
+        "novelty": 0.13572680950164795,
+        "masked": [
+          {
+            "id": "2f4ec52fd795b24bf1f8cfe1cb802a25cc6d5d85e544893070c43b8561bd7ff2",
+            "score": 0.9741252660751343,
+            "label": "biological"
+          },
+          {
+            "id": "c0410a1413ef0b5e475cb67d7af3c7b9587ac8c3bcce2509ac7a257ddf159a63",
+            "score": 0.9494733810424805,
+            "label": "biological"
+          },
+          {
+            "id": "9283e5519339c7eb447b598466fdf80afae8e8a751c4f4b536886de9c5111628",
+            "score": 0.933208167552948,
+            "label": "biological"
+          }
+        ],
+        "x": -0.13539515435695648,
+        "y": 0.3318779170513153,
+        "cluster": 1
+      },
+      {
+        "id": "18e2994cd27533153b95b6426dd150db651226a5fa225424186890851316eec4",
+        "group": "freesound:73260",
+        "split": "calibration",
+        "nearest": [
+          {
+            "id": "9283e5519339c7eb447b598466fdf80afae8e8a751c4f4b536886de9c5111628",
+            "score": 0.5022986531257629,
+            "label": "biological"
+          },
+          {
+            "id": "72a2680e759624f7b5de513f4462604e5a341651ec34d8ccce3b4287c52b3aff",
+            "score": 0.4679519534111023,
+            "label": "noise"
+          },
+          {
+            "id": "69c853b6286406bad9d676112b3671de205e96ea6af879c874122f6a07f40ffc",
+            "score": 0.454471617937088,
+            "label": "noise"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient species-level acoustic coverage"
+        ],
+        "novelty": 0.49770134687423706,
+        "masked": [
+          {
+            "id": "28ce5801d115a14157680382f01fdd771e28b5c33d082a673bf8f0b6ad426424",
+            "score": 0.9969780445098877,
+            "label": "noise"
+          },
+          {
+            "id": "5a9a71f89df5fa2c455a48f3b6bfbbdeb54bffc83f92247ccc8023c73baede53",
+            "score": 0.994587779045105,
+            "label": "asian koel"
+          },
+          {
+            "id": "cf313a1a8dea55e43518396c1b249e028df7824f42ff69d6d2092d8ff899820d",
+            "score": 0.9929226636886597,
+            "label": "biological"
+          }
+        ],
+        "x": -0.04493606090545654,
+        "y": 0.16911859810352325,
+        "cluster": -1
+      },
+      {
+        "id": "081fabef8539f4f5e343e6b63d54bfac76a39ef5096faff2d1ddd54150eaa6a1",
+        "group": "freesound:208810",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "56584ed2a0b535888dec290bfef7a72ea1376de99c26c2a70bde373ac6d6c53e",
+            "score": 0.8798331022262573,
+            "label": "noise"
+          },
+          {
+            "id": "ad822b6c75634acfbfabfc3033a4ef20861eccd1814c48023e281aae67a3191d",
+            "score": 0.8461267948150635,
+            "label": "noise"
+          },
+          {
+            "id": "17947b540724322c7b5779bc59634a68400a390d3d4000478ed447dc49d6f343",
+            "score": 0.8380691409111023,
+            "label": "noise"
+          }
+        ],
+        "decision": "environmental_noise",
+        "warnings": [
+          "Similar to environmental control"
+        ],
+        "novelty": 0.12016689777374268,
+        "masked": [
+          {
+            "id": "56584ed2a0b535888dec290bfef7a72ea1376de99c26c2a70bde373ac6d6c53e",
+            "score": 0.9996249079704285,
+            "label": "noise"
+          },
+          {
+            "id": "17947b540724322c7b5779bc59634a68400a390d3d4000478ed447dc49d6f343",
+            "score": 0.9980881214141846,
+            "label": "noise"
+          },
+          {
+            "id": "ad822b6c75634acfbfabfc3033a4ef20861eccd1814c48023e281aae67a3191d",
+            "score": 0.9979461431503296,
+            "label": "noise"
+          }
+        ],
+        "x": 0.5338628888130188,
+        "y": -0.0685429498553276,
+        "cluster": 0
+      },
+      {
+        "id": "5a9a71f89df5fa2c455a48f3b6bfbbdeb54bffc83f92247ccc8023c73baede53",
+        "group": "commons:Philip Eapen",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "fb01aebace1cbadf6caef92f89b44e2fec2f5d1a927ecb73eabe92670bc46e3f",
+            "score": 0.6805477142333984,
+            "label": "indian peafowl"
+          },
+          {
+            "id": "2f4ec52fd795b24bf1f8cfe1cb802a25cc6d5d85e544893070c43b8561bd7ff2",
+            "score": 0.6541624665260315,
+            "label": "biological"
+          },
+          {
+            "id": "9283e5519339c7eb447b598466fdf80afae8e8a751c4f4b536886de9c5111628",
+            "score": 0.6220474243164062,
+            "label": "biological"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient species-level acoustic coverage"
+        ],
+        "novelty": 0.31945228576660156,
+        "masked": [
+          {
+            "id": "9283e5519339c7eb447b598466fdf80afae8e8a751c4f4b536886de9c5111628",
+            "score": 0.9970249533653259,
+            "label": "biological"
+          },
+          {
+            "id": "cf313a1a8dea55e43518396c1b249e028df7824f42ff69d6d2092d8ff899820d",
+            "score": 0.9952954649925232,
+            "label": "biological"
+          },
+          {
+            "id": "28ce5801d115a14157680382f01fdd771e28b5c33d082a673bf8f0b6ad426424",
+            "score": 0.9940869212150574,
+            "label": "noise"
+          }
+        ],
+        "x": -0.35675883293151855,
+        "y": 0.12642218172550201,
+        "cluster": 1
+      },
+      {
+        "id": "3e8494ca7c14eca4efb4f05ebd365335bfbbc2394082bf929c62ddba8a744195",
+        "group": "freesound:154793",
+        "split": "calibration",
+        "nearest": [
+          {
+            "id": "1fecf44e87b75873b18e712825e08c82a4a6037bbfd573f5d24c7116e448f093",
+            "score": 0.6485567092895508,
+            "label": "biological"
+          },
+          {
+            "id": "cf313a1a8dea55e43518396c1b249e028df7824f42ff69d6d2092d8ff899820d",
+            "score": 0.3909764587879181,
+            "label": "biological"
+          },
+          {
+            "id": "9283e5519339c7eb447b598466fdf80afae8e8a751c4f4b536886de9c5111628",
+            "score": 0.3853844404220581,
+            "label": "biological"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient species-level acoustic coverage"
+        ],
+        "novelty": 0.3514432907104492,
+        "masked": [
+          {
+            "id": "72a2680e759624f7b5de513f4462604e5a341651ec34d8ccce3b4287c52b3aff",
+            "score": 0.997768223285675,
+            "label": "noise"
+          },
+          {
+            "id": "081fabef8539f4f5e343e6b63d54bfac76a39ef5096faff2d1ddd54150eaa6a1",
+            "score": 0.9966129660606384,
+            "label": "noise"
+          },
+          {
+            "id": "1fecf44e87b75873b18e712825e08c82a4a6037bbfd573f5d24c7116e448f093",
+            "score": 0.9961086511611938,
+            "label": "biological"
+          }
+        ],
+        "x": -0.3465946912765503,
+        "y": 0.2275521606206894,
+        "cluster": 1
+      },
+      {
+        "id": "976565ef89702304269fce5bc1642c77150f76482dace44605fe34a6d8ecd32a",
+        "group": "freesound:118964",
+        "split": "calibration",
+        "nearest": [
+          {
+            "id": "de1db2b74a9f41730e3aad187458109582864635794ccf271f23493494bd923a",
+            "score": 0.9988892078399658,
+            "label": "biological"
+          },
+          {
+            "id": "47ac73ec71c567d0c60cc4be8514e4deb88f01576b3785d7ae0d228d85596e87",
+            "score": 0.7471238374710083,
+            "label": "biological"
+          },
+          {
+            "id": "c0410a1413ef0b5e475cb67d7af3c7b9587ac8c3bcce2509ac7a257ddf159a63",
+            "score": 0.14950154721736908,
+            "label": "biological"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient species-level acoustic coverage"
+        ],
+        "novelty": 0.0011107921600341797,
+        "masked": [
+          {
+            "id": "de1db2b74a9f41730e3aad187458109582864635794ccf271f23493494bd923a",
+            "score": 0.9720024466514587,
+            "label": "biological"
+          },
+          {
+            "id": "90c6f7932f804d6a9d30a9580d75f92fd98623e180862cd9f71998457b764b93",
+            "score": 0.9511260986328125,
+            "label": "biological"
+          },
+          {
+            "id": "c0410a1413ef0b5e475cb67d7af3c7b9587ac8c3bcce2509ac7a257ddf159a63",
+            "score": 0.8959894180297852,
+            "label": "biological"
+          }
+        ],
+        "x": -0.2986135184764862,
+        "y": -0.843643069267273,
+        "cluster": 2
+      }
+    ],
+    "groups": [
+      {
+        "cluster": -1,
+        "representative": "941f41dbaa7fe50614936199be5299b2ec9e5f07427a225d2226d3e01cff56c8",
+        "size": 1,
+        "distinct": 1,
+        "components": {
+          "recurrence": 0,
+          "unfamiliar": 0,
+          "caution": -1
+        },
+        "priority": -1,
+        "ids": [
+          "941f41dbaa7fe50614936199be5299b2ec9e5f07427a225d2226d3e01cff56c8"
+        ]
+      },
+      {
+        "cluster": -1,
+        "representative": "1542fd84f1debe7316a76b85c9a6b1a2ac59e0549b246af725af3a7fc0e4234c",
+        "size": 1,
+        "distinct": 1,
+        "components": {
+          "recurrence": 0,
+          "unfamiliar": 0,
+          "caution": -1
+        },
+        "priority": -1,
+        "ids": [
+          "1542fd84f1debe7316a76b85c9a6b1a2ac59e0549b246af725af3a7fc0e4234c"
+        ]
+      },
+      {
+        "cluster": -1,
+        "representative": "18e2994cd27533153b95b6426dd150db651226a5fa225424186890851316eec4",
+        "size": 1,
+        "distinct": 1,
+        "components": {
+          "recurrence": 0,
+          "unfamiliar": 0,
+          "caution": -1
+        },
+        "priority": -1,
+        "ids": [
+          "18e2994cd27533153b95b6426dd150db651226a5fa225424186890851316eec4"
+        ]
+      },
+      {
+        "cluster": 2,
+        "representative": "976565ef89702304269fce5bc1642c77150f76482dace44605fe34a6d8ecd32a",
+        "size": 3,
+        "distinct": 3,
+        "components": {
+          "recurrence": 2,
+          "unfamiliar": 0,
+          "caution": -3
+        },
+        "priority": -1,
+        "ids": [
+          "47ac73ec71c567d0c60cc4be8514e4deb88f01576b3785d7ae0d228d85596e87",
+          "de1db2b74a9f41730e3aad187458109582864635794ccf271f23493494bd923a",
+          "976565ef89702304269fce5bc1642c77150f76482dace44605fe34a6d8ecd32a"
+        ]
+      },
+      {
+        "cluster": 3,
+        "representative": "dbb7fd434db456945ab838d5403fb749096950055527be796b089d395e7df777",
+        "size": 3,
+        "distinct": 3,
+        "components": {
+          "recurrence": 2,
+          "unfamiliar": 0,
+          "caution": -3
+        },
+        "priority": -1,
+        "ids": [
+          "c0410a1413ef0b5e475cb67d7af3c7b9587ac8c3bcce2509ac7a257ddf159a63",
+          "dbb7fd434db456945ab838d5403fb749096950055527be796b089d395e7df777",
+          "9f1a17741c85385b37745766495f0dadb8b3aa8d1bc36d0882293e8654847a0b"
+        ]
+      },
+      {
+        "cluster": 0,
+        "representative": "081fabef8539f4f5e343e6b63d54bfac76a39ef5096faff2d1ddd54150eaa6a1",
+        "size": 10,
+        "distinct": 10,
+        "components": {
+          "recurrence": 3,
+          "unfamiliar": 0,
+          "caution": -10
+        },
+        "priority": -7,
+        "ids": [
+          "17947b540724322c7b5779bc59634a68400a390d3d4000478ed447dc49d6f343",
+          "72a2680e759624f7b5de513f4462604e5a341651ec34d8ccce3b4287c52b3aff",
+          "69c853b6286406bad9d676112b3671de205e96ea6af879c874122f6a07f40ffc",
+          "dafa46062dc74bc04c78d34efbd8e363cfc5e4ba6353425bd7de8fac69a3c23f",
+          "529705b57ea93fc898b052ba176e98dd42d8f9c7e64681b2b439054b762f6815",
+          "ad822b6c75634acfbfabfc3033a4ef20861eccd1814c48023e281aae67a3191d",
+          "28ce5801d115a14157680382f01fdd771e28b5c33d082a673bf8f0b6ad426424",
+          "56584ed2a0b535888dec290bfef7a72ea1376de99c26c2a70bde373ac6d6c53e",
+          "3291ba776a7a074b8ce6f5167927ee0965ef8f11db319410c6caccfff3e49345",
+          "081fabef8539f4f5e343e6b63d54bfac76a39ef5096faff2d1ddd54150eaa6a1"
+        ]
+      },
+      {
+        "cluster": 1,
+        "representative": "9283e5519339c7eb447b598466fdf80afae8e8a751c4f4b536886de9c5111628",
+        "size": 13,
+        "distinct": 13,
+        "components": {
+          "recurrence": 3,
+          "unfamiliar": 0,
+          "caution": -13
+        },
+        "priority": -10,
+        "ids": [
+          "fb01aebace1cbadf6caef92f89b44e2fec2f5d1a927ecb73eabe92670bc46e3f",
+          "9283e5519339c7eb447b598466fdf80afae8e8a751c4f4b536886de9c5111628",
+          "cf313a1a8dea55e43518396c1b249e028df7824f42ff69d6d2092d8ff899820d",
+          "9a2970522b6b6c2425d233dee1673494c8c75e77cba48db96ef7eeaddb5d2edc",
+          "2f4ec52fd795b24bf1f8cfe1cb802a25cc6d5d85e544893070c43b8561bd7ff2",
+          "e9530551a0d81e479cca6e9e9c96b8a80249a5c1db42aae0bfe2eb3b4597e5d0",
+          "f7f9279f77deb50de894c3bf78b5d87182c527fb80f2ba284c768ffdc0fed862",
+          "1fecf44e87b75873b18e712825e08c82a4a6037bbfd573f5d24c7116e448f093",
+          "43dfc320f42a49ad5a83f79e4b4897c11e755cb38e584c74cdc7e0a4938f17b4",
+          "01b861d2c8cc746ee121851877909a2e5045bdbade787cb64cd8a25614a8848e",
+          "90c6f7932f804d6a9d30a9580d75f92fd98623e180862cd9f71998457b764b93",
+          "5a9a71f89df5fa2c455a48f3b6bfbbdeb54bffc83f92247ccc8023c73baede53",
+          "3e8494ca7c14eca4efb4f05ebd365335bfbbc2394082bf929c62ddba8a744195"
+        ]
+      }
+    ],
+    "eps": 0.35,
+    "covered": [
+      "asian koel",
+      "indian peafowl"
+    ],
+    "references": {
+      "17947b540724322c7b5779bc59634a68400a390d3d4000478ed447dc49d6f343": "noise",
+      "fb01aebace1cbadf6caef92f89b44e2fec2f5d1a927ecb73eabe92670bc46e3f": "indian peafowl",
+      "9283e5519339c7eb447b598466fdf80afae8e8a751c4f4b536886de9c5111628": "biological",
+      "941f41dbaa7fe50614936199be5299b2ec9e5f07427a225d2226d3e01cff56c8": "noise",
+      "72a2680e759624f7b5de513f4462604e5a341651ec34d8ccce3b4287c52b3aff": "noise",
+      "69c853b6286406bad9d676112b3671de205e96ea6af879c874122f6a07f40ffc": "noise",
+      "47ac73ec71c567d0c60cc4be8514e4deb88f01576b3785d7ae0d228d85596e87": "biological",
+      "dafa46062dc74bc04c78d34efbd8e363cfc5e4ba6353425bd7de8fac69a3c23f": "noise",
+      "cf313a1a8dea55e43518396c1b249e028df7824f42ff69d6d2092d8ff899820d": "biological",
+      "ad822b6c75634acfbfabfc3033a4ef20861eccd1814c48023e281aae67a3191d": "noise",
+      "c0410a1413ef0b5e475cb67d7af3c7b9587ac8c3bcce2509ac7a257ddf159a63": "biological",
+      "28ce5801d115a14157680382f01fdd771e28b5c33d082a673bf8f0b6ad426424": "noise",
+      "2f4ec52fd795b24bf1f8cfe1cb802a25cc6d5d85e544893070c43b8561bd7ff2": "biological",
+      "e9530551a0d81e479cca6e9e9c96b8a80249a5c1db42aae0bfe2eb3b4597e5d0": "noise",
+      "56584ed2a0b535888dec290bfef7a72ea1376de99c26c2a70bde373ac6d6c53e": "noise",
+      "de1db2b74a9f41730e3aad187458109582864635794ccf271f23493494bd923a": "biological",
+      "1fecf44e87b75873b18e712825e08c82a4a6037bbfd573f5d24c7116e448f093": "biological",
+      "90c6f7932f804d6a9d30a9580d75f92fd98623e180862cd9f71998457b764b93": "biological",
+      "081fabef8539f4f5e343e6b63d54bfac76a39ef5096faff2d1ddd54150eaa6a1": "noise",
+      "5a9a71f89df5fa2c455a48f3b6bfbbdeb54bffc83f92247ccc8023c73baede53": "asian koel"
+    }
+  },
+  "image": {
+    "points": [
+      {
+        "id": "06579eb26e02aa6e7bd14c25c10a6f418d560a2fc82fb39ccdd55feceb2e8627",
+        "group": "SER_S1#E02#4#19",
+        "split": "test",
+        "nearest": [
+          {
+            "id": "8e46979ed9a674c58aae39d43ec68975776b9cf90d4f697d3bf9805c6a38cdc6",
+            "score": 0.8628306984901428,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "31a626d929e465f1f1122633131055d145c2e1b360a60b0b967bf3d2d34e9ab6",
+            "score": 0.8437419533729553,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "72abbe4b5bf0fcd0b262810e2afafc7ed502173d52d592b6fed65ba114cac0ae",
+            "score": 0.8284310102462769,
+            "label": "giraffe"
+          }
+        ],
+        "decision": "insufficient_evidence",
+        "warnings": [
+          "Weak or missing animal crop"
+        ],
+        "novelty": 0.13716930150985718,
+        "detection": {
+          "label": null,
+          "confidence": null,
+          "box": null
+        },
+        "species": null,
+        "represented": false,
+        "x": -0.29642245173454285,
+        "y": 0.03441980853676796,
+        "cluster": 0
+      },
+      {
+        "id": "1329cf69681cf616d2a6c833fee7edaca4df70915e41f8982ceaee3e316ba74c",
+        "group": "SER_S1#F05#2#812",
+        "split": "test",
+        "nearest": [
+          {
+            "id": "8e46979ed9a674c58aae39d43ec68975776b9cf90d4f697d3bf9805c6a38cdc6",
+            "score": 0.8755924701690674,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "005864c513b31ec333055e81eccb0040b78a0295214748e00433fa994362b59f",
+            "score": 0.8673570156097412,
+            "label": "giraffe"
+          },
+          {
+            "id": "5b70ee3d4783bca8e86386f149af4076ffe8c812ec1926201f0db32f967624ec",
+            "score": 0.863490104675293,
+            "label": "impala"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Local coverage gap without corroboration"
+        ],
+        "novelty": 0.12440752983093262,
+        "detection": {
+          "label": "cow",
+          "confidence": 0.5990103483200073,
+          "box": [
+            423,
+            577,
+            552,
+            691
+          ]
+        },
+        "species": {
+          "taxon": "plains zebra",
+          "score": 0.9695590138435364,
+          "detection": 0.9651944637298584,
+          "conflict": false
+        },
+        "represented": false,
+        "x": 0.10932742804288864,
+        "y": -0.2619405686855316,
+        "cluster": 1
+      },
+      {
+        "id": "4362cb8d8f3ce2db5e252a0cdad4b21c830bbf70eb31f5eef79dcbaa1f034cf2",
+        "group": "SER_S1#E04#1#3",
+        "split": "calibration",
+        "nearest": [
+          {
+            "id": "8e46979ed9a674c58aae39d43ec68975776b9cf90d4f697d3bf9805c6a38cdc6",
+            "score": 0.8589139580726624,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "8f1a75e1ad0b93eb321d862d5dc9e93b80a2f61be0ad4bd73fb65b8e33441bfc",
+            "score": 0.8533408045768738,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "31a626d929e465f1f1122633131055d145c2e1b360a60b0b967bf3d2d34e9ab6",
+            "score": 0.8463006019592285,
+            "label": "cape buffalo"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "SpeciesNet and local visual support differ"
+        ],
+        "novelty": 0.14108604192733765,
+        "detection": {
+          "label": null,
+          "confidence": null,
+          "box": null
+        },
+        "species": {
+          "taxon": "giraffe",
+          "score": 0.9994947910308838,
+          "detection": 0.895541787147522,
+          "conflict": false
+        },
+        "represented": true,
+        "x": -0.29184749722480774,
+        "y": 0.028946807608008385,
+        "cluster": 0
+      },
+      {
+        "id": "c9423bb37d2db4163b6723b01b6b148dcdd71adf3bff6fcef1ebdacca8432078",
+        "group": "SER_S1#D06#2#105",
+        "split": "test",
+        "nearest": [
+          {
+            "id": "da90aed19c2b7d5b9630e30aa0254fcadbe889a09a556b3d5e6b1eafc778216c",
+            "score": 0.9543704390525818,
+            "label": "impala"
+          },
+          {
+            "id": "8f1a75e1ad0b93eb321d862d5dc9e93b80a2f61be0ad4bd73fb65b8e33441bfc",
+            "score": 0.8993653059005737,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "8e46979ed9a674c58aae39d43ec68975776b9cf90d4f697d3bf9805c6a38cdc6",
+            "score": 0.8797086477279663,
+            "label": "cape buffalo"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient agreement between detector and local references"
+        ],
+        "novelty": 0.04562956094741821,
+        "detection": {
+          "label": "horse",
+          "confidence": 0.5093496441841125,
+          "box": [
+            1306,
+            958,
+            2047,
+            1437
+          ]
+        },
+        "species": null,
+        "represented": false,
+        "x": 0.02304495871067047,
+        "y": 0.054722629487514496,
+        "cluster": 1
+      },
+      {
+        "id": "9ae25a0a362c646a102c2af5cccc37ee177ad008179c843088c2518a5b286dbe",
+        "group": "SER_S1#F02#4#695",
+        "split": "test",
+        "nearest": [
+          {
+            "id": "8e46979ed9a674c58aae39d43ec68975776b9cf90d4f697d3bf9805c6a38cdc6",
+            "score": 0.8332964181900024,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "8f1a75e1ad0b93eb321d862d5dc9e93b80a2f61be0ad4bd73fb65b8e33441bfc",
+            "score": 0.8151591420173645,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "31a626d929e465f1f1122633131055d145c2e1b360a60b0b967bf3d2d34e9ab6",
+            "score": 0.8140201568603516,
+            "label": "cape buffalo"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Local coverage gap without corroboration"
+        ],
+        "novelty": 0.16670358180999756,
+        "detection": {
+          "label": null,
+          "confidence": null,
+          "box": null
+        },
+        "species": {
+          "taxon": "plains zebra",
+          "score": 0.7733110189437866,
+          "detection": 0.5097779631614685,
+          "conflict": false
+        },
+        "represented": false,
+        "x": -0.3794815242290497,
+        "y": 0.08496598154306412,
+        "cluster": 0
+      },
+      {
+        "id": "8f1a75e1ad0b93eb321d862d5dc9e93b80a2f61be0ad4bd73fb65b8e33441bfc",
+        "group": "SER_S1#E13#1#48",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "8e46979ed9a674c58aae39d43ec68975776b9cf90d4f697d3bf9805c6a38cdc6",
+            "score": 0.9258201122283936,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "da90aed19c2b7d5b9630e30aa0254fcadbe889a09a556b3d5e6b1eafc778216c",
+            "score": 0.868309497833252,
+            "label": "impala"
+          },
+          {
+            "id": "5b70ee3d4783bca8e86386f149af4076ffe8c812ec1926201f0db32f967624ec",
+            "score": 0.8461412787437439,
+            "label": "impala"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient agreement between detector and local references"
+        ],
+        "novelty": 0.07417988777160645,
+        "detection": {
+          "label": "cow",
+          "confidence": 0.6729820370674133,
+          "box": [
+            1639,
+            746,
+            2046,
+            985
+          ]
+        },
+        "species": null,
+        "represented": false,
+        "x": 0.021392863243818283,
+        "y": -0.027574777603149414,
+        "cluster": 1
+      },
+      {
+        "id": "5b70ee3d4783bca8e86386f149af4076ffe8c812ec1926201f0db32f967624ec",
+        "group": "SER_S1#F04#1#240",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "005864c513b31ec333055e81eccb0040b78a0295214748e00433fa994362b59f",
+            "score": 0.9237675666809082,
+            "label": "giraffe"
+          },
+          {
+            "id": "8f1a75e1ad0b93eb321d862d5dc9e93b80a2f61be0ad4bd73fb65b8e33441bfc",
+            "score": 0.8461412787437439,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "8e46979ed9a674c58aae39d43ec68975776b9cf90d4f697d3bf9805c6a38cdc6",
+            "score": 0.8342323303222656,
+            "label": "cape buffalo"
+          }
+        ],
+        "decision": "insufficient_evidence",
+        "warnings": [
+          "Weak or missing animal crop"
+        ],
+        "novelty": 0.0762324333190918,
+        "detection": {
+          "label": "horse",
+          "confidence": 0.3182407319545746,
+          "box": [
+            811,
+            545,
+            1308,
+            957
+          ]
+        },
+        "species": null,
+        "represented": false,
+        "x": 0.12349574267864227,
+        "y": -0.21547286212444305,
+        "cluster": 1
+      },
+      {
+        "id": "31a626d929e465f1f1122633131055d145c2e1b360a60b0b967bf3d2d34e9ab6",
+        "group": "SER_S1#D03#7#99",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "72abbe4b5bf0fcd0b262810e2afafc7ed502173d52d592b6fed65ba114cac0ae",
+            "score": 0.958381175994873,
+            "label": "giraffe"
+          },
+          {
+            "id": "8f1a75e1ad0b93eb321d862d5dc9e93b80a2f61be0ad4bd73fb65b8e33441bfc",
+            "score": 0.8436118960380554,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "1c97be88a77ade53adf64b369092f0c1ffb818aa767d4d766c0db1e63e46ae23",
+            "score": 0.842837393283844,
+            "label": "impala"
+          }
+        ],
+        "decision": "insufficient_evidence",
+        "warnings": [
+          "Weak or missing animal crop"
+        ],
+        "novelty": 0.04161882400512695,
+        "detection": {
+          "label": null,
+          "confidence": null,
+          "box": null
+        },
+        "species": null,
+        "represented": false,
+        "x": -0.0830979123711586,
+        "y": -0.3294253945350647,
+        "cluster": 2
+      },
+      {
+        "id": "147b66d91f4680809c216bf65a9f7ef5f2a2ee0dc1b71ef6a9be431ccfd0e3ff",
+        "group": "SER_S1#E01#1#1047",
+        "split": "calibration",
+        "nearest": [
+          {
+            "id": "8f1a75e1ad0b93eb321d862d5dc9e93b80a2f61be0ad4bd73fb65b8e33441bfc",
+            "score": 0.8127087354660034,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "8e46979ed9a674c58aae39d43ec68975776b9cf90d4f697d3bf9805c6a38cdc6",
+            "score": 0.8040958642959595,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "31a626d929e465f1f1122633131055d145c2e1b360a60b0b967bf3d2d34e9ab6",
+            "score": 0.79845130443573,
+            "label": "cape buffalo"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "SpeciesNet and local visual support differ"
+        ],
+        "novelty": 0.18729126453399658,
+        "detection": {
+          "label": null,
+          "confidence": null,
+          "box": null
+        },
+        "species": {
+          "taxon": "impala",
+          "score": 0.8808083534240723,
+          "detection": 0.9000949263572693,
+          "conflict": false
+        },
+        "represented": true,
+        "x": -0.32431861758232117,
+        "y": 0.13663406670093536,
+        "cluster": 0
+      },
+      {
+        "id": "8e46979ed9a674c58aae39d43ec68975776b9cf90d4f697d3bf9805c6a38cdc6",
+        "group": "SER_S1#D02#1#463",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "8f1a75e1ad0b93eb321d862d5dc9e93b80a2f61be0ad4bd73fb65b8e33441bfc",
+            "score": 0.9258201122283936,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "5f5b170908c1106b713a08206700b3cc10bcc11db9df86f3012b25a8285ee3d4",
+            "score": 0.8631604909896851,
+            "label": "giraffe"
+          },
+          {
+            "id": "da90aed19c2b7d5b9630e30aa0254fcadbe889a09a556b3d5e6b1eafc778216c",
+            "score": 0.8623142242431641,
+            "label": "impala"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient agreement between detector and local references"
+        ],
+        "novelty": 0.07417988777160645,
+        "detection": {
+          "label": "horse",
+          "confidence": 0.8276692032814026,
+          "box": [
+            425,
+            618,
+            693,
+            759
+          ]
+        },
+        "species": null,
+        "represented": false,
+        "x": 0.06057227402925491,
+        "y": 0.014807542786002159,
+        "cluster": 1
+      },
+      {
+        "id": "e03ef47b1a88d16260b69b6738d2d301386dd8ff12501e32858d332694fd1334",
+        "group": "SER_S1#D04#4#6",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "63b274736c699aadfb178daf7d17325fffaf6fa4bd15000e6a6461d1a55048a4",
+            "score": 0.8088366389274597,
+            "label": "impala"
+          },
+          {
+            "id": "5f5b170908c1106b713a08206700b3cc10bcc11db9df86f3012b25a8285ee3d4",
+            "score": 0.7880725264549255,
+            "label": "giraffe"
+          },
+          {
+            "id": "8e46979ed9a674c58aae39d43ec68975776b9cf90d4f697d3bf9805c6a38cdc6",
+            "score": 0.7496603727340698,
+            "label": "cape buffalo"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient agreement between detector and local references"
+        ],
+        "novelty": 0.19116336107254028,
+        "detection": {
+          "label": "giraffe",
+          "confidence": 0.8894258141517639,
+          "box": [
+            734,
+            156,
+            1183,
+            967
+          ]
+        },
+        "species": null,
+        "represented": true,
+        "x": 0.17682906985282898,
+        "y": 0.4696711599826813,
+        "cluster": -1
+      },
+      {
+        "id": "076add52a1aaf439092e1c6dbbc709d7e965f8ba1e7f27af8e51b44b05b30cd3",
+        "group": "SER_S1#F02#3#158",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "8e46979ed9a674c58aae39d43ec68975776b9cf90d4f697d3bf9805c6a38cdc6",
+            "score": 0.8510668873786926,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "1c97be88a77ade53adf64b369092f0c1ffb818aa767d4d766c0db1e63e46ae23",
+            "score": 0.7966536283493042,
+            "label": "impala"
+          },
+          {
+            "id": "8f1a75e1ad0b93eb321d862d5dc9e93b80a2f61be0ad4bd73fb65b8e33441bfc",
+            "score": 0.7643902897834778,
+            "label": "cape buffalo"
+          }
+        ],
+        "decision": "insufficient_evidence",
+        "warnings": [
+          "Weak or missing animal crop"
+        ],
+        "novelty": 0.14893311262130737,
+        "detection": {
+          "label": "elephant",
+          "confidence": 0.32981929183006287,
+          "box": [
+            1309,
+            649,
+            1405,
+            775
+          ]
+        },
+        "species": null,
+        "represented": false,
+        "x": 0.2385846972465515,
+        "y": -0.07976367324590683,
+        "cluster": 1
+      },
+      {
+        "id": "a96b2414197a7d2a431f73287d6ade6d7570c9be95c80006bce89ba2149024be",
+        "group": "SER_S1#E06#1#31",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "31a626d929e465f1f1122633131055d145c2e1b360a60b0b967bf3d2d34e9ab6",
+            "score": 0.853571891784668,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "8e46979ed9a674c58aae39d43ec68975776b9cf90d4f697d3bf9805c6a38cdc6",
+            "score": 0.8495563268661499,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "8f1a75e1ad0b93eb321d862d5dc9e93b80a2f61be0ad4bd73fb65b8e33441bfc",
+            "score": 0.8417952060699463,
+            "label": "cape buffalo"
+          }
+        ],
+        "decision": "insufficient_evidence",
+        "warnings": [
+          "Weak or missing animal crop"
+        ],
+        "novelty": 0.14642810821533203,
+        "detection": {
+          "label": null,
+          "confidence": null,
+          "box": null
+        },
+        "species": null,
+        "represented": false,
+        "x": -0.29919198155403137,
+        "y": 0.0001259444688912481,
+        "cluster": 0
+      },
+      {
+        "id": "5f5b170908c1106b713a08206700b3cc10bcc11db9df86f3012b25a8285ee3d4",
+        "group": "SER_S1#D05#2#4",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "da90aed19c2b7d5b9630e30aa0254fcadbe889a09a556b3d5e6b1eafc778216c",
+            "score": 0.8826688528060913,
+            "label": "impala"
+          },
+          {
+            "id": "8e46979ed9a674c58aae39d43ec68975776b9cf90d4f697d3bf9805c6a38cdc6",
+            "score": 0.8631604909896851,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "63b274736c699aadfb178daf7d17325fffaf6fa4bd15000e6a6461d1a55048a4",
+            "score": 0.8228744268417358,
+            "label": "impala"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient agreement between detector and local references"
+        ],
+        "novelty": 0.11733114719390869,
+        "detection": {
+          "label": "giraffe",
+          "confidence": 0.7662509083747864,
+          "box": [
+            25,
+            0,
+            1504,
+            1427
+          ]
+        },
+        "species": null,
+        "represented": true,
+        "x": 0.10873974114656448,
+        "y": 0.21660371124744415,
+        "cluster": 1
+      },
+      {
+        "id": "005864c513b31ec333055e81eccb0040b78a0295214748e00433fa994362b59f",
+        "group": "SER_S1#F03#1#167",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "5b70ee3d4783bca8e86386f149af4076ffe8c812ec1926201f0db32f967624ec",
+            "score": 0.9237675666809082,
+            "label": "impala"
+          },
+          {
+            "id": "31a626d929e465f1f1122633131055d145c2e1b360a60b0b967bf3d2d34e9ab6",
+            "score": 0.8377429246902466,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "8f1a75e1ad0b93eb321d862d5dc9e93b80a2f61be0ad4bd73fb65b8e33441bfc",
+            "score": 0.8037104606628418,
+            "label": "cape buffalo"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient agreement between detector and local references"
+        ],
+        "novelty": 0.0762324333190918,
+        "detection": {
+          "label": "giraffe",
+          "confidence": 0.4674335718154907,
+          "box": [
+            1579,
+            825,
+            1811,
+            1021
+          ]
+        },
+        "species": null,
+        "represented": true,
+        "x": 0.20340044796466827,
+        "y": -0.32053500413894653,
+        "cluster": 1
+      },
+      {
+        "id": "6aa208a5bdaa947e4f8f92f0159e54a3004d88277a7117ce9e8308794c4cc8c9",
+        "group": "SER_S1#E02#5#99",
+        "split": "calibration",
+        "nearest": [
+          {
+            "id": "8f1a75e1ad0b93eb321d862d5dc9e93b80a2f61be0ad4bd73fb65b8e33441bfc",
+            "score": 0.853985607624054,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "da90aed19c2b7d5b9630e30aa0254fcadbe889a09a556b3d5e6b1eafc778216c",
+            "score": 0.8503084182739258,
+            "label": "impala"
+          },
+          {
+            "id": "5f5b170908c1106b713a08206700b3cc10bcc11db9df86f3012b25a8285ee3d4",
+            "score": 0.8187828063964844,
+            "label": "giraffe"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Multiple high-confidence taxa"
+        ],
+        "novelty": 0.14601439237594604,
+        "detection": {
+          "label": "elephant",
+          "confidence": 0.5189594626426697,
+          "box": [
+            746,
+            783,
+            1260,
+            1350
+          ]
+        },
+        "species": {
+          "taxon": "cape buffalo",
+          "score": 0.9732151031494141,
+          "detection": 0.947988748550415,
+          "conflict": true
+        },
+        "represented": true,
+        "x": -0.012875654734671116,
+        "y": 0.13801254332065582,
+        "cluster": -1
+      },
+      {
+        "id": "946fabef21bb86f8d3c746c337358d5faf2375a530f8b98defc1915144796c98",
+        "group": "SER_S1#F04#2#54",
+        "split": "test",
+        "nearest": [
+          {
+            "id": "e03ef47b1a88d16260b69b6738d2d301386dd8ff12501e32858d332694fd1334",
+            "score": 0.841262698173523,
+            "label": "giraffe"
+          },
+          {
+            "id": "5f5b170908c1106b713a08206700b3cc10bcc11db9df86f3012b25a8285ee3d4",
+            "score": 0.7997094392776489,
+            "label": "giraffe"
+          },
+          {
+            "id": "63b274736c699aadfb178daf7d17325fffaf6fa4bd15000e6a6461d1a55048a4",
+            "score": 0.7954005599021912,
+            "label": "impala"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Multiple high-confidence taxa"
+        ],
+        "novelty": 0.15873730182647705,
+        "detection": {
+          "label": "giraffe",
+          "confidence": 0.3469046354293823,
+          "box": [
+            1728,
+            374,
+            1861,
+            680
+          ]
+        },
+        "species": {
+          "taxon": "giraffe",
+          "score": 0.9943745136260986,
+          "detection": 0.908454418182373,
+          "conflict": true
+        },
+        "represented": true,
+        "x": 0.3404810428619385,
+        "y": 0.170227512717247,
+        "cluster": 3
+      },
+      {
+        "id": "63b274736c699aadfb178daf7d17325fffaf6fa4bd15000e6a6461d1a55048a4",
+        "group": "SER_S1#D04#2#30",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "da90aed19c2b7d5b9630e30aa0254fcadbe889a09a556b3d5e6b1eafc778216c",
+            "score": 0.8393546938896179,
+            "label": "impala"
+          },
+          {
+            "id": "8e46979ed9a674c58aae39d43ec68975776b9cf90d4f697d3bf9805c6a38cdc6",
+            "score": 0.8272398710250854,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "5f5b170908c1106b713a08206700b3cc10bcc11db9df86f3012b25a8285ee3d4",
+            "score": 0.8228744268417358,
+            "label": "giraffe"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient agreement between detector and local references"
+        ],
+        "novelty": 0.16064530611038208,
+        "detection": {
+          "label": "horse",
+          "confidence": 0.6729589104652405,
+          "box": [
+            0,
+            366,
+            194,
+            1000
+          ]
+        },
+        "species": null,
+        "represented": false,
+        "x": 0.29063406586647034,
+        "y": 0.22845996916294098,
+        "cluster": -1
+      },
+      {
+        "id": "72abbe4b5bf0fcd0b262810e2afafc7ed502173d52d592b6fed65ba114cac0ae",
+        "group": "SER_S1#B05#3#5",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "31a626d929e465f1f1122633131055d145c2e1b360a60b0b967bf3d2d34e9ab6",
+            "score": 0.958381175994873,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "1c97be88a77ade53adf64b369092f0c1ffb818aa767d4d766c0db1e63e46ae23",
+            "score": 0.8523894548416138,
+            "label": "impala"
+          },
+          {
+            "id": "8e46979ed9a674c58aae39d43ec68975776b9cf90d4f697d3bf9805c6a38cdc6",
+            "score": 0.8064310550689697,
+            "label": "cape buffalo"
+          }
+        ],
+        "decision": "insufficient_evidence",
+        "warnings": [
+          "Weak or missing animal crop"
+        ],
+        "novelty": 0.04161882400512695,
+        "detection": {
+          "label": null,
+          "confidence": null,
+          "box": null
+        },
+        "species": null,
+        "represented": false,
+        "x": -0.111347995698452,
+        "y": -0.32403498888015747,
+        "cluster": 2
+      },
+      {
+        "id": "da90aed19c2b7d5b9630e30aa0254fcadbe889a09a556b3d5e6b1eafc778216c",
+        "group": "SER_S1#E02#3#11",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "5f5b170908c1106b713a08206700b3cc10bcc11db9df86f3012b25a8285ee3d4",
+            "score": 0.8826688528060913,
+            "label": "giraffe"
+          },
+          {
+            "id": "8f1a75e1ad0b93eb321d862d5dc9e93b80a2f61be0ad4bd73fb65b8e33441bfc",
+            "score": 0.868309497833252,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "8e46979ed9a674c58aae39d43ec68975776b9cf90d4f697d3bf9805c6a38cdc6",
+            "score": 0.8623142242431641,
+            "label": "cape buffalo"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient agreement between detector and local references"
+        ],
+        "novelty": 0.11733114719390869,
+        "detection": {
+          "label": "horse",
+          "confidence": 0.9546516537666321,
+          "box": [
+            1,
+            582,
+            1167,
+            1439
+          ]
+        },
+        "species": null,
+        "represented": false,
+        "x": 0.0520268976688385,
+        "y": 0.1365237683057785,
+        "cluster": 1
+      },
+      {
+        "id": "8ad7c22a1f911e7c1208faec63e1d807395d4c7ba82f10f922576076d57fb109",
+        "group": "SER_S1#B05#3#120",
+        "split": "test",
+        "nearest": [
+          {
+            "id": "8e46979ed9a674c58aae39d43ec68975776b9cf90d4f697d3bf9805c6a38cdc6",
+            "score": 0.7981324195861816,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "e03ef47b1a88d16260b69b6738d2d301386dd8ff12501e32858d332694fd1334",
+            "score": 0.7719858884811401,
+            "label": "giraffe"
+          },
+          {
+            "id": "8f1a75e1ad0b93eb321d862d5dc9e93b80a2f61be0ad4bd73fb65b8e33441bfc",
+            "score": 0.7712223529815674,
+            "label": "cape buffalo"
+          }
+        ],
+        "decision": "potentially_unfamiliar_biology",
+        "warnings": [
+          "Pretrained taxon outside local coverage"
+        ],
+        "novelty": 0.20186758041381836,
+        "detection": {
+          "label": null,
+          "confidence": null,
+          "box": null
+        },
+        "species": {
+          "taxon": "plains zebra",
+          "score": 0.9393879175186157,
+          "detection": 0.8913739919662476,
+          "conflict": false
+        },
+        "represented": false,
+        "x": -0.33397606015205383,
+        "y": 0.22707337141036987,
+        "cluster": 0
+      },
+      {
+        "id": "84e535d271fe829e3e606b078b61bdc51fdd2fdbbee6113d24196409f3558734",
+        "group": "SER_S1#F05#2#78",
+        "split": "calibration",
+        "nearest": [
+          {
+            "id": "63b274736c699aadfb178daf7d17325fffaf6fa4bd15000e6a6461d1a55048a4",
+            "score": 0.8378300666809082,
+            "label": "impala"
+          },
+          {
+            "id": "8e46979ed9a674c58aae39d43ec68975776b9cf90d4f697d3bf9805c6a38cdc6",
+            "score": 0.8294410705566406,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "5f5b170908c1106b713a08206700b3cc10bcc11db9df86f3012b25a8285ee3d4",
+            "score": 0.8293178081512451,
+            "label": "giraffe"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Multiple high-confidence taxa"
+        ],
+        "novelty": 0.1621699333190918,
+        "detection": {
+          "label": "giraffe",
+          "confidence": 0.7805756330490112,
+          "box": [
+            1782,
+            582,
+            1937,
+            834
+          ]
+        },
+        "species": {
+          "taxon": "giraffe",
+          "score": 0.967169463634491,
+          "detection": 0.9445920586585999,
+          "conflict": true
+        },
+        "represented": true,
+        "x": 0.33334144949913025,
+        "y": 0.0713118389248848,
+        "cluster": 3
+      },
+      {
+        "id": "efe3a66d5a5120d78f84dc8a8063243dd1645a754d8ed95c23ab45965c6195f6",
+        "group": "SER_S1#C06#4#64",
+        "split": "test",
+        "nearest": [
+          {
+            "id": "72abbe4b5bf0fcd0b262810e2afafc7ed502173d52d592b6fed65ba114cac0ae",
+            "score": 0.9739110469818115,
+            "label": "giraffe"
+          },
+          {
+            "id": "31a626d929e465f1f1122633131055d145c2e1b360a60b0b967bf3d2d34e9ab6",
+            "score": 0.9575303196907043,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "1c97be88a77ade53adf64b369092f0c1ffb818aa767d4d766c0db1e63e46ae23",
+            "score": 0.8141914010047913,
+            "label": "impala"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Local coverage gap without corroboration"
+        ],
+        "novelty": 0.026088953018188477,
+        "detection": {
+          "label": null,
+          "confidence": null,
+          "box": null
+        },
+        "species": {
+          "taxon": "plains zebra",
+          "score": 0.9929683804512024,
+          "detection": 0.8429500460624695,
+          "conflict": false
+        },
+        "represented": false,
+        "x": -0.20116248726844788,
+        "y": -0.29319262504577637,
+        "cluster": 2
+      },
+      {
+        "id": "ee17f6d3ec727a90149517f72912a33ceaa91fc3700a21a84783f38d40ccca53",
+        "group": "SER_S1#C07#2#764",
+        "split": "test",
+        "nearest": [
+          {
+            "id": "31a626d929e465f1f1122633131055d145c2e1b360a60b0b967bf3d2d34e9ab6",
+            "score": 0.7780750393867493,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "8e46979ed9a674c58aae39d43ec68975776b9cf90d4f697d3bf9805c6a38cdc6",
+            "score": 0.7770175337791443,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "72abbe4b5bf0fcd0b262810e2afafc7ed502173d52d592b6fed65ba114cac0ae",
+            "score": 0.7620572447776794,
+            "label": "giraffe"
+          }
+        ],
+        "decision": "potentially_unfamiliar_biology",
+        "warnings": [
+          "Pretrained taxon outside local coverage"
+        ],
+        "novelty": 0.22192496061325073,
+        "detection": {
+          "label": null,
+          "confidence": null,
+          "box": null
+        },
+        "species": {
+          "taxon": "plains zebra",
+          "score": 0.9639371633529663,
+          "detection": 0.9017717838287354,
+          "conflict": false
+        },
+        "represented": false,
+        "x": -0.4031834900379181,
+        "y": 0.04666037857532501,
+        "cluster": 0
+      },
+      {
+        "id": "1ff48b0923496be324fb45cc7b5732a90b4d0418e37177af905770d0da8c3efa",
+        "group": "SER_S1#F02#3#187",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "8e46979ed9a674c58aae39d43ec68975776b9cf90d4f697d3bf9805c6a38cdc6",
+            "score": 0.8829736113548279,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "5b70ee3d4783bca8e86386f149af4076ffe8c812ec1926201f0db32f967624ec",
+            "score": 0.8741539716720581,
+            "label": "impala"
+          },
+          {
+            "id": "076add52a1aaf439092e1c6dbbc709d7e965f8ba1e7f27af8e51b44b05b30cd3",
+            "score": 0.8732807040214539,
+            "label": "cape buffalo"
+          }
+        ],
+        "decision": "insufficient_evidence",
+        "warnings": [
+          "Weak or missing animal crop"
+        ],
+        "novelty": 0.11702638864517212,
+        "detection": {
+          "label": "cow",
+          "confidence": 0.27249032258987427,
+          "box": [
+            0,
+            949,
+            230,
+            1131
+          ]
+        },
+        "species": null,
+        "represented": false,
+        "x": 0.09055285900831223,
+        "y": -0.041325412690639496,
+        "cluster": 1
+      },
+      {
+        "id": "1c97be88a77ade53adf64b369092f0c1ffb818aa767d4d766c0db1e63e46ae23",
+        "group": "SER_S1#E03#6#197",
+        "split": "reference",
+        "nearest": [
+          {
+            "id": "72abbe4b5bf0fcd0b262810e2afafc7ed502173d52d592b6fed65ba114cac0ae",
+            "score": 0.8523894548416138,
+            "label": "giraffe"
+          },
+          {
+            "id": "31a626d929e465f1f1122633131055d145c2e1b360a60b0b967bf3d2d34e9ab6",
+            "score": 0.842837393283844,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "076add52a1aaf439092e1c6dbbc709d7e965f8ba1e7f27af8e51b44b05b30cd3",
+            "score": 0.7966536283493042,
+            "label": "cape buffalo"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Insufficient agreement between detector and local references"
+        ],
+        "novelty": 0.14761054515838623,
+        "detection": {
+          "label": "sheep",
+          "confidence": 0.9006127715110779,
+          "box": [
+            1328,
+            564,
+            1528,
+            1059
+          ]
+        },
+        "species": null,
+        "represented": false,
+        "x": 0.21907910704612732,
+        "y": -0.1829153299331665,
+        "cluster": -1
+      },
+      {
+        "id": "5d4fdc47d65b9d6a75e4b420fe211f2dc5a329eacff85fdbd2924acf42b9ac1f",
+        "group": "SER_S1#E05#4#199",
+        "split": "test",
+        "nearest": [
+          {
+            "id": "076add52a1aaf439092e1c6dbbc709d7e965f8ba1e7f27af8e51b44b05b30cd3",
+            "score": 0.8985276222229004,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "8e46979ed9a674c58aae39d43ec68975776b9cf90d4f697d3bf9805c6a38cdc6",
+            "score": 0.8664953708648682,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "1c97be88a77ade53adf64b369092f0c1ffb818aa767d4d766c0db1e63e46ae23",
+            "score": 0.8591376543045044,
+            "label": "impala"
+          }
+        ],
+        "decision": "known_species",
+        "warnings": [],
+        "novelty": 0.10147237777709961,
+        "detection": {
+          "label": "cow",
+          "confidence": 0.6834397315979004,
+          "box": [
+            551,
+            540,
+            696,
+            754
+          ]
+        },
+        "species": {
+          "taxon": "cape buffalo",
+          "score": 0.9442105293273926,
+          "detection": 0.9435210227966309,
+          "conflict": false
+        },
+        "represented": true,
+        "x": 0.2587680518627167,
+        "y": -0.07175948470830917,
+        "cluster": 1
+      },
+      {
+        "id": "c52dacc8949ca1e30c372a06f08e73aa0ca69078de1e8774ca29ebb3c13bad0b",
+        "group": "SER_S1#C05#3#612",
+        "split": "test",
+        "nearest": [
+          {
+            "id": "8e46979ed9a674c58aae39d43ec68975776b9cf90d4f697d3bf9805c6a38cdc6",
+            "score": 0.8776226043701172,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "8f1a75e1ad0b93eb321d862d5dc9e93b80a2f61be0ad4bd73fb65b8e33441bfc",
+            "score": 0.8537101745605469,
+            "label": "cape buffalo"
+          },
+          {
+            "id": "5f5b170908c1106b713a08206700b3cc10bcc11db9df86f3012b25a8285ee3d4",
+            "score": 0.8370548486709595,
+            "label": "giraffe"
+          }
+        ],
+        "decision": "ambiguous",
+        "warnings": [
+          "Local coverage gap without corroboration"
+        ],
+        "novelty": 0.12237739562988281,
+        "detection": {
+          "label": "horse",
+          "confidence": 0.5892947316169739,
+          "box": [
+            1649,
+            721,
+            1832,
+            822
+          ]
+        },
+        "species": {
+          "taxon": "plains zebra",
+          "score": 0.9385595917701721,
+          "detection": 0.9356589913368225,
+          "conflict": false
+        },
+        "represented": false,
+        "x": 0.08663482218980789,
+        "y": 0.08877268433570862,
+        "cluster": 1
+      }
+    ],
+    "groups": [
+      {
+        "cluster": -1,
+        "representative": "e03ef47b1a88d16260b69b6738d2d301386dd8ff12501e32858d332694fd1334",
+        "size": 1,
+        "distinct": 1,
+        "components": {
+          "recurrence": 0,
+          "unfamiliar": 0,
+          "caution": -1
+        },
+        "priority": -1,
+        "ids": [
+          "e03ef47b1a88d16260b69b6738d2d301386dd8ff12501e32858d332694fd1334"
+        ]
+      },
+      {
+        "cluster": -1,
+        "representative": "6aa208a5bdaa947e4f8f92f0159e54a3004d88277a7117ce9e8308794c4cc8c9",
+        "size": 1,
+        "distinct": 1,
+        "components": {
+          "recurrence": 0,
+          "unfamiliar": 0,
+          "caution": -1
+        },
+        "priority": -1,
+        "ids": [
+          "6aa208a5bdaa947e4f8f92f0159e54a3004d88277a7117ce9e8308794c4cc8c9"
+        ]
+      },
+      {
+        "cluster": -1,
+        "representative": "63b274736c699aadfb178daf7d17325fffaf6fa4bd15000e6a6461d1a55048a4",
+        "size": 1,
+        "distinct": 1,
+        "components": {
+          "recurrence": 0,
+          "unfamiliar": 0,
+          "caution": -1
+        },
+        "priority": -1,
+        "ids": [
+          "63b274736c699aadfb178daf7d17325fffaf6fa4bd15000e6a6461d1a55048a4"
+        ]
+      },
+      {
+        "cluster": -1,
+        "representative": "1c97be88a77ade53adf64b369092f0c1ffb818aa767d4d766c0db1e63e46ae23",
+        "size": 1,
+        "distinct": 1,
+        "components": {
+          "recurrence": 0,
+          "unfamiliar": 0,
+          "caution": -1
+        },
+        "priority": -1,
+        "ids": [
+          "1c97be88a77ade53adf64b369092f0c1ffb818aa767d4d766c0db1e63e46ae23"
+        ]
+      },
+      {
+        "cluster": 2,
+        "representative": "72abbe4b5bf0fcd0b262810e2afafc7ed502173d52d592b6fed65ba114cac0ae",
+        "size": 3,
+        "distinct": 3,
+        "components": {
+          "recurrence": 2,
+          "unfamiliar": 0,
+          "caution": -3
+        },
+        "priority": -1,
+        "ids": [
+          "31a626d929e465f1f1122633131055d145c2e1b360a60b0b967bf3d2d34e9ab6",
+          "72abbe4b5bf0fcd0b262810e2afafc7ed502173d52d592b6fed65ba114cac0ae",
+          "efe3a66d5a5120d78f84dc8a8063243dd1645a754d8ed95c23ab45965c6195f6"
+        ]
+      },
+      {
+        "cluster": 3,
+        "representative": "946fabef21bb86f8d3c746c337358d5faf2375a530f8b98defc1915144796c98",
+        "size": 2,
+        "distinct": 2,
+        "components": {
+          "recurrence": 1,
+          "unfamiliar": 0,
+          "caution": -2
+        },
+        "priority": -1,
+        "ids": [
+          "946fabef21bb86f8d3c746c337358d5faf2375a530f8b98defc1915144796c98",
+          "84e535d271fe829e3e606b078b61bdc51fdd2fdbbee6113d24196409f3558734"
+        ]
+      },
+      {
+        "cluster": 0,
+        "representative": "9ae25a0a362c646a102c2af5cccc37ee177ad008179c843088c2518a5b286dbe",
+        "size": 7,
+        "distinct": 7,
+        "components": {
+          "recurrence": 3,
+          "unfamiliar": 2,
+          "caution": -7
+        },
+        "priority": -2,
+        "ids": [
+          "06579eb26e02aa6e7bd14c25c10a6f418d560a2fc82fb39ccdd55feceb2e8627",
+          "4362cb8d8f3ce2db5e252a0cdad4b21c830bbf70eb31f5eef79dcbaa1f034cf2",
+          "9ae25a0a362c646a102c2af5cccc37ee177ad008179c843088c2518a5b286dbe",
+          "147b66d91f4680809c216bf65a9f7ef5f2a2ee0dc1b71ef6a9be431ccfd0e3ff",
+          "a96b2414197a7d2a431f73287d6ade6d7570c9be95c80006bce89ba2149024be",
+          "8ad7c22a1f911e7c1208faec63e1d807395d4c7ba82f10f922576076d57fb109",
+          "ee17f6d3ec727a90149517f72912a33ceaa91fc3700a21a84783f38d40ccca53"
+        ]
+      },
+      {
+        "cluster": 1,
+        "representative": "8e46979ed9a674c58aae39d43ec68975776b9cf90d4f697d3bf9805c6a38cdc6",
+        "size": 12,
+        "distinct": 12,
+        "components": {
+          "recurrence": 3,
+          "unfamiliar": 0,
+          "caution": -11
+        },
+        "priority": -8,
+        "ids": [
+          "1329cf69681cf616d2a6c833fee7edaca4df70915e41f8982ceaee3e316ba74c",
+          "c9423bb37d2db4163b6723b01b6b148dcdd71adf3bff6fcef1ebdacca8432078",
+          "8f1a75e1ad0b93eb321d862d5dc9e93b80a2f61be0ad4bd73fb65b8e33441bfc",
+          "5b70ee3d4783bca8e86386f149af4076ffe8c812ec1926201f0db32f967624ec",
+          "8e46979ed9a674c58aae39d43ec68975776b9cf90d4f697d3bf9805c6a38cdc6",
+          "076add52a1aaf439092e1c6dbbc709d7e965f8ba1e7f27af8e51b44b05b30cd3",
+          "5f5b170908c1106b713a08206700b3cc10bcc11db9df86f3012b25a8285ee3d4",
+          "005864c513b31ec333055e81eccb0040b78a0295214748e00433fa994362b59f",
+          "da90aed19c2b7d5b9630e30aa0254fcadbe889a09a556b3d5e6b1eafc778216c",
+          "1ff48b0923496be324fb45cc7b5732a90b4d0418e37177af905770d0da8c3efa",
+          "5d4fdc47d65b9d6a75e4b420fe211f2dc5a329eacff85fdbd2924acf42b9ac1f",
+          "c52dacc8949ca1e30c372a06f08e73aa0ca69078de1e8774ca29ebb3c13bad0b"
+        ]
+      }
+    ],
+    "eps": 0.12920859456062317,
+    "covered": [
+      "cape buffalo",
+      "giraffe",
+      "impala"
+    ],
+    "references": {
+      "8f1a75e1ad0b93eb321d862d5dc9e93b80a2f61be0ad4bd73fb65b8e33441bfc": "cape buffalo",
+      "5b70ee3d4783bca8e86386f149af4076ffe8c812ec1926201f0db32f967624ec": "impala",
+      "31a626d929e465f1f1122633131055d145c2e1b360a60b0b967bf3d2d34e9ab6": "cape buffalo",
+      "8e46979ed9a674c58aae39d43ec68975776b9cf90d4f697d3bf9805c6a38cdc6": "cape buffalo",
+      "e03ef47b1a88d16260b69b6738d2d301386dd8ff12501e32858d332694fd1334": "giraffe",
+      "076add52a1aaf439092e1c6dbbc709d7e965f8ba1e7f27af8e51b44b05b30cd3": "cape buffalo",
+      "5f5b170908c1106b713a08206700b3cc10bcc11db9df86f3012b25a8285ee3d4": "giraffe",
+      "005864c513b31ec333055e81eccb0040b78a0295214748e00433fa994362b59f": "giraffe",
+      "63b274736c699aadfb178daf7d17325fffaf6fa4bd15000e6a6461d1a55048a4": "impala",
+      "72abbe4b5bf0fcd0b262810e2afafc7ed502173d52d592b6fed65ba114cac0ae": "giraffe",
+      "da90aed19c2b7d5b9630e30aa0254fcadbe889a09a556b3d5e6b1eafc778216c": "impala",
+      "1c97be88a77ade53adf64b369092f0c1ffb818aa767d4d766c0db1e63e46ae23": "impala"
+    }
+  }
+}

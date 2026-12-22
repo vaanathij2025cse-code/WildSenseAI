@@ -2,6 +2,7 @@ export type AnalysisMode = "fast" | "wildlife_discovery" | "deep_analysis";
 
 export type PageKey =
   | "overview"
+  | "datasets"
   | "analyze"
   | "wildlife"
   | "acoustic"
@@ -9,6 +10,8 @@ export type PageKey =
   | "anomalies"
   | "observations"
   | "alerts"
+  | "research"
+  | "ghost"
   | "settings";
 
 export interface NavItemConfig {
@@ -56,7 +59,7 @@ export interface AppConfig {
 
 export const appConfig: AppConfig = {
   appName: "WildSense AI",
-  tagline: "Echoes of the Wild — Every Sound. Every Shadow. A Discovery.",
+  tagline: "Multimodal Biodiversity Discovery & Ecological Intelligence",
   versionLabel: "Offline Field Stack v1.0",
   defaultAnalysisMode: "wildlife_discovery",
   defaultMonitoringProfile: "biodiversity_monitoring",
@@ -92,6 +95,14 @@ export const appConfig: AppConfig = {
       label: "Overview",
       shortLabel: "Overview",
       description: "Live database counts, alerts & system readiness",
+      enabled: true,
+    },
+    {
+      key: "datasets",
+      path: "/datasets",
+      label: "Dataset Intelligence",
+      shortLabel: "Datasets",
+      description: "Local sources, sample quality and evaluation splits",
       enabled: true,
     },
     {
@@ -148,6 +159,22 @@ export const appConfig: AppConfig = {
       label: "Alerts & Verification",
       shortLabel: "Alerts",
       description: "Decision rule alerts & human-in-the-loop review",
+      enabled: true,
+    },
+    {
+      key: "research",
+      path: "/research",
+      label: "AI Research Assistant",
+      shortLabel: "Research",
+      description: "Investigation guidance, evidence and retrieval evaluation",
+      enabled: true,
+    },
+    {
+      key: "ghost",
+      path: "/ghost",
+      label: "Ghost Population",
+      shortLabel: "Ghost",
+      description: "Occupancy, local loss, sampling bias and field verification",
       enabled: true,
     },
     {

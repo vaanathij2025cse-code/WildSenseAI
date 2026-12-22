@@ -1,0 +1,131 @@
+{
+  "source_filename": "wildlife_eco_intelligence.jsonl, wildsense_rare_ecological_scenarios.jsonl",
+  "source_filenames": [
+    "wildlife_eco_intelligence.jsonl",
+    "wildsense_rare_ecological_scenarios.jsonl"
+  ],
+  "sha256": "c2ab9c16353ec4e4df48b61cc1c3268db8d912fccf07ad70e522a1a8c84eb655",
+  "total_rows": 1500,
+  "accepted_rows": 1064,
+  "rejected_rows": 436,
+  "duplicate_rows": 0,
+  "within_file_duplicate_rows": 0,
+  "cross_dataset_duplicate_rows": 0,
+  "structured_completion_percentage": 100.0,
+  "category_distribution": {
+    "habitat_disturbance": 238,
+    "occupancy": 63,
+    "conflict": 109,
+    "sampling_bias": 79,
+    "low_effort": 25,
+    "environmental_noise": 49,
+    "sensor_failure": 44,
+    "ambiguous": 4,
+    "apparent_loss": 46,
+    "known_species": 28,
+    "uncertainty": 281,
+    "low_quality": 10,
+    "potentially_unfamiliar_biology": 88
+  },
+  "priority_distribution": {
+    "high": 951,
+    "medium": 107,
+    "low": 6
+  },
+  "missing_fields": {
+    "instruction": 0,
+    "completion": 0,
+    "category": 0,
+    "priority": 0,
+    "actions": 0
+  },
+  "rejection_reasons": {
+    "unsafe_content": 351,
+    "protected_split": 62,
+    "invalid_completion": 6,
+    "no_safe_method": 17
+  },
+  "sources": [
+    {
+      "source_filename": "wildlife_eco_intelligence.jsonl",
+      "sha256": "10258b0a347fb3593c2df59cd878f78e8bf795f063531fc0383e7da80a7b0a23",
+      "total_rows": 1000,
+      "accepted_rows": 626,
+      "rejected_rows": 374,
+      "duplicate_rows": 0,
+      "within_file_duplicate_rows": 0,
+      "cross_dataset_duplicate_rows": 0,
+      "structured_completion_percentage": 100.0,
+      "category_distribution": {
+        "habitat_disturbance": 238,
+        "occupancy": 63,
+        "conflict": 109,
+        "sampling_bias": 77,
+        "low_effort": 5,
+        "environmental_noise": 49,
+        "sensor_failure": 44,
+        "ambiguous": 4,
+        "apparent_loss": 7,
+        "known_species": 14,
+        "uncertainty": 3,
+        "low_quality": 10,
+        "potentially_unfamiliar_biology": 3
+      },
+      "priority_distribution": {
+        "high": 552,
+        "medium": 69,
+        "low": 5
+      },
+      "missing_fields": {
+        "instruction": 0,
+        "completion": 0,
+        "category": 0,
+        "priority": 0,
+        "actions": 0
+      },
+      "rejection_reasons": {
+        "unsafe_content": 319,
+        "protected_split": 45,
+        "invalid_completion": 5,
+        "no_safe_method": 5
+      }
+    },
+    {
+      "source_filename": "wildsense_rare_ecological_scenarios.jsonl",
+      "sha256": "8da87a6c299a07cd826239aa6643996f30b44cbe5b21cb93418d49db5673c2c2",
+      "total_rows": 500,
+      "accepted_rows": 438,
+      "rejected_rows": 62,
+      "duplicate_rows": 0,
+      "within_file_duplicate_rows": 0,
+      "cross_dataset_duplicate_rows": 0,
+      "structured_completion_percentage": 100.0,
+      "category_distribution": {
+        "uncertainty": 278,
+        "low_effort": 20,
+        "potentially_unfamiliar_biology": 85,
+        "apparent_loss": 39,
+        "sampling_bias": 2,
+        "known_species": 14
+      },
+      "priority_distribution": {
+        "high": 399,
+        "medium": 38,
+        "low": 1
+      },
+      "missing_fields": {
+        "instruction": 0,
+        "completion": 0,
+        "category": 0,
+        "priority": 0,
+        "actions": 0
+      },
+      "rejection_reasons": {
+        "unsafe_content": 32,
+        "no_safe_method": 12,
+        "protected_split": 17,
+        "invalid_completion": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,482 @@
+{
+  "evaluated_at": "2026-12-19T20:51:43.631956Z",
+  "split": "test",
+  "dataset_revision": 3,
+  "reference_version": "bionovel-ref-6a58262af70cf8ec",
+  "calibration_status": {
+    "status": "uncalibrated",
+    "policy_version": "provisional-uncalibrated-v1",
+    "calibration_sample_count": 13,
+    "scientific_performance_established": false,
+    "thresholds": {
+      "policy_version": "provisional-uncalibrated-v1",
+      "calibration_status": "uncalibrated",
+      "known_species_confidence": 0.5,
+      "known_species_margin": 0.1,
+      "biological_evidence_confidence": 0.35,
+      "environmental_noise_confidence": 0.4,
+      "novelty_similarity_threshold": 0.6,
+      "anomaly_score_threshold": 0.6,
+      "min_audio_rms": 0.0001,
+      "min_image_dim": 32,
+      "require_reference_for_novelty": true,
+      "require_reference_for_known": false
+    },
+    "note": "Thresholds follow an explicitly documented provisional uncalibrated policy; scores are not calibrated probabilities and test labels are never used for tuning."
+  },
+  "total_records_evaluated": 13,
+  "experiments": {
+    "known_species_recognition": {
+      "status": "evaluated",
+      "denominator": 3,
+      "reason": null,
+      "metrics": {
+        "correct": 0,
+        "accuracy": 0.0,
+        "ci_95": [
+          0.0,
+          0.5615
+        ]
+      }
+    },
+    "environmental_noise_rejection": {
+      "status": "evaluated",
+      "denominator": 2,
+      "reason": null,
+      "metrics": {
+        "correct": 1,
+        "accuracy": 0.5,
+        "ci_95": [
+          0.0945,
+          0.9055
+        ]
+      }
+    },
+    "four_category_outcomes": {
+      "status": "evaluated",
+      "denominator": 12,
+      "reason": "Evaluated on records with 4-class ground truth; unlabelled ESC-50 biological clips (1) are reported separately.",
+      "metrics": {
+        "correct": 8,
+        "accuracy": 0.6667,
+        "macro_f1": 0.5,
+        "unlabelled_biological_records": 1
+      }
+    },
+    "visual_reference_level_unfamiliarity": {
+      "status": "evaluated",
+      "denominator": 6,
+      "reason": "Evaluates reference-level exclusion of Equus quagga relative to the reference index (pretrained SpeciesNet recognizes Equus quagga globally; this does not test global species discovery).",
+      "metrics": {
+        "flagged_as_potentially_unfamiliar": 6,
+        "reference_novelty_recall": 1.0,
+        "ci_95": [
+          0.6097,
+          1.0
+        ],
+        "visual_embedding_similarity_status": "unavailable_no_extractor"
+      }
+    },
+    "acoustic_unknown_species": {
+      "status": "not_evaluated",
+      "denominator": 0,
+      "reason": "No defensible held-out acoustic species group exists in the current pilot dataset.",
+      "metrics": {}
+    },
+    "single_modality_robustness": {
+      "status": "evaluated",
+      "denominator": 13,
+      "reason": "All current pilot test/calibration media rows are single-modality (no paired audio+image session).",
+      "metrics": {
+        "image_only_records": 10,
+        "audio_only_records": 3
+      }
+    },
+    "missing_reference_behavior": {
+      "status": "evaluated",
+      "denominator": 1,
+      "reason": "Controlled software check: biological signal without species ID and no reference index must abstain as ambiguous.",
+      "metrics": {
+        "check_type": "controlled_software_check",
+        "decision_category": "ambiguous",
+        "reference_status": "missing_reference",
+        "passed": true
+      }
+    },
+    "conflicting_model_behavior": {
+      "status": "evaluated",
+      "denominator": 1,
+      "reason": "Synthetic software check (not real inference): high-confidence conflicting species must abstain as ambiguous.",
+      "metrics": {
+        "check_type": "synthetic_deterministic_software_check",
+        "decision_category": "ambiguous",
+        "contradicting_evidence_count": 1,
+        "passed": true
+      }
+    },
+    "low_confidence_ambiguity": {
+      "status": "evaluated",
+      "denominator": 1,
+      "reason": "Synthetic software check (not real inference): low-confidence prediction must abstain as ambiguous.",
+      "metrics": {
+        "check_type": "synthetic_deterministic_software_check",
+        "decision_category": "ambiguous",
+        "passed": true
+      }
+    }
+  },
+  "confusion_matrix": {
+    "known_species": {
+      "known_species": 0,
+      "potentially_unfamiliar_biology": 0,
+      "environmental_noise": 0,
+      "ambiguous": 3
+    },
+    "potentially_unfamiliar_biology": {
+      "known_species": 0,
+      "potentially_unfamiliar_biology": 6,
+      "environmental_noise": 0,
+      "ambiguous": 0
+    },
+    "environmental_noise": {
+      "known_species": 0,
+      "potentially_unfamiliar_biology": 0,
+      "environmental_noise": 1,
+      "ambiguous": 1
+    },
+    "ambiguous": {
+      "known_species": 0,
+      "potentially_unfamiliar_biology": 0,
+      "environmental_noise": 0,
+      "ambiguous": 1
+    }
+  },
+  "per_class_metrics": {
+    "known_species": {
+      "support": 3,
+      "tp": 0,
+      "fp": 0,
+      "fn": 3,
+      "precision": null,
+      "recall": 0.0,
+      "recall_ci_95": [
+        0.0,
+        0.5615
+      ],
+      "f1": 0.0
+    },
+    "potentially_unfamiliar_biology": {
+      "support": 6,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "recall_ci_95": [
+        0.6097,
+        1.0
+      ],
+      "f1": 1.0
+    },
+    "environmental_noise": {
+      "support": 2,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.5,
+      "recall_ci_95": [
+        0.0945,
+        0.9055
+      ],
+      "f1": 0.6667
+    },
+    "ambiguous": {
+      "support": 1,
+      "tp": 1,
+      "fp": 4,
+      "fn": 0,
+      "precision": 0.2,
+      "recall": 1.0,
+      "recall_ci_95": [
+        0.2065,
+        1.0
+      ],
+      "f1": 0.3333
+    }
+  },
+  "macro_f1": 0.5,
+  "unknown_detection": {
+    "scope": "reference_level_visual_holdout_only",
+    "denominator": 6,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "false_known_acceptance_rate": {
+    "denominator": 9,
+    "false_known_count": 0,
+    "rate": 0.0,
+    "ci_95": [
+      0.0,
+      0.2992
+    ]
+  },
+  "per_sample_outcomes": [
+    {
+      "sample_id": "06579eb26e02aa6e7bd14c25c10a6f418d560a2fc82fb39ccdd55feceb2e8627",
+      "source_record_id": "S1/E02/E02_R4/S1_E02_R4_PICT0053.JPG",
+      "modality": "image",
+      "evaluation_group": "known",
+      "manifest_scientific_name": "Giraffa camelopardalis",
+      "manifest_biological_label": "biological",
+      "expected_category": "known_species",
+      "predicted_category": "ambiguous",
+      "top_candidate_species": null,
+      "supported_taxonomic_rank": "none",
+      "novelty_basis": "none",
+      "max_cosine_similarity": null,
+      "reference_novelty_score": null,
+      "note": null,
+      "decision_reasons": [
+        "Abstaining as ambiguous because available model and signal evidence is below decision thresholds."
+      ]
+    },
+    {
+      "sample_id": "1329cf69681cf616d2a6c833fee7edaca4df70915e41f8982ceaee3e316ba74c",
+      "source_record_id": "S1/F05/F05_R2/S1_F05_R2_PICT2434.JPG",
+      "modality": "image",
+      "evaluation_group": "held_out",
+      "manifest_scientific_name": "Equus quagga",
+      "manifest_biological_label": "biological",
+      "expected_category": "potentially_unfamiliar_biology",
+      "predicted_category": "potentially_unfamiliar_biology",
+      "top_candidate_species": "Equus quagga",
+      "supported_taxonomic_rank": "species",
+      "novelty_basis": "reference_taxonomic_holdout",
+      "max_cosine_similarity": null,
+      "reference_novelty_score": null,
+      "note": "Held-out taxon 'Equus quagga' (visual reference-level novelty).",
+      "decision_reasons": [
+        "Classified as potentially_unfamiliar_biology (reference-level novelty): 'Equus quagga' was recognized by pretrained 'speciesnet' (0.97) but is withheld/absent from the project's reference database. This indicates local reference novelty, not global species discovery."
+      ]
+    },
+    {
+      "sample_id": "c9423bb37d2db4163b6723b01b6b148dcdd71adf3bff6fcef1ebdacca8432078",
+      "source_record_id": "S1/D06/D06_R2/S1_D06_R2_PICT0311.JPG",
+      "modality": "image",
+      "evaluation_group": "known",
+      "manifest_scientific_name": "Aepyceros melampus",
+      "manifest_biological_label": "biological",
+      "expected_category": "known_species",
+      "predicted_category": "ambiguous",
+      "top_candidate_species": "Bovidae",
+      "supported_taxonomic_rank": "family",
+      "novelty_basis": "visual_embedding_unavailable",
+      "max_cosine_similarity": null,
+      "reference_novelty_score": null,
+      "note": null,
+      "decision_reasons": [
+        "Abstaining as ambiguous: biological detection lacks species-level support and visual embedding similarity is unavailable."
+      ]
+    },
+    {
+      "sample_id": "9ae25a0a362c646a102c2af5cccc37ee177ad008179c843088c2518a5b286dbe",
+      "source_record_id": "S1/F02/F02_R4/S1_F02_R4_PICT2081.JPG",
+      "modality": "image",
+      "evaluation_group": "held_out",
+      "manifest_scientific_name": "Equus quagga",
+      "manifest_biological_label": "biological",
+      "expected_category": "potentially_unfamiliar_biology",
+      "predicted_category": "potentially_unfamiliar_biology",
+      "top_candidate_species": "Equus quagga",
+      "supported_taxonomic_rank": "species",
+      "novelty_basis": "reference_taxonomic_holdout",
+      "max_cosine_similarity": null,
+      "reference_novelty_score": null,
+      "note": "Held-out taxon 'Equus quagga' (visual reference-level novelty).",
+      "decision_reasons": [
+        "Classified as potentially_unfamiliar_biology (reference-level novelty): 'Equus quagga' was recognized by pretrained 'speciesnet' (0.77) but is withheld/absent from the project's reference database. This indicates local reference novelty, not global species discovery."
+      ]
+    },
+    {
+      "sample_id": "529705b57ea93fc898b052ba176e98dd42d8f9c7e64681b2b439054b762f6815",
+      "source_record_id": "1-61252-A-11.wav",
+      "modality": "audio",
+      "evaluation_group": "other",
+      "manifest_scientific_name": null,
+      "manifest_biological_label": "noise",
+      "expected_category": "environmental_noise",
+      "predicted_category": "environmental_noise",
+      "top_candidate_species": null,
+      "supported_taxonomic_rank": "none",
+      "novelty_basis": "none",
+      "max_cosine_similarity": 0.907755,
+      "reference_novelty_score": 0.092245,
+      "note": null,
+      "decision_reasons": [
+        "Classified as environmental_noise based on supported non-biological environmental/artefact evidence and absence of biological detections."
+      ]
+    },
+    {
+      "sample_id": "9a2970522b6b6c2425d233dee1673494c8c75e77cba48db96ef7eeaddb5d2edc",
+      "source_record_id": "5-217186-C-16.wav",
+      "modality": "audio",
+      "evaluation_group": "other",
+      "manifest_scientific_name": null,
+      "manifest_biological_label": "noise",
+      "expected_category": "environmental_noise",
+      "predicted_category": "ambiguous",
+      "top_candidate_species": "Canis lupus",
+      "supported_taxonomic_rank": "none",
+      "novelty_basis": "none",
+      "max_cosine_similarity": 0.733996,
+      "reference_novelty_score": 0.266004,
+      "note": null,
+      "decision_reasons": [
+        "Abstaining as ambiguous: acoustic recording resembles reference space without a confirmed species prediction."
+      ]
+    },
+    {
+      "sample_id": "946fabef21bb86f8d3c746c337358d5faf2375a530f8b98defc1915144796c98",
+      "source_record_id": "S1/F04/F04_R2/S1_F04_R2_PICT0156.JPG",
+      "modality": "image",
+      "evaluation_group": "other",
+      "manifest_scientific_name": null,
+      "manifest_biological_label": "ambiguous",
+      "expected_category": "ambiguous",
+      "predicted_category": "ambiguous",
+      "top_candidate_species": "Giraffa camelopardalis",
+      "supported_taxonomic_rank": "none",
+      "novelty_basis": "none",
+      "max_cosine_similarity": null,
+      "reference_novelty_score": null,
+      "note": null,
+      "decision_reasons": [
+        "Abstaining as ambiguous due to conflicting species-level predictions across models or modalities."
+      ]
+    },
+    {
+      "sample_id": "8ad7c22a1f911e7c1208faec63e1d807395d4c7ba82f10f922576076d57fb109",
+      "source_record_id": "S1/B05/B05_R3/S1_B05_R3_PICT0356.JPG",
+      "modality": "image",
+      "evaluation_group": "held_out",
+      "manifest_scientific_name": "Equus quagga",
+      "manifest_biological_label": "biological",
+      "expected_category": "potentially_unfamiliar_biology",
+      "predicted_category": "potentially_unfamiliar_biology",
+      "top_candidate_species": "Equus quagga",
+      "supported_taxonomic_rank": "species",
+      "novelty_basis": "reference_taxonomic_holdout",
+      "max_cosine_similarity": null,
+      "reference_novelty_score": null,
+      "note": "Held-out taxon 'Equus quagga' (visual reference-level novelty).",
+      "decision_reasons": [
+        "Classified as potentially_unfamiliar_biology (reference-level novelty): 'Equus quagga' was recognized by pretrained 'speciesnet' (0.94) but is withheld/absent from the project's reference database. This indicates local reference novelty, not global species discovery."
+      ]
+    },
+    {
+      "sample_id": "43dfc320f42a49ad5a83f79e4b4897c11e755cb38e584c74cdc7e0a4938f17b4",
+      "source_record_id": "5-187201-A-4.wav",
+      "modality": "audio",
+      "evaluation_group": "other",
+      "manifest_scientific_name": null,
+      "manifest_biological_label": "biological",
+      "expected_category": null,
+      "predicted_category": "potentially_unfamiliar_biology",
+      "top_candidate_species": "Pseudacris feriarum",
+      "supported_taxonomic_rank": "species",
+      "novelty_basis": "reference_taxonomic_holdout",
+      "max_cosine_similarity": 0.657601,
+      "reference_novelty_score": 0.342399,
+      "note": "Biological recording without species_name in manifest; excluded from 4-class species/unknown accuracy ground truth to avoid inventing an acoustic holdout.",
+      "decision_reasons": [
+        "Classified as potentially_unfamiliar_biology (reference-level novelty): 'Pseudacris feriarum' was recognized by pretrained 'birdnet-v2.4' (0.69) but is withheld/absent from the project's reference database. This indicates local reference novelty, not global species discovery."
+      ]
+    },
+    {
+      "sample_id": "efe3a66d5a5120d78f84dc8a8063243dd1645a754d8ed95c23ab45965c6195f6",
+      "source_record_id": "S1/C06/C06_R4/S1_C06_R4_PICT0188.JPG",
+      "modality": "image",
+      "evaluation_group": "held_out",
+      "manifest_scientific_name": "Equus quagga",
+      "manifest_biological_label": "biological",
+      "expected_category": "potentially_unfamiliar_biology",
+      "predicted_category": "potentially_unfamiliar_biology",
+      "top_candidate_species": "Equus quagga",
+      "supported_taxonomic_rank": "species",
+      "novelty_basis": "reference_taxonomic_holdout",
+      "max_cosine_similarity": null,
+      "reference_novelty_score": null,
+      "note": "Held-out taxon 'Equus quagga' (visual reference-level novelty).",
+      "decision_reasons": [
+        "Classified as potentially_unfamiliar_biology (reference-level novelty): 'Equus quagga' was recognized by pretrained 'speciesnet' (0.99) but is withheld/absent from the project's reference database. This indicates local reference novelty, not global species discovery."
+      ]
+    },
+    {
+      "sample_id": "ee17f6d3ec727a90149517f72912a33ceaa91fc3700a21a84783f38d40ccca53",
+      "source_record_id": "S1/C07/C07_R2/S1_C07_R2_PICT2289.JPG",
+      "modality": "image",
+      "evaluation_group": "held_out",
+      "manifest_scientific_name": "Equus quagga",
+      "manifest_biological_label": "biological",
+      "expected_category": "potentially_unfamiliar_biology",
+      "predicted_category": "potentially_unfamiliar_biology",
+      "top_candidate_species": "Equus quagga",
+      "supported_taxonomic_rank": "species",
+      "novelty_basis": "reference_taxonomic_holdout",
+      "max_cosine_similarity": null,
+      "reference_novelty_score": null,
+      "note": "Held-out taxon 'Equus quagga' (visual reference-level novelty).",
+      "decision_reasons": [
+        "Classified as potentially_unfamiliar_biology (reference-level novelty): 'Equus quagga' was recognized by pretrained 'speciesnet' (0.96) but is withheld/absent from the project's reference database. This indicates local reference novelty, not global species discovery."
+      ]
+    },
+    {
+      "sample_id": "5d4fdc47d65b9d6a75e4b420fe211f2dc5a329eacff85fdbd2924acf42b9ac1f",
+      "source_record_id": "S1/E05/E05_R4/S1_E05_R4_PICT0593.JPG",
+      "modality": "image",
+      "evaluation_group": "known",
+      "manifest_scientific_name": "Syncerus caffer",
+      "manifest_biological_label": "biological",
+      "expected_category": "known_species",
+      "predicted_category": "ambiguous",
+      "top_candidate_species": "Syncerus caffer",
+      "supported_taxonomic_rank": "none",
+      "novelty_basis": "none",
+      "max_cosine_similarity": null,
+      "reference_novelty_score": null,
+      "note": null,
+      "decision_reasons": [
+        "Abstaining as ambiguous due to conflicting species-level predictions across models or modalities."
+      ]
+    },
+    {
+      "sample_id": "c52dacc8949ca1e30c372a06f08e73aa0ca69078de1e8774ca29ebb3c13bad0b",
+      "source_record_id": "S1/C05/C05_R3/S1_C05_R3_PICT1832.JPG",
+      "modality": "image",
+      "evaluation_group": "held_out",
+      "manifest_scientific_name": "Equus quagga",
+      "manifest_biological_label": "biological",
+      "expected_category": "potentially_unfamiliar_biology",
+      "predicted_category": "potentially_unfamiliar_biology",
+      "top_candidate_species": "Equus quagga",
+      "supported_taxonomic_rank": "species",
+      "novelty_basis": "reference_taxonomic_holdout",
+      "max_cosine_similarity": null,
+      "reference_novelty_score": null,
+      "note": "Held-out taxon 'Equus quagga' (visual reference-level novelty).",
+      "decision_reasons": [
+        "Classified as potentially_unfamiliar_biology (reference-level novelty): 'Equus quagga' was recognized by pretrained 'speciesnet' (0.94) but is withheld/absent from the project's reference database. This indicates local reference novelty, not global species discovery."
+      ]
+    }
+  ],
+  "scientific_limitations": [
+    "Small sample size: only 13 media records in 'test' split.",
+    "No defensible held-out acoustic species group exists; acoustic unknown-species generalization is not evaluated.",
+    "Visual embedding similarity is unavailable in Phase 3; visual novelty relies on taxonomic exclusion from the reference index.",
+    "Calibration status is uncalibrated; thresholds follow a provisional policy.",
+    "Reference-level novelty on held-out Equus quagga does not establish global unknown-species discovery."
+  ],
+  "report_path": "evaluation/results/open_set_evaluation.json"
+}

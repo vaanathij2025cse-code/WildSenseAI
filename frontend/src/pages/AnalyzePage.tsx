@@ -1,12 +1,15 @@
+import { DemoPicker, FieldReport, compareFile, type Review } from "../components/FieldWorkspace";
 import React, { useEffect, useRef, useState } from "react";
 import { AlertTriangle, CheckCircle2, Play, RotateCcw, StopCircle, Zap } from "lucide-react";
 import { appConfig, type AnalysisMode } from "../config/appConfig";
 import {
   ApiError,
+  apiClient,
   orchestrateMultimodalAnalysis,
   resolveMediaUrl,
   type OrchestratedAnalysisResult,
 } from "../services/apiClient";
+import { ResearchPanel } from "../components/ResearchPanel";
 import { useToast } from "../components/ToastProvider";
 import { UploadDropzone } from "../components/UploadDropzone";
 import {
@@ -62,7 +65,13 @@ export function AnalyzePage() {
   const [stageText, setStageText] = useState("");
   const [elapsedSec, setElapsedSec] = useState(0);
   const [error, setError] = useState<string | null>(null);
-  const [result, setResult] = useState<OrchestratedAnalysisResult | null>(null);
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const separate=[audioFile,imageFile,videoFile].filter(Boolean).length>1 && !sharedSessionConfirmed;
+  function reset(){
+    setImageFile(null);setVideoFile(null);setAudioFile(null);setReviews([]);setError(null);
+    setSharedSessionConfirmed(false);setLatitude("");setLongitude("");setCaptureTimestamp("");
+    setSensorId("");setSensorZone("");
+  }
 
   const abortRef = useRef<AbortController | null>(null);
 
@@ -86,31 +95,44 @@ export function AnalyzePage() {
       return;
     }
 
+    if (latitude.trim() && (Math.abs(Number(latitude))>90 || Math.abs(Number(longitude))>180 ||
+          !Number.isFinite(Number(latitude)+Number(longitude)))) {
+      setError("Enter valid latitude and longitude.");return;
+    }
     const controller = new AbortController();
     abortRef.current = controller;
     setRunning(true);
     setError(null);
-    setResult(null);
+    setReviews([]);
     setElapsedSec(0);
-    setStageText("Initializing frontend orchestration...");
+    setStageText("Preparing local analysis...");
 
     try {
       const capIso = captureTimestamp
         ? new Date(captureTimestamp).toISOString()
         : undefined;
+      const jobs = separate ? [
+        {image:imageFile,video:null,audio:null,title:"Image observation"},
+        {image:null,video:videoFile,audio:null,title:"Video observation"},
+        {image:null,video:null,audio:audioFile,title:"Audio observation"}
+      ].filter(j=>j.image||j.video||j.audio) : [{image:imageFile,video:videoFile,audio:audioFile,title:sharedSessionConfirmed?"Confirmed session":"Observation"}];
+      for (const job of jobs) {
+      const matches:Review["matches"]=[];
+      if(job.image){setStageText("Comparing wildlife image with local references...");matches.push(await compareFile("image",job.image,controller.signal))}
+      if(job.audio){setStageText("Computing log-Mel, YAMNet and masked Mel features...");matches.push(await compareFile("audio",job.audio,controller.signal))}
       const res = await orchestrateMultimodalAnalysis(
         {
           mode,
-          image: imageFile,
-          video: videoFile,
-          audio: audioFile,
+          image: job.image,
+          video: job.video,
+          audio: job.audio,
           confidenceThreshold,
           saveResults,
           context: {
             sensor_id: sensorId.trim() || undefined,
             sensor_zone: sensorZone.trim() || undefined,
             capture_timestamp: capIso,
-            recording_start_timestamp: audioFile || videoFile ? capIso : undefined,
+            recording_start_timestamp: job.audio || job.video ? capIso : undefined,
             latitude: latitude.trim() ? Number(latitude) : undefined,
             longitude: longitude.trim() ? Number(longitude) : undefined,
             user_confirmed_shared_session: sharedSessionConfirmed,
@@ -119,7 +141,7 @@ export function AnalyzePage() {
         },
         controller.signal
       );
-      setResult(res);
+      setReviews(old=>[...old,{analysis:res,matches,audio:job.audio,title:job.title,generated:new Date().toISOString()}]);
       pushToast({
         type: "success",
         title: "Analysis Complete",
@@ -127,6 +149,7 @@ export function AnalyzePage() {
           res.persistence ? ` Saved ${res.persistence.savedCount} observation(s).` : ""
         }`,
       });
+      }
     } catch (err) {
       if (err instanceof ApiError && err.isAborted && !err.isTimeout) {
         setError(err.message);
@@ -146,11 +169,13 @@ export function AnalyzePage() {
     abortRef.current?.abort();
   };
 
-  const wildlifeImgUrl = resolveMediaUrl(result?.wildlife?.annotated_image_path);
-  const yoloImgUrl = resolveMediaUrl(result?.yoloImage?.annotated_image_path);
-
   return (
     <div className="space-y-6">
+      <DemoPicker disabled={running} choose={(kind,file)=>{
+        reset();setSaveResults(false);setMode(kind==="image"?"fast":"deep_analysis");
+        if(kind==="image")setImageFile(file);else setAudioFile(file);
+      }}/>
+      {separate && <p role="status" className="panel-inset text-amber-200">These files will be analysed independently. Confirm a shared session only if they document the same event.</p>}
       {/* Analysis Mode Selector */}
       <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
         {(Object.keys(MODE_DESCRIPTIONS) as AnalysisMode[]).map((mKey) => {
@@ -188,7 +213,8 @@ export function AnalyzePage() {
             <UploadDropzone
               modality="image"
               file={imageFile}
-              onFileChange={setImageFile}
+              maxSizeMb={24}
+              onFileChange={file=>{setImageFile(file);setSharedSessionConfirmed(false);setReviews([]);setError(null)}}
               accept=".jpg,.jpeg,.png"
               title="Drop camera trap or field photo"
               hint="Supports YOLO11n, MegaDetector & SpeciesNet"
@@ -203,7 +229,8 @@ export function AnalyzePage() {
             <UploadDropzone
               modality="video"
               file={videoFile}
-              onFileChange={setVideoFile}
+              maxSizeMb={100}
+              onFileChange={file=>{setVideoFile(file);setSharedSessionConfirmed(false);setReviews([]);setError(null)}}
               accept=".mp4,.avi,.mov,.mkv,.webm"
               title="Drop field video clip"
               hint="Frame extraction & YOLO IoU tracking"
@@ -218,7 +245,8 @@ export function AnalyzePage() {
             <UploadDropzone
               modality="audio"
               file={audioFile}
-              onFileChange={setAudioFile}
+              maxSizeMb={64}
+              onFileChange={file=>{setAudioFile(file);setSharedSessionConfirmed(false);setReviews([]);setError(null)}}
               accept=".wav,.mp3,.flac"
               title="Drop bioacoustic recording"
               hint="YAMNet (16 kHz) & BirdNET V2.4 (48 kHz)"
@@ -231,7 +259,7 @@ export function AnalyzePage() {
       {/* Observation Context & Execution Controls */}
       <Card>
         <SectionHeader
-          title="Capture Context & Orchestration Settings"
+          title="Observation details and analysis settings"
           subtitle="Explicit capture metadata prevents false simultaneous-recording assumptions during fusion"
         />
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -329,6 +357,7 @@ export function AnalyzePage() {
             {running ? "Running Analysis..." : `Run ${MODE_DESCRIPTIONS[mode].title}`}
           </button>
 
+          <button type="button" disabled={running} className="action" onClick={reset}>Reset and analyse another</button>
           {running && (
             <button
               type="button"
@@ -364,8 +393,26 @@ export function AnalyzePage() {
       </Card>
 
       {/* Results View */}
-      {result && (
-        <div className="space-y-6">
+      {reviews.map(review=>{
+        const result=review.analysis;
+        const wildlifeImgUrl = resolveMediaUrl(result?.wildlife?.annotated_image_path);
+        const yoloImgUrl = resolveMediaUrl(result?.yoloImage?.annotated_image_path);
+        const clip = result.yoloVideo;
+        const clipUrl = resolveMediaUrl(clip?.annotated_video_path);
+
+        return <div key={result.sessionId} className="space-y-6">
+          <FieldReport review={review}/>
+          {clip && <Card>
+            <SectionHeader title="Video tracking" subtitle={clip.model_name+" · "+clip.frames_processed+" frames sampled · "+clip.unique_track_count+" tracks. Track IDs can change when an animal leaves the frame."}/>
+            {clipUrl && <a className="action mt-3" href={clipUrl} download>Download annotated clip</a>}
+            {!clip.tracks.length ? <p>No tracks at the selected threshold.</p> :
+              <div className="mt-3 max-h-72 overflow-auto"><table className="w-full text-left text-sm">
+                <thead><tr><th>Track</th><th>Label</th><th>Frame range</th><th>Peak confidence</th></tr></thead>
+                <tbody>{clip.tracks.map(t=><tr key={t.track_id}>
+                  <td>{t.track_id}</td><td>{t.species||t.label}</td><td>{t.first_frame} – {t.last_frame}</td><td>{(100*t.max_confidence).toFixed(1)}%</td>
+                </tr>)}</tbody>
+              </table></div>}
+          </Card>}
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs text-emerald-300">
@@ -421,6 +468,161 @@ export function AnalyzePage() {
             </div>
           )}
 
+          {/* BioNovel Open-Set Discovery Decision */}
+          {result.discovery && (
+            <Card>
+              <SectionHeader
+                title="BioNovel Discovery Engine — Open-Set Decision"
+                subtitle={`Policy: ${result.discovery.calibration_status.policy_version} (${result.discovery.calibration_status.status}) · Reference: ${result.discovery.reference_version ?? "not built"}`}
+                right={
+                  <span
+                    className={`inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-semibold uppercase tracking-wide ${
+                      result.discovery.decision_category === "known_species"
+                        ? "border-emerald-500/45 bg-emerald-950/50 text-emerald-300"
+                        : result.discovery.decision_category === "potentially_unfamiliar_biology"
+                          ? "border-amber-500/50 bg-amber-950/50 text-amber-200"
+                          : result.discovery.decision_category === "environmental_noise"
+                            ? "border-sky-500/40 bg-sky-950/40 text-sky-200"
+                            : "border-slate-500/50 bg-slate-800/60 text-slate-200"
+                    }`}
+                  >
+                    {result.discovery.decision_category.replace(/_/g, " ")}
+                  </span>
+                }
+              />
+
+              <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
+                <div className="rounded-lg border border-[#24362e] bg-[#0e1713] p-3 space-y-2">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-slate-400">Supported Rank</span>
+                    <TaxonomicRankBadge rank={result.discovery.supported_taxonomic_rank} />
+                  </div>
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-slate-400">Reference Status</span>
+                    <span className="font-mono text-slate-200">
+                      {result.discovery.reference_similarity.status.replace(/_/g, " ")}
+                    </span>
+                  </div>
+                  {result.discovery.reference_similarity.visual_embedding_status === "unavailable_no_extractor" && (
+                    <div className="text-[11px] text-amber-200/90">
+                      Visual embeddings: unavailable (self-supervised phase pending)
+                    </div>
+                  )}
+                  {result.discovery.reference_similarity.max_cosine_similarity != null && (
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-slate-400">Acoustic Max Cosine</span>
+                      <span className="font-mono text-emerald-300">
+                        {result.discovery.reference_similarity.max_cosine_similarity.toFixed(4)}
+                      </span>
+                    </div>
+                  )}
+                  {result.discovery.novelty_indicators.reference_novelty_score != null && (
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-slate-400">Reference Novelty Score</span>
+                      <span className="font-mono text-amber-200">
+                        {result.discovery.novelty_indicators.reference_novelty_score.toFixed(4)}
+                      </span>
+                    </div>
+                  )}
+                  <div className="text-[11px] text-slate-400">
+                    Novelty basis: {result.discovery.novelty_indicators.novelty_basis.replace(/_/g, " ")}
+                  </div>
+                </div>
+
+                <div className="rounded-lg border border-[#24362e] bg-[#0e1713] p-3 space-y-2 lg:col-span-2">
+                  <div className="text-xs font-medium text-slate-300">Candidate Species</div>
+                  {result.discovery.candidate_species.length === 0 ? (
+                    <p className="text-xs text-slate-400">No species-level or taxonomic candidates emitted.</p>
+                  ) : (
+                    <div className="space-y-1.5">
+                      {result.discovery.candidate_species.slice(0, 4).map((c, idx) => (
+                        <div
+                          key={`${c.model_name}-${c.scientific_name ?? c.common_name ?? idx}`}
+                          className="flex flex-wrap items-center justify-between gap-2 text-xs"
+                        >
+                          <div className="flex items-center gap-2">
+                            <span className="font-medium italic text-emerald-300">
+                              {c.scientific_name || c.common_name || "Unknown"}
+                            </span>
+                            <TaxonomicRankBadge rank={c.taxon_rank} />
+                            <span className="text-[11px] text-slate-400">({c.model_name})</span>
+                            {c.in_reference_index === true && (
+                              <span className="rounded bg-emerald-950/60 px-1.5 py-0.5 text-[10px] text-emerald-300">
+                                in reference
+                              </span>
+                            )}
+                            {c.in_reference_index === false && (
+                              <span className="rounded bg-amber-950/60 px-1.5 py-0.5 text-[10px] text-amber-200">
+                                absent from reference
+                              </span>
+                            )}
+                          </div>
+                          <div className="w-28">
+                            <ConfidenceBar value={c.confidence} />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3 text-xs">
+                <div className="rounded-lg border border-[#24362e] bg-[#0e1713] p-3">
+                  <div className="font-semibold text-emerald-300">Supporting Evidence</div>
+                  <ul className="mt-1.5 space-y-1 text-slate-300">
+                    {(result.discovery.supporting_evidence.length > 0
+                      ? result.discovery.supporting_evidence
+                      : result.discovery.decision_reasons
+                    ).map((item, i) => (
+                      <li key={i}>• {item}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="rounded-lg border border-[#24362e] bg-[#0e1713] p-3">
+                  <div className="font-semibold text-red-300">Contradicting Evidence</div>
+                  {result.discovery.contradicting_evidence.length === 0 ? (
+                    <p className="mt-1.5 text-slate-400">None detected.</p>
+                  ) : (
+                    <ul className="mt-1.5 space-y-1 text-red-200/90">
+                      {result.discovery.contradicting_evidence.map((item, i) => (
+                        <li key={i}>• {item}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+
+                <div className="rounded-lg border border-[#24362e] bg-[#0e1713] p-3">
+                  <div className="font-semibold text-amber-200">Scientific Uncertainty</div>
+                  {result.discovery.uncertainty_reasons.length === 0 ? (
+                    <p className="mt-1.5 text-slate-400">No major uncertainty flags raised.</p>
+                  ) : (
+                    <ul className="mt-1.5 space-y-1 text-amber-200/90">
+                      {result.discovery.uncertainty_reasons.map((item, i) => (
+                        <li key={i}>• {item}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+
+              <div className="mt-3 rounded-lg border border-emerald-500/25 bg-emerald-950/20 px-3 py-2 text-xs text-slate-200">
+                <span className="font-semibold text-emerald-300">Recommended Investigation: </span>
+                {result.discovery.recommended_investigation}
+              </div>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                <p className="text-[11px] text-slate-400">
+                  {result.discovery.calibration_status.note}
+                </p>
+              </div>
+              <ResearchPanel payload={{ discovery_result: result.discovery }} />
+            </Card>
+          )}
+
+          {!result.discovery && result.fusion && (
+            <ResearchPanel payload={{ analysis: { fusion_response: result.fusion } }} />
+          )}
           {/* Multimodal Fusion Evidence Cards */}
           {result.fusion && (
             <Card>
@@ -598,8 +800,8 @@ export function AnalyzePage() {
               )}
             </div>
           )}
-        </div>
-      )}
+        </div>;
+      })}
     </div>
   );
 }

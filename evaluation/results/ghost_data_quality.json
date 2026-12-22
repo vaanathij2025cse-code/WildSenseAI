@@ -1,0 +1,248 @@
+{
+  "namespace": "ghost_population",
+  "generated_at": "2026-12-22T14:03:04.253439+00:00",
+  "zip_filename": "PS2_THE_GHOST_POPULATION_Datasets_Final.zip",
+  "zip_sha256": "cc5dfdde8e29bfee61c97bd6eaff807b1d61e50f390a42802ff867a7c0db2fe6",
+  "file_checksums": {
+    "sites.csv": "c497d83131fd2ae5bf79d35074fb2ff6ada4882632979d21d5dc4d6728f78b88",
+    "species.csv": "20cc16b07183065cd8cef8ed7df0b6967784555c6f6ff7e0dd1dc664dc01796a",
+    "surveys.csv": "bf04dc22fd0f18dd545d3288f7c13ece713a0204d5f86f5252f60b65d0ccb911",
+    "detector_outputs.csv": "7cded8799249d8c6f3e91d7465a6abc9f460c066aed07a138a3755788ed5571b",
+    "habitat_by_wave.csv": "99fccdd016e7fe5a5de703b2ad709f90e67bdda6a861b4efb64e1e825b48db32",
+    "reference_occupancy.csv": "93fcb9fc67d123f4667a9e9eb2506577b3841f2d72dbf3e8b5c46972290c69a9"
+  },
+  "tables": [
+    {
+      "table": "sites.csv",
+      "raw_rows": 120,
+      "unique_rows": 120,
+      "duplicate_rows_collapsed": 0,
+      "conflicting_duplicate_keys": 0,
+      "quarantined_rows": 0,
+      "expected_unique_rows": 120,
+      "matches_expectation": true
+    },
+    {
+      "table": "species.csv",
+      "raw_rows": 10,
+      "unique_rows": 10,
+      "duplicate_rows_collapsed": 0,
+      "conflicting_duplicate_keys": 0,
+      "quarantined_rows": 0,
+      "expected_unique_rows": 10,
+      "matches_expectation": true
+    },
+    {
+      "table": "habitat_by_wave.csv",
+      "raw_rows": 492,
+      "unique_rows": 480,
+      "duplicate_rows_collapsed": 12,
+      "conflicting_duplicate_keys": 0,
+      "quarantined_rows": 0,
+      "expected_unique_rows": 480,
+      "matches_expectation": true
+    },
+    {
+      "table": "surveys.csv",
+      "raw_rows": 5864,
+      "unique_rows": 5760,
+      "duplicate_rows_collapsed": 104,
+      "conflicting_duplicate_keys": 0,
+      "quarantined_rows": 0,
+      "expected_unique_rows": 5760,
+      "matches_expectation": true
+    },
+    {
+      "table": "detector_outputs.csv",
+      "raw_rows": 58637,
+      "unique_rows": 57600,
+      "duplicate_rows_collapsed": 1037,
+      "conflicting_duplicate_keys": 0,
+      "quarantined_rows": 0,
+      "expected_unique_rows": 57600,
+      "matches_expectation": true
+    },
+    {
+      "table": "reference_occupancy.csv",
+      "raw_rows": 2400,
+      "unique_rows": 2400,
+      "duplicate_rows_collapsed": 0,
+      "conflicting_duplicate_keys": 0,
+      "quarantined_rows": 0,
+      "expected_unique_rows": 2400,
+      "matches_expectation": true
+    }
+  ],
+  "cleaning_rules": [
+    {
+      "table": "detector_outputs.csv",
+      "rule": "boolean_normalized",
+      "affected_records": 213,
+      "description": "Normalized string booleans (true/false/yes/no) to 1/0."
+    },
+    {
+      "table": "detector_outputs.csv",
+      "rule": "duplicate_collapsed",
+      "affected_records": 1037,
+      "description": "Equivalent duplicate detector rows collapsed after normalization."
+    },
+    {
+      "table": "detector_outputs.csv",
+      "rule": "event_count_missing",
+      "affected_records": 4788,
+      "description": "Empty/NA/NULL event_count retained as null."
+    },
+    {
+      "table": "detector_outputs.csv",
+      "rule": "event_count_negative",
+      "affected_records": 138,
+      "description": "Negative event_count set to null and flagged."
+    },
+    {
+      "table": "detector_outputs.csv",
+      "rule": "id_normalization",
+      "affected_records": 1385,
+      "description": "Trimmed whitespace and uppercased survey_id/species_id."
+    },
+    {
+      "table": "detector_outputs.csv",
+      "rule": "model_score_missing",
+      "affected_records": 5184,
+      "description": "Empty/NA/NULL model_score retained as null."
+    },
+    {
+      "table": "detector_outputs.csv",
+      "rule": "model_score_out_of_range",
+      "affected_records": 200,
+      "description": "Out-of-range model_score (<0 or >1) set to null and flagged."
+    },
+    {
+      "table": "detector_outputs.csv",
+      "rule": "percentage_score_converted",
+      "affected_records": 263,
+      "description": "Converted percentage-formatted model_score (e.g. 52.3%) to [0, 1]."
+    },
+    {
+      "table": "detector_outputs.csv",
+      "rule": "reported_detection_missing",
+      "affected_records": 4799,
+      "description": "Missing reported_detection retained as null (never coerced to 0)."
+    },
+    {
+      "table": "habitat_by_wave.csv",
+      "rule": "duplicate_collapsed",
+      "affected_records": 12,
+      "description": "Equivalent duplicate habitat rows collapsed after normalization."
+    },
+    {
+      "table": "habitat_by_wave.csv",
+      "rule": "habitat_index_out_of_range",
+      "affected_records": 16,
+      "description": "Habitat indices outside [0, 1] set to null and flagged."
+    },
+    {
+      "table": "habitat_by_wave.csv",
+      "rule": "id_wave_normalization",
+      "affected_records": 25,
+      "description": "Normalized site_id/wave whitespace and casing."
+    },
+    {
+      "table": "habitat_by_wave.csv",
+      "rule": "missing_habitat_index",
+      "affected_records": 45,
+      "description": "Empty/NA/NULL habitat indices retained as null."
+    },
+    {
+      "table": "surveys.csv",
+      "rule": "active_exceeds_scheduled",
+      "affected_records": 16,
+      "description": "Surveys where active_minutes > scheduled_minutes flagged and excluded from valid visits."
+    },
+    {
+      "table": "surveys.csv",
+      "rule": "active_minutes_missing",
+      "affected_records": 57,
+      "description": "Missing active_minutes retained as null; excluded from valid baseline visits."
+    },
+    {
+      "table": "surveys.csv",
+      "rule": "active_minutes_negative",
+      "affected_records": 19,
+      "description": "Negative active_minutes set to null and marked invalid_duration."
+    },
+    {
+      "table": "surveys.csv",
+      "rule": "duplicate_collapsed",
+      "affected_records": 104,
+      "description": "Equivalent duplicate survey rows collapsed after normalization."
+    },
+    {
+      "table": "surveys.csv",
+      "rule": "env_index_out_of_range",
+      "affected_records": 111,
+      "description": "Environmental indices outside [0, 1] set to null and flagged."
+    },
+    {
+      "table": "surveys.csv",
+      "rule": "id_categorical_normalization",
+      "affected_records": 529,
+      "description": "Normalized whitespace and casing on survey identifiers and categorical fields."
+    },
+    {
+      "table": "surveys.csv",
+      "rule": "missing_env_index",
+      "affected_records": 428,
+      "description": "Empty/NA/NULL environmental indices retained as null."
+    },
+    {
+      "table": "surveys.csv",
+      "rule": "zero_active_minutes",
+      "affected_records": 451,
+      "description": "Surveys with active_minutes == 0 classified as failed_zero_effort."
+    }
+  ],
+  "missing_value_counts": {
+    "sites.csv": {},
+    "species.csv": {},
+    "surveys.csv": {
+      "obstruction_index": 155,
+      "active_minutes": 57,
+      "noise_index": 130,
+      "rain_index": 143
+    },
+    "detector_outputs.csv": {
+      "reported_detection": 4799,
+      "model_score": 5184,
+      "event_count": 4788
+    },
+    "habitat_by_wave.csv": {
+      "fragmentation": 14,
+      "canopy_fraction": 6,
+      "water_availability": 15,
+      "disturbance_index": 10
+    },
+    "reference_occupancy.csv": {}
+  },
+  "invalid_foreign_keys": {
+    "habitat_by_wave.csv": 0,
+    "reference_occupancy.csv": 0,
+    "surveys.csv": 0,
+    "detector_outputs.csv": 0
+  },
+  "quarantined_counts": {
+    "sites.csv": 0,
+    "species.csv": 0,
+    "surveys.csv": 0,
+    "detector_outputs.csv": 0,
+    "habitat_by_wave.csv": 0,
+    "reference_occupancy.csv": 0
+  },
+  "cal_blind_isolation": {
+    "cal_sites": 60,
+    "blind_sites": 60,
+    "mutually_exclusive": true,
+    "derivation": "CAL membership derived strictly from sites present in reference_occupancy.csv; BLIND is the complement.",
+    "labels_stored_separately": true
+  },
+  "warnings": []
+}

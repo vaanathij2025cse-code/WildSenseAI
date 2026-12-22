@@ -97,6 +97,12 @@ class Settings(BaseModel):
     sqlite_db_path: Path = Field(default_factory=lambda: _resolve_path("data/wildsense.db"))
     models_dir: Path = Field(default_factory=lambda: _resolve_path("models"))
     datasets_dir: Path = Field(default_factory=lambda: _resolve_path("datasets"))
+    dataset_max_rows: int = Field(default=5000, ge=1, le=50000)
+    dataset_manifest_bytes: int = Field(default=4194304, ge=1, le=33554432)
+    dataset_file_bytes: int = Field(default=33554432, ge=1, le=134217728)
+    dataset_batch_bytes: int = Field(default=536870912, ge=1, le=4294967296)
+    dataset_max_pixels: int = Field(default=20000000, ge=1, le=50000000)
+    dataset_max_frames: int = Field(default=14400000, ge=1, le=50000000)
     sample_inputs_dir: Path = Field(default_factory=lambda: _resolve_path("sample_inputs"))
     outputs_dir: Path = Field(default_factory=lambda: _resolve_path("outputs"))
 
@@ -183,6 +189,63 @@ class Settings(BaseModel):
         default_factory=lambda: _resolve_path("configs/decision_rules.json")
     )
 
+    # BioNovel Open-Set Discovery Engine defaults (Phase 3)
+    discovery_policy_version: str = Field(default="provisional-uncalibrated-v1")
+    discovery_calibration_status: str = Field(default="uncalibrated")
+    discovery_known_species_confidence: float = Field(default=0.50, ge=0.0, le=1.0)
+    discovery_known_species_margin: float = Field(default=0.10, ge=0.0, le=1.0)
+    discovery_biological_evidence_confidence: float = Field(default=0.35, ge=0.0, le=1.0)
+    discovery_environmental_noise_confidence: float = Field(default=0.40, ge=0.0, le=1.0)
+    discovery_novelty_similarity_threshold: float = Field(default=0.60, ge=-1.0, le=1.0)
+    discovery_anomaly_score_threshold: float = Field(default=0.60, ge=0.0, le=1.0)
+    discovery_min_image_dim: int = Field(default=32, ge=16, le=4096)
+    discovery_require_reference_for_novelty: bool = Field(default=True)
+    discovery_require_reference_for_known: bool = Field(default=False)
+
+    # Adaption AI & Scientific Investigation Copilot defaults (Phase 4)
+    adaption_api_key: str | None = Field(default=None, repr=False)
+    adaption_api_base_url: str = Field(default="https://api.prod.adaptionlabs.ai")
+    adaption_dataset_dir: Path = Field(
+        default_factory=lambda: _resolve_path("datasets/adaption_reasoning")
+    )
+    adaption_evaluation_path: Path = Field(
+        default_factory=lambda: _resolve_path("evaluation/results/adaption_evaluation.json")
+    )
+    adaption_timeout_sec: float = Field(default=60.0, gt=0.0, le=600.0)
+    research_min_similarity: float = Field(default=0.12, gt=0, le=1)
+
+    # Ghost Population bonus mission defaults (Phase 4A)
+    ghost_population_dir: Path = Field(
+        default_factory=lambda: _resolve_path("datasets/ghost_population")
+    )
+    ghost_population_zip_path: Path = Field(
+        default_factory=lambda: _resolve_path(
+            "datasets/ghost_population/raw/PS2_THE_GHOST_POPULATION_Datasets_Final.zip"
+        )
+    )
+    ghost_population_processed_dir: Path = Field(
+        default_factory=lambda: _resolve_path("datasets/ghost_population/processed")
+    )
+    ghost_population_data_quality_path: Path = Field(
+        default_factory=lambda: _resolve_path("evaluation/results/ghost_data_quality.json")
+    )
+    ghost_population_baseline_path: Path = Field(
+        default_factory=lambda: _resolve_path("evaluation/results/ghost_naive_baseline.json")
+    )
+    ghost_max_zip_bytes: int = Field(default=52428800, ge=1024, le=536870912)
+    ghost_max_uncompressed_bytes: int = Field(default=104857600, ge=1024, le=1073741824)
+    ghost_max_files: int = Field(default=20, ge=1, le=100)
+    ghost_max_csv_rows: int = Field(default=250000, ge=1, le=2000000)
+    ghost_models_dir: Path = Field(
+        default_factory=lambda: _resolve_path("models/ghost_population")
+    )
+    ghost_optimization_config_path: Path = Field(
+        default_factory=lambda: _resolve_path("configs/ghost_optimization.json")
+    )
+    ghost_eval_dir: Path = Field(
+        default_factory=lambda: _resolve_path("evaluation/results")
+    )
+
     @field_validator("audio_analysis_mode")
     @classmethod
     def validate_audio_analysis_mode(cls, value: str) -> str:
@@ -232,6 +295,14 @@ class Settings(BaseModel):
             "sqlite_db_path": _resolve_sqlite_path(),
             "models_dir": _resolve_path(os.getenv("MODELS_DIR", "models")),
             "datasets_dir": _resolve_path(os.getenv("DATASETS_DIR", "datasets")),
+            **{
+                key: int(os.environ[key.upper()])
+                for key in (
+                    "dataset_max_rows", "dataset_manifest_bytes", "dataset_file_bytes",
+                    "dataset_batch_bytes", "dataset_max_pixels", "dataset_max_frames",
+                )
+                if key.upper() in os.environ
+            },
             "sample_inputs_dir": _resolve_path(os.getenv("SAMPLE_INPUTS_DIR", "sample_inputs")),
             "outputs_dir": _resolve_path(os.getenv("OUTPUTS_DIR", "outputs")),
             "yolo_model_path": _resolve_path(os.getenv("YOLO_MODEL_PATH", "models/yolo11n.pt")),
@@ -324,6 +395,92 @@ class Settings(BaseModel):
             ),
             "decision_rules_path": _resolve_path(
                 os.getenv("DECISION_RULES_PATH", "configs/decision_rules.json")
+            ),
+            "discovery_policy_version": (
+                os.getenv("DISCOVERY_POLICY_VERSION", "provisional-uncalibrated-v1").strip()
+                or "provisional-uncalibrated-v1"
+            ),
+            "discovery_calibration_status": (
+                os.getenv("DISCOVERY_CALIBRATION_STATUS", "uncalibrated").strip() or "uncalibrated"
+            ),
+            "discovery_known_species_confidence": float(
+                os.getenv("DISCOVERY_KNOWN_SPECIES_CONFIDENCE", "0.50")
+            ),
+            "discovery_known_species_margin": float(
+                os.getenv("DISCOVERY_KNOWN_SPECIES_MARGIN", "0.10")
+            ),
+            "discovery_biological_evidence_confidence": float(
+                os.getenv("DISCOVERY_BIOLOGICAL_EVIDENCE_CONFIDENCE", "0.35")
+            ),
+            "discovery_environmental_noise_confidence": float(
+                os.getenv("DISCOVERY_ENVIRONMENTAL_NOISE_CONFIDENCE", "0.40")
+            ),
+            "discovery_novelty_similarity_threshold": float(
+                os.getenv("DISCOVERY_NOVELTY_SIMILARITY_THRESHOLD", "0.60")
+            ),
+            "discovery_anomaly_score_threshold": float(
+                os.getenv("DISCOVERY_ANOMALY_SCORE_THRESHOLD", "0.60")
+            ),
+            "discovery_min_image_dim": int(os.getenv("DISCOVERY_MIN_IMAGE_DIM", "32")),
+            "discovery_require_reference_for_novelty": _parse_bool(
+                os.getenv("DISCOVERY_REQUIRE_REFERENCE_FOR_NOVELTY"), default=True
+            ),
+            "discovery_require_reference_for_known": _parse_bool(
+                os.getenv("DISCOVERY_REQUIRE_REFERENCE_FOR_KNOWN"), default=False
+            ),
+            "adaption_api_key": (os.getenv("ADAPTION_API_KEY") or "").strip() or None,
+            "adaption_api_base_url": (
+                os.getenv("ADAPTION_API_BASE_URL", "https://api.prod.adaptionlabs.ai")
+                .strip()
+                .rstrip("/")
+                or "https://api.prod.adaptionlabs.ai"
+            ),
+            "adaption_dataset_dir": _resolve_path(
+                os.getenv("ADAPTION_DATASET_DIR", "datasets/adaption_reasoning")
+            ),
+            "adaption_evaluation_path": _resolve_path(
+                os.getenv("ADAPTION_EVALUATION_PATH", "evaluation/results/adaption_evaluation.json")
+            ),
+            "adaption_timeout_sec": float(os.getenv("ADAPTION_TIMEOUT_SEC", "60.0")),
+            "research_min_similarity": float(os.getenv("RESEARCH_MIN_SIMILARITY", "0.12")),
+            "ghost_population_dir": _resolve_path(
+                os.getenv("GHOST_POPULATION_DIR", "datasets/ghost_population")
+            ),
+            "ghost_population_zip_path": _resolve_path(
+                os.getenv(
+                    "GHOST_POPULATION_ZIP_PATH",
+                    "datasets/ghost_population/raw/PS2_THE_GHOST_POPULATION_Datasets_Final.zip",
+                )
+            ),
+            "ghost_population_processed_dir": _resolve_path(
+                os.getenv("GHOST_POPULATION_PROCESSED_DIR", "datasets/ghost_population/processed")
+            ),
+            "ghost_population_data_quality_path": _resolve_path(
+                os.getenv(
+                    "GHOST_POPULATION_DATA_QUALITY_PATH",
+                    "evaluation/results/ghost_data_quality.json",
+                )
+            ),
+            "ghost_population_baseline_path": _resolve_path(
+                os.getenv(
+                    "GHOST_POPULATION_BASELINE_PATH",
+                    "evaluation/results/ghost_naive_baseline.json",
+                )
+            ),
+            "ghost_max_zip_bytes": int(os.getenv("GHOST_MAX_ZIP_BYTES", "52428800")),
+            "ghost_max_uncompressed_bytes": int(
+                os.getenv("GHOST_MAX_UNCOMPRESSED_BYTES", "104857600")
+            ),
+            "ghost_max_files": int(os.getenv("GHOST_MAX_FILES", "20")),
+            "ghost_max_csv_rows": int(os.getenv("GHOST_MAX_CSV_ROWS", "250000")),
+            "ghost_models_dir": _resolve_path(
+                os.getenv("GHOST_MODELS_DIR", "models/ghost_population")
+            ),
+            "ghost_optimization_config_path": _resolve_path(
+                os.getenv("GHOST_OPTIMIZATION_CONFIG_PATH", "configs/ghost_optimization.json")
+            ),
+            "ghost_eval_dir": _resolve_path(
+                os.getenv("GHOST_EVAL_DIR", "evaluation/results")
             ),
         }
         return cls(**kwargs)

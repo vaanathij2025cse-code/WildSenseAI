@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { Welcome } from "../components/FieldOverview";
 import {
   Activity,
   AudioLines,
@@ -80,6 +81,7 @@ export function OverviewPage() {
       {error && <ErrorBanner message={error} onRetry={loadSummary} />}
 
       {/* Top Metrics */}
+      <Welcome />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <MetricCard
           label="Total Observations"
@@ -139,7 +141,7 @@ export function OverviewPage() {
               Object.entries(summary.model_availability).map(([key, info]) => (
                 <ModelStatusPill
                   key={key}
-                  name={key.replace(/_/g, " ").toUpperCase()}
+                  name={key==="speciesnet"?"MEGADETECTOR + SPECIESNET":key.replace(/_/g, " ").toUpperCase()}
                   available={Boolean(info.available)}
                 />
               ))}

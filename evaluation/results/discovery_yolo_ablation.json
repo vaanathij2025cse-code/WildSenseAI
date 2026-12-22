@@ -1,0 +1,139 @@
+{
+  "version": "pilot-v2",
+  "provisional": true,
+  "previously_observed": true,
+  "thresholds": {
+    "audio": 0.6528428792953491,
+    "image": 0.848138839006424
+  },
+  "metrics": {
+    "previous": {
+      "correct": 8,
+      "n": 12,
+      "macro_f1": 0.5,
+      "false_known": 0,
+      "classes": {
+        "ambiguous": {
+          "correct": 1,
+          "n": 1
+        },
+        "environmental_noise": {
+          "correct": 1,
+          "n": 2
+        },
+        "known_species": {
+          "correct": 0,
+          "n": 3
+        },
+        "potentially_unfamiliar_biology": {
+          "correct": 6,
+          "n": 6
+        }
+      }
+    },
+    "predicted": {
+      "correct": 2,
+      "n": 12,
+      "macro_f1": 0.25,
+      "false_known": 0,
+      "classes": {
+        "ambiguous": {
+          "correct": 0,
+          "n": 1
+        },
+        "environmental_noise": {
+          "correct": 2,
+          "n": 2
+        },
+        "known_species": {
+          "correct": 0,
+          "n": 3
+        },
+        "potentially_unfamiliar_biology": {
+          "correct": 0,
+          "n": 6
+        }
+      }
+    }
+  },
+  "observations": [
+    {
+      "id": "529705b57ea93fc898b052ba176e98dd42d8f9c7e64681b2b439054b762f6815",
+      "expected": "environmental_noise",
+      "previous": "environmental_noise",
+      "predicted": "environmental_noise"
+    },
+    {
+      "id": "9a2970522b6b6c2425d233dee1673494c8c75e77cba48db96ef7eeaddb5d2edc",
+      "expected": "environmental_noise",
+      "previous": "ambiguous",
+      "predicted": "environmental_noise"
+    },
+    {
+      "id": "43dfc320f42a49ad5a83f79e4b4897c11e755cb38e584c74cdc7e0a4938f17b4",
+      "expected": null,
+      "previous": "potentially_unfamiliar_biology",
+      "predicted": "ambiguous"
+    },
+    {
+      "id": "06579eb26e02aa6e7bd14c25c10a6f418d560a2fc82fb39ccdd55feceb2e8627",
+      "expected": "known_species",
+      "previous": "ambiguous",
+      "predicted": "insufficient_evidence"
+    },
+    {
+      "id": "1329cf69681cf616d2a6c833fee7edaca4df70915e41f8982ceaee3e316ba74c",
+      "expected": "potentially_unfamiliar_biology",
+      "previous": "potentially_unfamiliar_biology",
+      "predicted": "ambiguous"
+    },
+    {
+      "id": "c9423bb37d2db4163b6723b01b6b148dcdd71adf3bff6fcef1ebdacca8432078",
+      "expected": "known_species",
+      "previous": "ambiguous",
+      "predicted": "ambiguous"
+    },
+    {
+      "id": "9ae25a0a362c646a102c2af5cccc37ee177ad008179c843088c2518a5b286dbe",
+      "expected": "potentially_unfamiliar_biology",
+      "previous": "potentially_unfamiliar_biology",
+      "predicted": "insufficient_evidence"
+    },
+    {
+      "id": "946fabef21bb86f8d3c746c337358d5faf2375a530f8b98defc1915144796c98",
+      "expected": "ambiguous",
+      "previous": "ambiguous",
+      "predicted": "insufficient_evidence"
+    },
+    {
+      "id": "8ad7c22a1f911e7c1208faec63e1d807395d4c7ba82f10f922576076d57fb109",
+      "expected": "potentially_unfamiliar_biology",
+      "previous": "potentially_unfamiliar_biology",
+      "predicted": "insufficient_evidence"
+    },
+    {
+      "id": "efe3a66d5a5120d78f84dc8a8063243dd1645a754d8ed95c23ab45965c6195f6",
+      "expected": "potentially_unfamiliar_biology",
+      "previous": "potentially_unfamiliar_biology",
+      "predicted": "insufficient_evidence"
+    },
+    {
+      "id": "ee17f6d3ec727a90149517f72912a33ceaa91fc3700a21a84783f38d40ccca53",
+      "expected": "potentially_unfamiliar_biology",
+      "previous": "potentially_unfamiliar_biology",
+      "predicted": "insufficient_evidence"
+    },
+    {
+      "id": "5d4fdc47d65b9d6a75e4b420fe211f2dc5a329eacff85fdbd2924acf42b9ac1f",
+      "expected": "known_species",
+      "previous": "ambiguous",
+      "predicted": "ambiguous"
+    },
+    {
+      "id": "c52dacc8949ca1e30c372a06f08e73aa0ca69078de1e8774ca29ebb3c13bad0b",
+      "expected": "potentially_unfamiliar_biology",
+      "previous": "potentially_unfamiliar_biology",
+      "predicted": "ambiguous"
+    }
+  ]
+}

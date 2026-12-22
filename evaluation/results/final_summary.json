@@ -1,0 +1,354 @@
+[
+  {
+    "metric_name": "eligible",
+    "value": 69,
+    "dataset_scope": "Public pilot",
+    "evaluation_method": "Manifest validation",
+    "sample_count": 69,
+    "evidence_source": "evaluation/results/dataset_validation.json",
+    "limitations": "Convenience sample"
+  },
+  {
+    "metric_name": "modalities",
+    "value": {
+      "audio": 32,
+      "image": 28,
+      "tabular": 9
+    },
+    "dataset_scope": "Public pilot",
+    "evaluation_method": "Manifest validation",
+    "sample_count": 69,
+    "evidence_source": "evaluation/results/dataset_validation.json",
+    "limitations": "Convenience sample"
+  },
+  {
+    "metric_name": "splits",
+    "value": {
+      "reference": 43,
+      "test": 13,
+      "calibration": 13
+    },
+    "dataset_scope": "Public pilot",
+    "evaluation_method": "Manifest validation",
+    "sample_count": 69,
+    "evidence_source": "evaluation/results/dataset_validation.json",
+    "limitations": "Convenience sample"
+  },
+  {
+    "metric_name": "yamnet_dimensions",
+    "value": 1024,
+    "dataset_scope": "Reference audio",
+    "evaluation_method": "YAMNet inference",
+    "sample_count": 19,
+    "evidence_source": "evaluation/results/pilot_inference.json",
+    "limitations": "Embedding size only"
+  },
+  {
+    "metric_name": "encoder_dimensions",
+    "value": 128,
+    "dataset_scope": "16 training recordings",
+    "evaluation_method": "Masked Mel reconstruction",
+    "sample_count": 16,
+    "evidence_source": "evaluation/results/discovery_training.json",
+    "limitations": "Four validation recordings, no species supervision"
+  },
+  {
+    "metric_name": "visual_dimensions",
+    "value": 256,
+    "dataset_scope": "Pilot retrieval queries",
+    "evaluation_method": "Visual rank against references",
+    "sample_count": 3,
+    "evidence_source": "evaluation/results/discovery_visual.json",
+    "limitations": "Exploratory and very small"
+  },
+  {
+    "metric_name": "visual_recall_1",
+    "value": 0.6666666666666666,
+    "dataset_scope": "Pilot retrieval queries",
+    "evaluation_method": "Visual rank against references",
+    "sample_count": 3,
+    "evidence_source": "evaluation/results/discovery_visual.json",
+    "limitations": "Exploratory and very small"
+  },
+  {
+    "metric_name": "visual_recall_3",
+    "value": 1.0,
+    "dataset_scope": "Pilot retrieval queries",
+    "evaluation_method": "Visual rank against references",
+    "sample_count": 3,
+    "evidence_source": "evaluation/results/discovery_visual.json",
+    "limitations": "Exploratory and very small"
+  },
+  {
+    "metric_name": "previous_correct",
+    "value": 8,
+    "dataset_scope": "Labelled test subset",
+    "evaluation_method": "Four-way recognition, previous",
+    "sample_count": 12,
+    "evidence_source": "evaluation/results/discovery_recognition.json",
+    "limitations": "Previously inspected, one unlabelled exclusion. No acoustic species holdout."
+  },
+  {
+    "metric_name": "previous_by_class",
+    "value": {
+      "ambiguous": {
+        "correct": 1,
+        "n": 1
+      },
+      "environmental_noise": {
+        "correct": 1,
+        "n": 2
+      },
+      "known_species": {
+        "correct": 0,
+        "n": 3
+      },
+      "potentially_unfamiliar_biology": {
+        "correct": 6,
+        "n": 6
+      }
+    },
+    "dataset_scope": "Labelled test subset",
+    "evaluation_method": "Four-way recognition, previous",
+    "sample_count": 12,
+    "evidence_source": "evaluation/results/discovery_recognition.json",
+    "limitations": "Previously inspected, one unlabelled exclusion. No acoustic species holdout."
+  },
+  {
+    "metric_name": "predicted_correct",
+    "value": 6,
+    "dataset_scope": "Labelled test subset",
+    "evaluation_method": "Four-way recognition, predicted",
+    "sample_count": 12,
+    "evidence_source": "evaluation/results/discovery_recognition.json",
+    "limitations": "Previously inspected, one unlabelled exclusion. No acoustic species holdout."
+  },
+  {
+    "metric_name": "predicted_by_class",
+    "value": {
+      "ambiguous": {
+        "correct": 1,
+        "n": 1
+      },
+      "environmental_noise": {
+        "correct": 2,
+        "n": 2
+      },
+      "known_species": {
+        "correct": 1,
+        "n": 3
+      },
+      "potentially_unfamiliar_biology": {
+        "correct": 2,
+        "n": 6
+      }
+    },
+    "dataset_scope": "Labelled test subset",
+    "evaluation_method": "Four-way recognition, predicted",
+    "sample_count": 12,
+    "evidence_source": "evaluation/results/discovery_recognition.json",
+    "limitations": "Previously inspected, one unlabelled exclusion. No acoustic species holdout."
+  },
+  {
+    "metric_name": "unique_sites",
+    "value": 120,
+    "dataset_scope": "Organizer sites",
+    "evaluation_method": "Count after duplicate checks",
+    "sample_count": 120,
+    "evidence_source": "evaluation/results/ghost_data_quality.json",
+    "limitations": "Records can share sites"
+  },
+  {
+    "metric_name": "unique_species",
+    "value": 10,
+    "dataset_scope": "Organizer species",
+    "evaluation_method": "Count after duplicate checks",
+    "sample_count": 10,
+    "evidence_source": "evaluation/results/ghost_data_quality.json",
+    "limitations": "Records can share sites"
+  },
+  {
+    "metric_name": "unique_detector_outputs",
+    "value": 57600,
+    "dataset_scope": "Organizer detector_outputs",
+    "evaluation_method": "Count after duplicate checks",
+    "sample_count": 57600,
+    "evidence_source": "evaluation/results/ghost_data_quality.json",
+    "limitations": "Records can share sites"
+  },
+  {
+    "metric_name": "predictions",
+    "value": 4800,
+    "dataset_scope": "All site-species-wave rows",
+    "evaluation_method": "Count exported probabilities",
+    "sample_count": 4800,
+    "evidence_source": "evaluation/results/ghost_evaluation.json",
+    "limitations": "BLIND outcomes unavailable"
+  },
+  {
+    "metric_name": "blind_predictions",
+    "value": 2400,
+    "dataset_scope": "All site-species-wave rows",
+    "evaluation_method": "Count exported probabilities",
+    "sample_count": 4800,
+    "evidence_source": "evaluation/results/ghost_evaluation.json",
+    "limitations": "BLIND outcomes unavailable"
+  },
+  {
+    "metric_name": "accuracy",
+    "value": 0.866667,
+    "dataset_scope": "CAL, 60 sites",
+    "evaluation_method": "Site-grouped five-fold logistic out-of-fold scores vs detection rule on CAL",
+    "sample_count": 2400,
+    "evidence_source": "evaluation/results/ghost_evaluation.json",
+    "limitations": "Same CAL used to compare models"
+  },
+  {
+    "metric_name": "roc_auc",
+    "value": 0.941997,
+    "dataset_scope": "CAL, 60 sites",
+    "evaluation_method": "Site-grouped five-fold logistic out-of-fold scores vs detection rule on CAL",
+    "sample_count": 2400,
+    "evidence_source": "evaluation/results/ghost_evaluation.json",
+    "limitations": "Same CAL used to compare models"
+  },
+  {
+    "metric_name": "brier",
+    "value": 0.094854,
+    "dataset_scope": "CAL, 60 sites",
+    "evaluation_method": "Site-grouped five-fold logistic out-of-fold scores vs detection rule on CAL",
+    "sample_count": 2400,
+    "evidence_source": "evaluation/results/ghost_evaluation.json",
+    "limitations": "Same CAL used to compare models"
+  },
+  {
+    "metric_name": "naive_brier",
+    "value": 0.254999,
+    "dataset_scope": "CAL, 60 sites",
+    "evaluation_method": "Site-grouped five-fold logistic out-of-fold scores vs detection rule on CAL",
+    "sample_count": 2400,
+    "evidence_source": "evaluation/results/ghost_evaluation.json",
+    "limitations": "Same CAL used to compare models"
+  },
+  {
+    "metric_name": "loss_f1",
+    "value": 0.660633,
+    "dataset_scope": "CAL W0 to W3",
+    "evaluation_method": "Threshold 0.25 on grouped predictions",
+    "sample_count": 600,
+    "evidence_source": "evaluation/results/ghost_evaluation.json",
+    "limitations": "Threshold chosen on evaluated pairs"
+  },
+  {
+    "metric_name": "nested_loss_f1",
+    "value": 0.6571428571428571,
+    "dataset_scope": "CAL W0 to W3",
+    "evaluation_method": "Train-fold threshold selection",
+    "sample_count": 600,
+    "evidence_source": "evaluation/results/ghost_nested_validation.json",
+    "limitations": "Fixed family after model comparison"
+  },
+  {
+    "metric_name": "selected_sites",
+    "value": 20,
+    "dataset_scope": "BLIND candidates",
+    "evaluation_method": "MILP with regional floors",
+    "sample_count": 60,
+    "evidence_source": "evaluation/results/ghost_verification_plan.json",
+    "limitations": "Modeled utility only"
+  },
+  {
+    "metric_name": "cost",
+    "value": 30.0,
+    "dataset_scope": "BLIND candidates",
+    "evaluation_method": "MILP with regional floors",
+    "sample_count": 60,
+    "evidence_source": "evaluation/results/ghost_verification_plan.json",
+    "limitations": "Modeled utility only"
+  },
+  {
+    "metric_name": "regions",
+    "value": {
+      "CENTRAL": 6,
+      "NORTH": 9,
+      "SOUTH": 5
+    },
+    "dataset_scope": "BLIND candidates",
+    "evaluation_method": "MILP with regional floors",
+    "sample_count": 60,
+    "evidence_source": "evaluation/results/ghost_verification_plan.json",
+    "limitations": "Modeled utility only"
+  },
+  {
+    "metric_name": "rows",
+    "value": 1000,
+    "dataset_scope": "Team-supplied Adaption export",
+    "evaluation_method": "Schema, safety, split and method checks",
+    "sample_count": 1000,
+    "evidence_source": "evaluation/results/adaption_dataset_quality.json",
+    "limitations": "Synthetic scenarios"
+  },
+  {
+    "metric_name": "accepted",
+    "value": 626,
+    "dataset_scope": "Team-supplied Adaption export",
+    "evaluation_method": "Schema, safety, split and method checks",
+    "sample_count": 1000,
+    "evidence_source": "evaluation/results/adaption_dataset_quality.json",
+    "limitations": "Synthetic scenarios"
+  },
+  {
+    "metric_name": "rejected",
+    "value": 374,
+    "dataset_scope": "Team-supplied Adaption export",
+    "evaluation_method": "Schema, safety, split and method checks",
+    "sample_count": 1000,
+    "evidence_source": "evaluation/results/adaption_dataset_quality.json",
+    "limitations": "Synthetic scenarios"
+  },
+  {
+    "metric_name": "indexed",
+    "value": 626,
+    "dataset_scope": "Team-supplied Adaption export",
+    "evaluation_method": "Local import receipt",
+    "sample_count": 1000,
+    "evidence_source": "evaluation/results/adaption_integration_status.json",
+    "limitations": "Operator-confirmed origin"
+  },
+  {
+    "metric_name": "baseline_method",
+    "value": 0.71875,
+    "dataset_scope": "32 eligible of 34 independent prompts",
+    "evaluation_method": "Automated expected-method comparison",
+    "sample_count": 32,
+    "evidence_source": "evaluation/results/adaption_retrieval_evaluation.json",
+    "limitations": "No expert review or field outcomes"
+  },
+  {
+    "metric_name": "assisted_method",
+    "value": 0.84375,
+    "dataset_scope": "32 eligible of 34 independent prompts",
+    "evaluation_method": "Automated expected-method comparison",
+    "sample_count": 32,
+    "evidence_source": "evaluation/results/adaption_retrieval_evaluation.json",
+    "limitations": "No expert review or field outcomes"
+  },
+  {
+    "metric_name": "relevant_at_1",
+    "value": 0.25,
+    "dataset_scope": "32 eligible of 34 independent prompts",
+    "evaluation_method": "Automated expected-method comparison",
+    "sample_count": 32,
+    "evidence_source": "evaluation/results/adaption_retrieval_evaluation.json",
+    "limitations": "No expert review or field outcomes"
+  },
+  {
+    "metric_name": "relevant_at_3",
+    "value": 0.28125,
+    "dataset_scope": "32 eligible of 34 independent prompts",
+    "evaluation_method": "Automated expected-method comparison",
+    "sample_count": 32,
+    "evidence_source": "evaluation/results/adaption_retrieval_evaluation.json",
+    "limitations": "No expert review or field outcomes"
+  }
+]

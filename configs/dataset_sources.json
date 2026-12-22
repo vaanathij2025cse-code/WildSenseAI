@@ -1,0 +1,673 @@
+{
+  "seed": 42,
+  "split_seed": 2671,
+  "holdouts": [
+    "Equus quagga"
+  ],
+  "esc": [
+    {
+      "file": "2-32515-B-4.wav",
+      "category": "frog",
+      "fold": "2",
+      "source": "32515",
+      "attribution": "200703101950PacificChorusFrogsChorusAndTrainNR.flac (http://www.freesound.org/people/daveincamas/sounds/32515/) by daveincamas [CC-BY]",
+      "esc10": false
+    },
+    {
+      "file": "1-18755-A-4.wav",
+      "category": "frog",
+      "fold": "1",
+      "source": "18755",
+      "attribution": "frogs01.wav (http://www.freesound.org/people/WIM/sounds/18755/) by WIM [CC-BY]",
+      "esc10": false
+    },
+    {
+      "file": "5-187201-A-4.wav",
+      "category": "frog",
+      "fold": "5",
+      "source": "187201",
+      "attribution": "file0306_pond_frog_bird_3.wav (http://www.freesound.org/people/maphill/sounds/187201/) by maphill [CC0]",
+      "esc10": false
+    },
+    {
+      "file": "4-154793-A-4.wav",
+      "category": "frog",
+      "fold": "4",
+      "source": "154793",
+      "attribution": "Heavy Frogs (http://www.freesound.org/people/unfa/sounds/154793/) by unfa [CC-BY]",
+      "esc10": false
+    },
+    {
+      "file": "4-130584-A-4.wav",
+      "category": "frog",
+      "fold": "4",
+      "source": "130584",
+      "attribution": "Frogs Under Pier.wav (http://www.freesound.org/people/casemundy/sounds/130584/) by casemundy [CC-BY]",
+      "esc10": false
+    },
+    {
+      "file": "1-100038-A-14.wav",
+      "category": "chirping_birds",
+      "fold": "1",
+      "source": "100038",
+      "attribution": "saz_birds_hyena.wav (http://www.freesound.org/people/soundbytez/sounds/100038/) by soundbytez [CC-BY]",
+      "esc10": false
+    },
+    {
+      "file": "5-242490-A-14.wav",
+      "category": "chirping_birds",
+      "fold": "5",
+      "source": "242490",
+      "attribution": "voice of birds (http://www.freesound.org/people/moloch777/sounds/242490/) by moloch777 [CC-BY]",
+      "esc10": false
+    },
+    {
+      "file": "4-187769-A-14.wav",
+      "category": "chirping_birds",
+      "fold": "4",
+      "source": "187769",
+      "attribution": "binaural-birds-06-05-2013.flac (http://www.freesound.org/people/dwareing/sounds/187769/) by dwareing [CC0]",
+      "esc10": false
+    },
+    {
+      "file": "2-108760-A-14.wav",
+      "category": "chirping_birds",
+      "fold": "2",
+      "source": "108760",
+      "attribution": "birds_evening.wav (http://www.freesound.org/people/soundbytez/sounds/108760/) by soundbytez [CC-BY]",
+      "esc10": false
+    },
+    {
+      "file": "4-159609-B-14.wav",
+      "category": "chirping_birds",
+      "fold": "4",
+      "source": "159609",
+      "attribution": "Sylvia communis (slavka gray). (http://www.freesound.org/people/urupin/sounds/159609/) by urupin [CC-BY]",
+      "esc10": false
+    },
+    {
+      "file": "4-199261-A-0.wav",
+      "category": "dog",
+      "fold": "4",
+      "source": "199261",
+      "attribution": "A dog barking (close recording) (http://www.freesound.org/people/felix.blume/sounds/199261/) by felix.blume [CC0]",
+      "esc10": true
+    },
+    {
+      "file": "1-59513-A-0.wav",
+      "category": "dog",
+      "fold": "1",
+      "source": "59513",
+      "attribution": "Blaffende hond2.wav (http://www.freesound.org/people/zeshoog/sounds/59513/) by zeshoog [CC0]",
+      "esc10": true
+    },
+    {
+      "file": "1-100032-A-0.wav",
+      "category": "dog",
+      "fold": "1",
+      "source": "100032",
+      "attribution": "rose_bark.wav (http://www.freesound.org/people/nfrae/sounds/100032/) by nfrae [CC0]",
+      "esc10": true
+    },
+    {
+      "file": "4-192236-A-0.wav",
+      "category": "dog",
+      "fold": "4",
+      "source": "192236",
+      "attribution": "Miniature Dachshund Bark - Indoors.wav (http://www.freesound.org/people/Ligidium/sounds/192236/) by Ligidium [CC0]",
+      "esc10": true
+    },
+    {
+      "file": "2-118964-A-0.wav",
+      "category": "dog",
+      "fold": "2",
+      "source": "118964",
+      "attribution": "Dog Bark 4.wav (http://www.freesound.org/people/esperri/sounds/118964/) by esperri [CC0]",
+      "esc10": true
+    },
+    {
+      "file": "3-142005-A-10.wav",
+      "category": "rain",
+      "fold": "3",
+      "source": "142005",
+      "attribution": "Heavy rain - some people 1 (http://www.freesound.org/people/jop9798/sounds/142005/) by jop9798 [CC0]",
+      "esc10": true
+    },
+    {
+      "file": "3-143929-A-10.wav",
+      "category": "rain",
+      "fold": "3",
+      "source": "143929",
+      "attribution": "Driving in rain.wav (http://www.freesound.org/people/Polmantz/sounds/143929/) by Polmantz [CC0]",
+      "esc10": true
+    },
+    {
+      "file": "2-73260-A-10.wav",
+      "category": "rain",
+      "fold": "2",
+      "source": "73260",
+      "attribution": "Rain on car roof.wav (http://www.freesound.org/people/jakobhandersen/sounds/73260/) by jakobhandersen [CC0]",
+      "esc10": true
+    },
+    {
+      "file": "2-87781-A-10.wav",
+      "category": "rain",
+      "fold": "2",
+      "source": "87781",
+      "attribution": "rain.wav (http://www.freesound.org/people/sagetyrtle/sounds/87781/) by sagetyrtle [CC0]",
+      "esc10": true
+    },
+    {
+      "file": "4-166661-A-10.wav",
+      "category": "rain",
+      "fold": "4",
+      "source": "166661",
+      "attribution": "pheiland (http://www.freesound.org/people/pheiland/sounds/166661/) by pheiland [CC0]",
+      "esc10": true
+    },
+    {
+      "file": "5-179496-B-16.wav",
+      "category": "wind",
+      "fold": "5",
+      "source": "179496",
+      "attribution": "111224_04 wind.WAV (http://www.freesound.org/people/toiletrolltube/sounds/179496/) by toiletrolltube [CC0]",
+      "esc10": false
+    },
+    {
+      "file": "2-109371-C-16.wav",
+      "category": "wind",
+      "fold": "2",
+      "source": "109371",
+      "attribution": "20101121.wind.howl.furious.01.wav (http://www.freesound.org/people/dobroide/sounds/109371/) by dobroide [CC-BY]",
+      "esc10": false
+    },
+    {
+      "file": "4-163609-A-16.wav",
+      "category": "wind",
+      "fold": "4",
+      "source": "163609",
+      "attribution": "Wind, strong. through rocks 1.wav (http://www.freesound.org/people/Leandros.Ntounis/sounds/163609/) by Leandros.Ntounis [CC-BY]",
+      "esc10": false
+    },
+    {
+      "file": "5-217186-C-16.wav",
+      "category": "wind",
+      "fold": "5",
+      "source": "217186",
+      "attribution": "Wind at door howling 4.wav (http://www.freesound.org/people/Bosk1/sounds/217186/) by Bosk1 [CC-BY]",
+      "esc10": false
+    },
+    {
+      "file": "1-51036-A-16.wav",
+      "category": "wind",
+      "fold": "1",
+      "source": "51036",
+      "attribution": "20080322.wind.medium.wav (http://www.freesound.org/people/dobroide/sounds/51036/) by dobroide [CC-BY]",
+      "esc10": false
+    },
+    {
+      "file": "3-155642-B-11.wav",
+      "category": "sea_waves",
+      "fold": "3",
+      "source": "155642",
+      "attribution": "sea \\u200b\\u200bon the road, night, Rhodes (http://www.freesound.org/people/mario1298/sounds/155642/) by mario1298 [CC-BY]",
+      "esc10": true
+    },
+    {
+      "file": "4-204618-A-11.wav",
+      "category": "sea_waves",
+      "fold": "4",
+      "source": "204618",
+      "attribution": "8am.wav (http://www.freesound.org/people/jareilly/sounds/204618/) by jareilly [CC0]",
+      "esc10": true
+    },
+    {
+      "file": "2-133863-A-11.wav",
+      "category": "sea_waves",
+      "fold": "2",
+      "source": "133863",
+      "attribution": "EXT RED SEA.wav (http://www.freesound.org/people/vhlam/sounds/133863/) by vhlam [CC0]",
+      "esc10": true
+    },
+    {
+      "file": "5-208810-B-11.wav",
+      "category": "sea_waves",
+      "fold": "5",
+      "source": "208810",
+      "attribution": "sea waves atmo.wav (http://www.freesound.org/people/monotraum/sounds/208810/) by monotraum [CC0]",
+      "esc10": true
+    },
+    {
+      "file": "1-61252-A-11.wav",
+      "category": "sea_waves",
+      "fold": "1",
+      "source": "61252",
+      "attribution": "mediterranean_sea_porticcio.flac (http://www.freesound.org/people/Corsica_S/sounds/61252/) by Corsica_S [CC-BY]",
+      "esc10": true
+    }
+  ],
+  "commons": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Pavo%2Bcristatus.wav",
+      "name": "Indian peafowl",
+      "species": "Pavo cristatus",
+      "author": "Pamela Rasmussen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Asian_Koel.ogg",
+      "name": "Asian koel",
+      "species": "Eudynamys scolopaceus",
+      "author": "Philip Eapen",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "serengeti": [
+    {
+      "file": "S1/B05/B05_R3/S1_B05_R3_PICT0356.JPG",
+      "sequence": "SER_S1#B05#3#120",
+      "local_time": "2010-10-02 07:00:54",
+      "station": "B05",
+      "labels": "zebra",
+      "species": "Equus quagga",
+      "name": "plains zebra"
+    },
+    {
+      "file": "S1/F02/F02_R4/S1_F02_R4_PICT2081.JPG",
+      "sequence": "SER_S1#F02#4#695",
+      "local_time": "2010-11-03 13:56:16",
+      "station": "F02",
+      "labels": "zebra",
+      "species": "Equus quagga",
+      "name": "plains zebra"
+    },
+    {
+      "file": "S1/C07/C07_R2/S1_C07_R2_PICT2289.JPG",
+      "sequence": "SER_S1#C07#2#764",
+      "local_time": "2010-10-17 09:13:06",
+      "station": "C07",
+      "labels": "zebra",
+      "species": "Equus quagga",
+      "name": "plains zebra"
+    },
+    {
+      "file": "S1/C05/C05_R3/S1_C05_R3_PICT1832.JPG",
+      "sequence": "SER_S1#C05#3#612",
+      "local_time": "2010-09-29 08:05:10",
+      "station": "C05",
+      "labels": "zebra",
+      "species": "Equus quagga",
+      "name": "plains zebra"
+    },
+    {
+      "file": "S1/F05/F05_R2/S1_F05_R2_PICT2434.JPG",
+      "sequence": "SER_S1#F05#2#812",
+      "local_time": "2010-10-13 10:42:30",
+      "station": "F05",
+      "labels": "zebra",
+      "species": "Equus quagga",
+      "name": "plains zebra"
+    },
+    {
+      "file": "S1/C06/C06_R4/S1_C06_R4_PICT0188.JPG",
+      "sequence": "SER_S1#C06#4#64",
+      "local_time": "2010-10-23 00:12:46",
+      "station": "C06",
+      "labels": "zebra",
+      "species": "Equus quagga",
+      "name": "plains zebra"
+    },
+    {
+      "file": "S1/E02/E02_R3/S1_E02_R3_PICT0029.JPG",
+      "sequence": "SER_S1#E02#3#11",
+      "local_time": "2010-08-14 10:14:28",
+      "station": "E02",
+      "labels": "impala",
+      "species": "Aepyceros melampus",
+      "name": "impala"
+    },
+    {
+      "file": "S1/D06/D06_R2/S1_D06_R2_PICT0311.JPG",
+      "sequence": "SER_S1#D06#2#105",
+      "local_time": "2010-08-09 11:10:56",
+      "station": "D06",
+      "labels": "impala",
+      "species": "Aepyceros melampus",
+      "name": "impala"
+    },
+    {
+      "file": "S1/F04/F04_R1/S1_F04_R1_PICT0240.JPG",
+      "sequence": "SER_S1#F04#1#240",
+      "local_time": "2010-08-06 09:13:24",
+      "station": "F04",
+      "labels": "impala",
+      "species": "Aepyceros melampus",
+      "name": "impala"
+    },
+    {
+      "file": "S1/D04/D04_R2/S1_D04_R2_PICT0086.JPG",
+      "sequence": "SER_S1#D04#2#30",
+      "local_time": "2010-08-01 13:11:58",
+      "station": "D04",
+      "labels": "impala",
+      "species": "Aepyceros melampus",
+      "name": "impala"
+    },
+    {
+      "file": "S1/E01/E01_R1/S1_E01_R1_PICT3139.JPG",
+      "sequence": "SER_S1#E01#1#1047",
+      "local_time": "2010-09-03 13:28:18",
+      "station": "E01",
+      "labels": "impala",
+      "species": "Aepyceros melampus",
+      "name": "impala"
+    },
+    {
+      "file": "S1/E03/E03_R6/S1_E03_R6_PICT0587.JPG",
+      "sequence": "SER_S1#E03#6#197",
+      "local_time": "2010-10-30 20:36:58",
+      "station": "E03",
+      "labels": "impala",
+      "species": "Aepyceros melampus",
+      "name": "impala"
+    },
+    {
+      "file": "S1/D02/D02_R1/S1_D02_R1_PICT1391.JPG",
+      "sequence": "SER_S1#D02#1#463",
+      "local_time": "2010-10-01 05:20:00",
+      "station": "D02",
+      "labels": "buffalo",
+      "species": "Syncerus caffer",
+      "name": "cape buffalo"
+    },
+    {
+      "file": "S1/F02/F02_R3/S1_F02_R3_PICT0472.JPG",
+      "sequence": "SER_S1#F02#3#158",
+      "local_time": "2010-08-27 08:07:06",
+      "station": "F02",
+      "labels": "buffalo",
+      "species": "Syncerus caffer",
+      "name": "cape buffalo"
+    },
+    {
+      "file": "S1/D03/D03_R7/S1_D03_R7_PICT0295.JPG",
+      "sequence": "SER_S1#D03#7#99",
+      "local_time": "2010-09-03 03:20:50",
+      "station": "D03",
+      "labels": "buffalo",
+      "species": "Syncerus caffer",
+      "name": "cape buffalo"
+    },
+    {
+      "file": "S1/E05/E05_R4/S1_E05_R4_PICT0593.JPG",
+      "sequence": "SER_S1#E05#4#199",
+      "local_time": "2010-08-31 07:40:42",
+      "station": "E05",
+      "labels": "buffalo",
+      "species": "Syncerus caffer",
+      "name": "cape buffalo"
+    },
+    {
+      "file": "S1/E13/E13_R1/S1_E13_R1_PICT0140.JPG",
+      "sequence": "SER_S1#E13#1#48",
+      "local_time": "2010-09-22 10:39:12",
+      "station": "E13",
+      "labels": "buffalo",
+      "species": "Syncerus caffer",
+      "name": "cape buffalo"
+    },
+    {
+      "file": "S1/E02/E02_R5/S1_E02_R5_PICT0292.JPG",
+      "sequence": "SER_S1#E02#5#99",
+      "local_time": "2010-11-01 08:35:00",
+      "station": "E02",
+      "labels": "buffalo",
+      "species": "Syncerus caffer",
+      "name": "cape buffalo"
+    },
+    {
+      "file": "S1/E02/E02_R4/S1_E02_R4_PICT0053.JPG",
+      "sequence": "SER_S1#E02#4#19",
+      "local_time": "2010-09-03 16:04:34",
+      "station": "E02",
+      "labels": "giraffe",
+      "species": "Giraffa camelopardalis",
+      "name": "giraffe"
+    },
+    {
+      "file": "S1/E04/E04_R1/S1_E04_R1_PICT0003.JPG",
+      "sequence": "SER_S1#E04#1#3",
+      "local_time": "2010-07-21 06:28:32",
+      "station": "E04",
+      "labels": "giraffe",
+      "species": "Giraffa camelopardalis",
+      "name": "giraffe"
+    },
+    {
+      "file": "S1/B05/B05_R3/S1_B05_R3_PICT0011.JPG",
+      "sequence": "SER_S1#B05#3#5",
+      "local_time": "2010-08-27 04:53:54",
+      "station": "B05",
+      "labels": "giraffe",
+      "species": "Giraffa camelopardalis",
+      "name": "giraffe"
+    },
+    {
+      "file": "S1/D04/D04_R4/S1_D04_R4_PICT0120.JPG",
+      "sequence": "SER_S1#D04#4#6",
+      "local_time": "2010-08-08 12:35:04",
+      "station": "D04",
+      "labels": "giraffe",
+      "species": "Giraffa camelopardalis",
+      "name": "giraffe"
+    },
+    {
+      "file": "S1/D05/D05_R2/S1_D05_R2_PICT0008.JPG",
+      "sequence": "SER_S1#D05#2#4",
+      "local_time": "2010-07-30 16:22:36",
+      "station": "D05",
+      "labels": "giraffe",
+      "species": "Giraffa camelopardalis",
+      "name": "giraffe"
+    },
+    {
+      "file": "S1/F03/F03_R1/S1_F03_R1_PICT0167.JPG",
+      "sequence": "SER_S1#F03#1#167",
+      "local_time": "2010-07-24 17:43:22",
+      "station": "F03",
+      "labels": "giraffe",
+      "species": "Giraffa camelopardalis",
+      "name": "giraffe"
+    },
+    {
+      "file": "S1/F05/F05_R2/S1_F05_R2_PICT0232.JPG",
+      "sequence": "SER_S1#F05#2#78",
+      "local_time": "2010-09-08 14:58:38",
+      "station": "F05",
+      "labels": "gazellethomsons,giraffe",
+      "species": null,
+      "name": null
+    },
+    {
+      "file": "S1/F02/F02_R3/S1_F02_R3_PICT0559.JPG",
+      "sequence": "SER_S1#F02#3#187",
+      "local_time": "2010-08-27 12:33:26",
+      "station": "F02",
+      "labels": "buffalo,gazellethomsons",
+      "species": null,
+      "name": null
+    },
+    {
+      "file": "S1/F04/F04_R2/S1_F04_R2_PICT0156.JPG",
+      "sequence": "SER_S1#F04#2#54",
+      "local_time": "2010-08-11 13:06:04",
+      "station": "F04",
+      "labels": "giraffe,impala",
+      "species": null,
+      "name": null
+    },
+    {
+      "file": "S1/E06/E06_R1/S1_E06_R1_PICT0031.JPG",
+      "sequence": "SER_S1#E06#1#31",
+      "local_time": "2010-08-06 17:10:22",
+      "station": "E06",
+      "labels": "elephant,gazellethomsons",
+      "species": null,
+      "name": null
+    }
+  ],
+  "gbif": [
+    {
+      "key": 6130061956,
+      "species": "Dicrurus macrocercus",
+      "datasetKey": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+      "eventDate": "2026-01-13T12:23:09",
+      "countryCode": "IN",
+      "stateProvince": "Kerala",
+      "basisOfRecord": "HUMAN_OBSERVATION",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/legalcode"
+    },
+    {
+      "key": 6130757952,
+      "species": "Pavo cristatus",
+      "datasetKey": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+      "eventDate": "2026-01-25T10:07:54",
+      "countryCode": "IN",
+      "stateProvince": "Kerala",
+      "basisOfRecord": "HUMAN_OBSERVATION",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/legalcode"
+    },
+    {
+      "key": 6131040822,
+      "species": "Dicrurus macrocercus",
+      "datasetKey": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+      "eventDate": "2026-01-13T13:50:35",
+      "countryCode": "IN",
+      "stateProvince": "Kerala",
+      "basisOfRecord": "HUMAN_OBSERVATION",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/legalcode"
+    },
+    {
+      "key": 6131125531,
+      "species": "Oriolus xanthornus",
+      "datasetKey": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+      "eventDate": "2026-01-22T17:14:13",
+      "countryCode": "IN",
+      "stateProvince": "Kerala",
+      "basisOfRecord": "HUMAN_OBSERVATION",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/legalcode"
+    },
+    {
+      "key": 6133436406,
+      "species": "Anhinga melanogaster",
+      "datasetKey": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+      "eventDate": "2026-01-31T09:29:22",
+      "countryCode": "IN",
+      "stateProvince": "Kerala",
+      "basisOfRecord": "HUMAN_OBSERVATION",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/legalcode"
+    },
+    {
+      "key": 6919061335,
+      "species": "Anhinga melanogaster",
+      "datasetKey": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+      "eventDate": "2026-01-08T17:07:11",
+      "countryCode": "IN",
+      "stateProvince": "Kerala",
+      "basisOfRecord": "HUMAN_OBSERVATION",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/legalcode"
+    },
+    {
+      "key": 6919334538,
+      "species": "Oriolus xanthornus",
+      "datasetKey": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+      "eventDate": "2026-01-16T11:23",
+      "countryCode": "IN",
+      "stateProvince": "Kerala",
+      "basisOfRecord": "HUMAN_OBSERVATION",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/legalcode"
+    },
+    {
+      "key": 6147317701,
+      "species": "Ocyceros griseus",
+      "datasetKey": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+      "eventDate": "2026-02-05T17:13:53",
+      "countryCode": "IN",
+      "stateProvince": "Kerala",
+      "basisOfRecord": "HUMAN_OBSERVATION",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/legalcode"
+    },
+    {
+      "key": 6147567285,
+      "species": "Ocyceros griseus",
+      "datasetKey": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+      "eventDate": "2026-02-05T17:13:45",
+      "countryCode": "IN",
+      "stateProvince": "Kerala",
+      "basisOfRecord": "HUMAN_OBSERVATION",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/legalcode"
+    }
+  ],
+  "sha256": {
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/2-32515-B-4.wav": "076124f0a17498055ab1fa51af998dd8e24a96e791e32da1224c69bfab030e95",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-18755-A-4.wav": "7fc23f0179e6ab9f9cd851e49c305e773ab5bbc944490b6b67eed30346635598",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/5-187201-A-4.wav": "485754fb5c7c48355d6d9cbccef00c8d501b42dd9ed658c6cebe634115a45fde",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/4-154793-A-4.wav": "70848cc5cfe7f2c5f3ef1266f47901c50463a4887ff6ffa8910cba9b22c89d4f",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/4-130584-A-4.wav": "e532de799975d8f91e61e7cd5f0bf22138ccd49b43f6973f0d17ac3c1c207a4c",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-100038-A-14.wav": "2faa39d8e59e8f292dfbdbe72bd8a00294f9535714b3c19b39904c2c17e14675",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/5-242490-A-14.wav": "101ad1a679e4de3a874bc9402d535cfdf56fa79152fac06d2913a98616eb217b",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/4-187769-A-14.wav": "03884ce6ca8ef10ced57c11be0066dc190a6349ab403c213b4c7276a254c461a",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/2-108760-A-14.wav": "c8b166433114f83cb401192a7f485e501698c9ebc091bf8c4c21a17b9b3040fc",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/4-159609-B-14.wav": "0f00302ed01916e1a1c0ed885aae5c96fc4dac3a65cc31a920b3292de016e13f",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/4-199261-A-0.wav": "527a52b5cd50b5171b45ea0dd3c5efe5d11fb75a0c29cdd777c6f17255ac8262",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-59513-A-0.wav": "b573fcbb4d3a8a05a857dc1ffdb09c687253ff3a03baa326460e291ce4cbfee7",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-100032-A-0.wav": "f40a849a2375c8c63312a73dd2dd6c74007301fcc21b4be2ece29a642831e3d8",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/4-192236-A-0.wav": "cea20645e18a4ad56ad53905a6185e891b53f65989e4208f3014aba838096f08",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/2-118964-A-0.wav": "c684bc7d6ff7d8b9dbb7b033760319c4b4aac2ec0ae221df9ba684790a502d87",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/3-142005-A-10.wav": "784441f1c74be9dc64ec77aa9628df5b4557711b5f1435286dff9ea9317f02e0",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/3-143929-A-10.wav": "5510934acbb493aee8e975d5b1c1b34b1a39ef0b870e6091778909995fef9004",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/2-73260-A-10.wav": "206b445eaf57f739c09185695e82bc0c3e7b9f68215ad9f7cb4374f7648e9acc",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/2-87781-A-10.wav": "81fe7ce5da401a69a542439a5c8277864468a0bf09bf1378b0accac15c033638",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/4-166661-A-10.wav": "a958fd56bfff6c34c896c8ca4e5f69705b47a446edcb57060c492f65007d277d",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/5-179496-B-16.wav": "7113369bc05fc966b3ddd86cf3d969ee6697400123282022515c8f9da8d23c2f",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/2-109371-C-16.wav": "0f4cdd69ef229b244563c681b4b3fde04840941c9304dea0946b919c060752ef",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/4-163609-A-16.wav": "c2d27e6f92ed5a3e0175d30c0fc9f45cbd746c5a1ff4b4e4b0c2828f0a6e7d53",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/5-217186-C-16.wav": "f1557bde7e98c6e4f433a4236e1bbb9a2d9486d4875783b137d904d50f9f6097",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-51036-A-16.wav": "77aee0377d909fb77cd085ef1a1828c8aec3da8306e8ca7cf8c17f5c77ae3111",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/3-155642-B-11.wav": "76de2c046bd684e4788f852b5c3bc56df90b97660627b197619d156eccd3f306",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/4-204618-A-11.wav": "5df6ab900126bb95c8ea660cb15a668d3325f1770a081dfbe28e3bd37adf2dc0",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/2-133863-A-11.wav": "a5dc90f79b7bfbe1b1b8279d5f5542be82af3fa32502ba57518d1302e9e38a9f",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/5-208810-B-11.wav": "1c0139a66c9d36e7f6ff0bf8b8d13a03600bd224092c72050b95c89d0ac28c09",
+    "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-61252-A-11.wav": "fb76a05332ed37fa76ef09b878d28831d5c433554d317893a9911384bd84082b",
+    "https://upload.wikimedia.org/wikipedia/commons/a/a7/Pavo%2Bcristatus.wav": "c333500185da8ad0326da892e66add8766cc5230758fabd543919cbf3f3e0950",
+    "https://upload.wikimedia.org/wikipedia/commons/e/e6/Asian_Koel.ogg": "e88e306b778d3cb688aab0630e4e738e36dba6d80399a7632df78ac4967d85f7",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/B05/B05_R3/S1_B05_R3_PICT0356.JPG": "81a8d513adb0ece76afd4ec8edf71a9e79f0e2f596617e0b3f88dbf5f7cae03c",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/F02/F02_R4/S1_F02_R4_PICT2081.JPG": "75f9e6adf0c22bd6740b12fbfca73f728875c9c87ac921335f911f952948989e",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/C07/C07_R2/S1_C07_R2_PICT2289.JPG": "b81d9d1c21ed61b302aea6669e3997752fc04525d9f271b282a3c3dca3abe155",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/C05/C05_R3/S1_C05_R3_PICT1832.JPG": "c480ba25daadbcc9974316c46cf2e45fb87b2eec545080d1d5f19d51c44b361b",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/F05/F05_R2/S1_F05_R2_PICT2434.JPG": "a22fed870dbc7dc5eb174286ec553334e68fe73531e490f11742ffc4a85dab61",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/C06/C06_R4/S1_C06_R4_PICT0188.JPG": "0220bec4371475c6626e3f22d66b9b476531c3da9b918881c5002a9ba12fba03",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/E02/E02_R3/S1_E02_R3_PICT0029.JPG": "14e9944278198a7a4abbab93a5f8955b3ebe023ffd1aa70c4fa7e0e38f4a251c",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/D06/D06_R2/S1_D06_R2_PICT0311.JPG": "6ca2b48fc41129d4717d3bb2912f6b932243c98c078fdea8d2e809a260a14d76",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/F04/F04_R1/S1_F04_R1_PICT0240.JPG": "c97ad5d3df39cc2c60ac5bed87fd7e8b9762ec444c5d3828fe7e10f0364ca914",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/D04/D04_R2/S1_D04_R2_PICT0086.JPG": "7f616d5ff2e72b9b7f0bc6835109ae8c04829320e0c0e5ba89b99099c8a75a4c",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/E01/E01_R1/S1_E01_R1_PICT3139.JPG": "037773e17475c88a619120484aa3b2f520352ffbcac82a7991686df5b4f6ca8e",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/E03/E03_R6/S1_E03_R6_PICT0587.JPG": "6ffe08b67ca640ddbd0270cafb674f2f91d0bb2879a10f6d3bdae7b33e5b170d",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/D02/D02_R1/S1_D02_R1_PICT1391.JPG": "48a201bbb5d13886353ffcc18c78d21450f10ba6cb591601982ef44e009d74c2",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/F02/F02_R3/S1_F02_R3_PICT0472.JPG": "aead22defe632fb4cf547fef57d4063aee2d610ee5be086b3d46876103577a73",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/D03/D03_R7/S1_D03_R7_PICT0295.JPG": "ce38eda24c1b7160d125e0c4c1ab0cb8ac642d813a41e460ec4e7d3a94c855b8",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/E05/E05_R4/S1_E05_R4_PICT0593.JPG": "3a95df345adceb90e3717d5617c32266b7d2389fec20b28e83ddf04668a9469c",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/E13/E13_R1/S1_E13_R1_PICT0140.JPG": "7d8a6975151f5d1cebaf86ff81c822289641489f7af08234d164e157bb28c924",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/E02/E02_R5/S1_E02_R5_PICT0292.JPG": "1dbc42e36d0a74a2de70dfe7fd3df535dedf30d04742a2ff0f9e7ce835ad963e",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/E02/E02_R4/S1_E02_R4_PICT0053.JPG": "8b57c78128538e9b230dea30c9df35e7495b95f37529ccf72ded7ec985bb9299",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/E04/E04_R1/S1_E04_R1_PICT0003.JPG": "4d69b1acecb5894e003132f2f92ab6b7e1673bdefd619a9304186620aac6e23b",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/B05/B05_R3/S1_B05_R3_PICT0011.JPG": "378d8af3c3fa18d5cf33b1b96d6acc863222fba1eb687bc0cc69bfeb5ee970bc",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/D04/D04_R4/S1_D04_R4_PICT0120.JPG": "6ed1855e53e404f21b1e473a491e10d2b14d923ec41913574988c353d7837f5b",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/D05/D05_R2/S1_D05_R2_PICT0008.JPG": "cdf3b2c4d26f76aa22eb7c42a0dfbedb897994c6ad2adc82a18100ff66aabfa3",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/F03/F03_R1/S1_F03_R1_PICT0167.JPG": "99021a5ec5b94a1870524f732e82afdcc793b799786799501e67a9abae605ca0",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/F05/F05_R2/S1_F05_R2_PICT0232.JPG": "43a08d32d25d792f46f6934a4f85b0d7d47d8a43f16f442a575a8ff7417addb1",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/F02/F02_R3/S1_F02_R3_PICT0559.JPG": "a734f6d2ad1688c64fcbadb362d011afcbe62ce0c7c470190263fc2dd69c7a80",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/F04/F04_R2/S1_F04_R2_PICT0156.JPG": "006bb7852e16a7dd44e6c4ac5d6b4fe4d064f6b99255c69703e1ecdfbaeca5a3",
+    "https://lilawildlife.blob.core.windows.net/lila-wildlife/snapshotserengeti-unzipped/S1/E06/E06_R1/S1_E06_R1_PICT0031.JPG": "b42a333d22badd5611ecb67d83d7db5e226b679e5c1d17c708e9aafbc387cb94"
+  }
+}

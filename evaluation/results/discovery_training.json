@@ -1,0 +1,84 @@
+{
+  "training_recordings": 16,
+  "validation_recordings": 4,
+  "training_patches": 255,
+  "validation_patches": 62,
+  "seed": 602,
+  "epochs": 12,
+  "cpu_seconds": 2.8073660000081873,
+  "dimensions": 128,
+  "mse": [
+    {
+      "train": 0.039257465982261826,
+      "validation": 0.014861187897622585
+    },
+    {
+      "train": 0.030485536092344452,
+      "validation": 0.014276210218667984
+    },
+    {
+      "train": 0.020883042146177852,
+      "validation": 0.01371917687356472
+    },
+    {
+      "train": 0.015665655933758793,
+      "validation": 0.006925390101969242
+    },
+    {
+      "train": 0.012379305579644792,
+      "validation": 0.008357254788279533
+    },
+    {
+      "train": 0.010514277460820535,
+      "validation": 0.0063215140253305435
+    },
+    {
+      "train": 0.0089296771432547,
+      "validation": 0.005418958142399788
+    },
+    {
+      "train": 0.007930154977914165,
+      "validation": 0.004892782773822546
+    },
+    {
+      "train": 0.007165451462873641,
+      "validation": 0.004922921769320965
+    },
+    {
+      "train": 0.006677650424706585,
+      "validation": 0.004573720507323742
+    },
+    {
+      "train": 0.0058887801571365665,
+      "validation": 0.004195486195385456
+    },
+    {
+      "train": 0.005464006806997692,
+      "validation": 0.003828840795904398
+    }
+  ],
+  "training_ids": [
+    "fb01aebace1cbadf6caef92f89b44e2fec2f5d1a927ecb73eabe92670bc46e3f",
+    "9283e5519339c7eb447b598466fdf80afae8e8a751c4f4b536886de9c5111628",
+    "941f41dbaa7fe50614936199be5299b2ec9e5f07427a225d2226d3e01cff56c8",
+    "72a2680e759624f7b5de513f4462604e5a341651ec34d8ccce3b4287c52b3aff",
+    "47ac73ec71c567d0c60cc4be8514e4deb88f01576b3785d7ae0d228d85596e87",
+    "dafa46062dc74bc04c78d34efbd8e363cfc5e4ba6353425bd7de8fac69a3c23f",
+    "cf313a1a8dea55e43518396c1b249e028df7824f42ff69d6d2092d8ff899820d",
+    "ad822b6c75634acfbfabfc3033a4ef20861eccd1814c48023e281aae67a3191d",
+    "c0410a1413ef0b5e475cb67d7af3c7b9587ac8c3bcce2509ac7a257ddf159a63",
+    "2f4ec52fd795b24bf1f8cfe1cb802a25cc6d5d85e544893070c43b8561bd7ff2",
+    "e9530551a0d81e479cca6e9e9c96b8a80249a5c1db42aae0bfe2eb3b4597e5d0",
+    "56584ed2a0b535888dec290bfef7a72ea1376de99c26c2a70bde373ac6d6c53e",
+    "de1db2b74a9f41730e3aad187458109582864635794ccf271f23493494bd923a",
+    "1fecf44e87b75873b18e712825e08c82a4a6037bbfd573f5d24c7116e448f093",
+    "90c6f7932f804d6a9d30a9580d75f92fd98623e180862cd9f71998457b764b93",
+    "081fabef8539f4f5e343e6b63d54bfac76a39ef5096faff2d1ddd54150eaa6a1"
+  ],
+  "validation_ids": [
+    "17947b540724322c7b5779bc59634a68400a390d3d4000478ed447dc49d6f343",
+    "69c853b6286406bad9d676112b3671de205e96ea6af879c874122f6a07f40ffc",
+    "28ce5801d115a14157680382f01fdd771e28b5c33d082a673bf8f0b6ad426424",
+    "5a9a71f89df5fa2c455a48f3b6bfbbdeb54bffc83f92247ccc8023c73baede53"
+  ]
+}

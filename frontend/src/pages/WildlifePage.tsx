@@ -1,3 +1,4 @@
+import { ResearchPanel } from "../components/ResearchPanel";
 import React, { useState } from "react";
 import { Binoculars, Columns2, HelpCircle, Play } from "lucide-react";
 import { appConfig } from "../config/appConfig";
@@ -14,6 +15,7 @@ import {
   TaxonomicRankBadge,
 } from "../components/ui";
 
+import { DiscoveryLab } from "../components/DiscoveryLab";
 export function WildlifePage() {
   const { pushToast } = useToast();
   const [file, setFile] = useState<File | null>(null);
@@ -74,6 +76,7 @@ export function WildlifePage() {
 
   return (
     <div className="space-y-6">
+      <DiscoveryLab kind="image" />
       <Card>
         <SectionHeader
           title="SpeciesNet v4 + MegaDetector v5a Wildlife Discovery"
@@ -176,6 +179,10 @@ export function WildlifePage() {
 
       {wildlifeRes && (
         <div className="space-y-6">
+          <ResearchPanel payload={{ analysis: {
+            source: wildlifeRes.source, vision_detections: wildlifeRes.detections,
+            wildlife_detections: wildlifeRes.wildlife_detections,
+          } }} />
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             {origUrl && (
               <Card>

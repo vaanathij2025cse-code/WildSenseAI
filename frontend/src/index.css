@@ -33,3 +33,29 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #355044;
 }
+
+.panel-inset { padding:1rem; border:1px solid #315043; background:#11251d; border-radius:.8rem; min-width:0; overflow-wrap:anywhere; }
+.panel-inset p { color:#c2d6ce; margin-top:.25rem; }
+.action { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; padding:.55rem .8rem; border:1px solid #426556; border-radius:.55rem; font-size:.8rem; font-weight:600; color:#a7f3d0; background:#19372d; transition:background .15s; }
+.action:hover { background:#25493a; }
+.action.primary { background:#aae9cb; color:#10342a; }
+.action.primary:hover { background:#dcfce7; }
+:focus-visible { outline:2px solid #7de4be; outline-offset:3px; }
+button:not(:disabled), summary { cursor:pointer; }
+button:disabled { opacity:.6; }
+main, main section, main article, main .grid>* { min-width:0; }
+main { overflow-wrap:anywhere; }
+@media(max-width:640px){
+  header h1 {max-width:37vw;}
+  header span {font-size:10px;}
+  main select, main input {max-width:100%;}
+  main .text-slate-500 {color:#9caebb;}
+}
+@media print {
+  @page {margin:16mm}
+  body, body * { color:#102b23!important; background:white!important; box-shadow:none!important; }
+  aside,header,nav,button,audio,video,canvas,.field-report img {display:none!important}
+  body:has(.field-report) #root *:not(:has(.field-report)):not(.field-report):not(.field-report *) {display:none!important}
+  .field-report {break-inside:avoid; margin-bottom:1cm}
+  .field-report:before {content:"WildSense AI / Observation report";font-size:18pt;font-weight:bold}
+}

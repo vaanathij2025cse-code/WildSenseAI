@@ -1,3 +1,5 @@
+import { ResearchPanel } from "../components/ResearchPanel";
+import { DiscoveryLab } from "../components/DiscoveryLab";
 import React, { useState } from "react";
 import { AudioLines, Play, Search } from "lucide-react";
 import {
@@ -137,6 +139,7 @@ export function AcousticPage() {
 
   return (
     <div className="space-y-6">
+      <DiscoveryLab kind="audio" />
       <Card>
         <SectionHeader
           title="Acoustic Intelligence Laboratory"
@@ -273,6 +276,10 @@ export function AcousticPage() {
 
       {audioRes && (
         <div className="space-y-6">
+          {!loading && <ResearchPanel payload={{ analysis: {
+            source: audioRes.source, audio_predictions: audioRes.predictions,
+            audio_summary_features: audioRes.summary_features, birdnet_predictions: birdnetPreds,
+          } }} />}
           <Card>
             <SectionHeader
               title="Acoustic Signal Features & Mel Energy Profile"

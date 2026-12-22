@@ -1,5 +1,7 @@
 import { AnalysisMode, appConfig } from "../config/appConfig";
 import type {
+  AdaptionEvaluationResponse,
+  AdaptionStatusResponse,
   AcousticModelStatus,
   AlertRecord,
   AnalyticsStatus,
@@ -10,17 +12,42 @@ import type {
   BirdNetModelStatus,
   ClusterResult,
   DashboardSummaryResponse,
+  DatasetPage,
+  DatasetQuality,
+  DatasetSummary,
   DecisionRule,
   DetectionEvent,
+  DiscoveryAnalysisResponse,
+  DiscoveryStatusResponse,
   EmbeddingRecord,
   FusionResponse,
+  GhostBaselineResponse,
+  GhostDataQualityResponse,
+  GhostEvaluationResponse,
+  GhostFeaturesPageResponse,
+  GhostLocalLossRecord,
+  GhostModelComparisonResponse,
+  GhostOverviewResponse,
+  GhostPredictionRecord,
+  GhostSamplingBiasResponse,
+  GhostSpeciesListResponse,
+  GhostStatusResponse,
+  GhostUncertaintyRecord,
+  GhostVerificationPlanResponse,
   HealthResponse,
   ImageAnalysisResponse,
   ObservationContext,
   PaginatedAlertsResponse,
   PaginatedObservationsResponse,
   PersistentObservation,
+  ReferenceBuildResponse,
+  ResearchStatusResponse,
+  ResearchAdvice,
+  ResearchMatch,
+  ResearchQuality,
+  ResearchRequest,
   SampleMediaItem,
+  ScientificExplanationResponse,
   SimilarityResult,
   VideoAnalysisResponse,
   WildlifeAnalysisResponse,
@@ -144,6 +171,18 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 }
 
 export const apiClient = {
+  datasetSummary: () => request<DatasetSummary>("/api/v1/datasets/summary"),
+  datasetQuality: () => request<DatasetQuality>("/api/v1/datasets/quality"),
+  datasetSamples: (offset: number, limit: number, issues: boolean) =>
+    request<DatasetPage>(`/api/v1/datasets/samples?offset=${offset}&limit=${limit}&issues_only=${issues}`),
+  importDataset: (manifest_path: string, replace_revision: number) =>
+    request<DatasetSummary>("/api/v1/datasets/import", {
+      method: "POST", body: JSON.stringify({ manifest_path, replace_revision }),
+    }),
+  validateDataset: () => request<DatasetQuality>("/api/v1/datasets/validate", { method: "POST" }),
+  prepareDatasetSplits: () => request<DatasetSummary>("/api/v1/datasets/prepare-splits", {
+    method: "POST", body: "{}",
+  }),
   // Health & Model Status
   fetchHealth: (signal?: AbortSignal) => request<HealthResponse>("/api/health", { signal }),
   fetchAudioStatus: (analysisMode?: string, signal?: AbortSignal) =>
@@ -548,6 +587,164 @@ export const apiClient = {
       body: JSON.stringify(payload),
       signal,
     }),
+
+  // BioNovel Open-Set Discovery (Phase 3)
+  fetchDiscoveryStatus: (signal?: AbortSignal) =>
+    request<DiscoveryStatusResponse>("/api/v1/discovery/status", { signal }),
+  buildDiscoveryReference: (rebuild = true, signal?: AbortSignal) =>
+    request<ReferenceBuildResponse>("/api/v1/discovery/reference/build", {
+      method: "POST",
+      body: JSON.stringify({ rebuild }),
+      signal,
+    }),
+  analyzeDiscovery: (payload: Record<string, unknown>, signal?: AbortSignal) =>
+    request<DiscoveryAnalysisResponse>("/api/v1/discovery/analyze", {
+      method: "POST",
+      body: JSON.stringify(payload),
+      signal,
+    }),
+
+  // Scientific Investigation Copilot & Adaption Research Lab (Phase 4)
+  researchQuality: () => request<ResearchQuality>("/api/v1/research/dataset-summary"),
+  researchSearch: (q: string, category: string, signal?: AbortSignal) => {
+    const params = new URLSearchParams({ q });
+    if (category) params.set("category", category);
+    return request<ResearchMatch[]>(`/api/v1/research/search?${params}`, { signal });
+  },
+  recommend: (payload: ResearchRequest, signal?: AbortSignal) =>
+    request<ResearchAdvice>("/api/v1/research/recommend", {
+      method: "POST", body: JSON.stringify(payload), signal,
+    }),
+  fetchResearchStatus: (signal?: AbortSignal) =>
+    request<ResearchStatusResponse>("/api/v1/research/status", { signal }),
+  fetchAdaptionStatus: (signal?: AbortSignal) =>
+    request<AdaptionStatusResponse>("/api/v1/research/adaption/status", { signal }),
+  fetchResearchEvaluation: (signal?: AbortSignal) =>
+    request<AdaptionEvaluationResponse>("/api/v1/research/evaluation", { signal }),
+  explainDiscovery: (
+    discoveryResult: DiscoveryAnalysisResponse,
+    topKExamples = 3,
+    signal?: AbortSignal
+  ) =>
+    request<ScientificExplanationResponse>("/api/v1/research/explain", {
+      method: "POST",
+      body: JSON.stringify({
+        discovery_result: discoveryResult,
+        top_k_examples: topKExamples,
+      }),
+      signal,
+    }),
+
+  // Ghost Population bonus mission (Phase 4A)
+  fetchGhostStatus: (signal?: AbortSignal) =>
+    request<GhostStatusResponse>("/api/v1/ghost/status", { signal }),
+  fetchGhostOverview: (signal?: AbortSignal) =>
+    request<GhostOverviewResponse>("/api/v1/ghost/overview", { signal }),
+  fetchGhostDataQuality: (signal?: AbortSignal) =>
+    request<GhostDataQualityResponse>("/api/v1/ghost/data-quality", { signal }),
+  fetchGhostBaseline: (signal?: AbortSignal) =>
+    request<GhostBaselineResponse>("/api/v1/ghost/baseline", { signal }),
+  fetchGhostSpecies: (signal?: AbortSignal) =>
+    request<GhostSpeciesListResponse>("/api/v1/ghost/species", { signal }),
+  fetchGhostFeatures: (
+    params: {
+      site_id?: string;
+      wave?: string;
+      region?: string;
+      species_id?: string;
+      split?: string;
+      limit?: number;
+      offset?: number;
+    } = {},
+    signal?: AbortSignal
+  ) => {
+    const qs = new URLSearchParams();
+    if (params.wave) qs.set("wave", params.wave);
+    if (params.region) qs.set("region", params.region);
+    if (params.species_id) qs.set("species_id", params.species_id);
+    if (params.split) qs.set("split", params.split);
+    if (params.site_id) qs.set("site_id", params.site_id);
+    if (params.limit != null) qs.set("limit", String(params.limit));
+    if (params.offset != null) qs.set("offset", String(params.offset));
+    const qstr = qs.toString();
+    return request<GhostFeaturesPageResponse>(`/api/v1/ghost/features${qstr ? `?${qstr}` : ""}`, {
+      signal,
+    });
+  },
+  fetchGhostModelComparison: (signal?: AbortSignal) =>
+    request<GhostModelComparisonResponse>("/api/v1/ghost/model-comparison", { signal }),
+  fetchGhostEvaluation: (signal?: AbortSignal) =>
+    request<GhostEvaluationResponse>("/api/v1/ghost/evaluation", { signal }),
+  fetchGhostTrends: (signal?: AbortSignal) =>
+    request<GhostSamplingBiasResponse>("/api/v1/ghost/trends", { signal }),
+  fetchGhostVerificationPlan: (budget?: number, scope?: string, signal?: AbortSignal) => {
+    const qs = new URLSearchParams();
+    if (budget != null) qs.set("budget", String(budget));
+    if (scope) qs.set("scope", scope);
+    const qstr = qs.toString();
+    return request<GhostVerificationPlanResponse>(
+      `/api/v1/ghost/verification-plan${qstr ? `?${qstr}` : ""}`,
+      { signal }
+    );
+  },
+  fetchGhostPredictions: (
+    params: {
+      site_id?: string;
+      species_id?: string;
+      wave?: string;
+      region?: string;
+      partition?: string;
+      limit?: number;
+      offset?: number;
+    } = {},
+    signal?: AbortSignal
+  ) => {
+    const qs = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => {
+      if (v != null && v !== "") qs.set(k, String(v));
+    });
+    const qstr = qs.toString();
+    return request<{ total: number; items: GhostPredictionRecord[] }>(
+      `/api/v1/ghost/predictions${qstr ? `?${qstr}` : ""}`,
+      { signal }
+    );
+  },
+  fetchGhostLocalLoss: (
+    params: {
+      site_id?: string;
+      region?: string;
+      species_id?: string;
+      partition?: string;
+      change_category?: string;
+      limit?: number;
+    } = {},
+    signal?: AbortSignal
+  ) => {
+    const qs = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => {
+      if (v != null && v !== "") qs.set(k, String(v));
+    });
+    const qstr = qs.toString();
+    return request<{
+      total: number;
+      category_counts: Record<string, number>;
+      items: GhostLocalLossRecord[];
+    }>(`/api/v1/ghost/local-loss${qstr ? `?${qstr}` : ""}`, { signal });
+  },
+  fetchGhostUncertainty: (
+    params: { region?: string; wave?: string; partition?: string; limit?: number } = {},
+    signal?: AbortSignal
+  ) => {
+    const qs = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => {
+      if (v != null && v !== "") qs.set(k, String(v));
+    });
+    const qstr = qs.toString();
+    return request<{ total: number; items: GhostUncertaintyRecord[] }>(
+      `/api/v1/ghost/uncertainty${qstr ? `?${qstr}` : ""}`,
+      { signal }
+    );
+  },
 };
 
 export interface OrchestratedAnalysisResult {
@@ -561,6 +758,7 @@ export interface OrchestratedAnalysisResult {
   audio?: AudioAnalysisResponse | null;
   birdnet?: BirdNetAnalysisResponse | null;
   fusion?: FusionResponse | null;
+  discovery?: DiscoveryAnalysisResponse | null;
   anomalyCheck?: AnomalyResult | null;
   similarityCheck?: SimilarityResult | null;
   persistence?: {
@@ -599,6 +797,7 @@ export async function orchestrateMultimodalAnalysis(
   let audio: AudioAnalysisResponse | null = null;
   let birdnet: BirdNetAnalysisResponse | null = null;
   let fusion: FusionResponse | null = null;
+  let discovery: DiscoveryAnalysisResponse | null = null;
   let anomalyCheck: AnomalyResult | null = null;
   let similarityCheck: SimilarityResult | null = null;
   let persistence: { savedCount: number; triggeredAlertsCount: number } | null = null;
@@ -768,6 +967,61 @@ export async function orchestrateMultimodalAnalysis(
     }
   }
 
+  // BioNovel Open-Set Discovery Decision (Phase 3)
+  try {
+    params.onStage?.("Evaluating BioNovel open-set discovery decision...");
+    stagesRun.push("BioNovel Discovery Engine");
+    const visionEvents = [
+      ...(yoloImage?.detections || []),
+      ...(yoloVideo?.detections || []),
+      ...(wildlife?.detections || []),
+    ];
+    const audioEvents = [
+      ...(audio?.predictions || []),
+      ...(birdnet?.detection_events || []),
+    ];
+    const embPayload =
+      meanEmb && meanEmb.length === 1024
+        ? {
+            source: params.audio?.name || "audio_upload",
+            level: "recording",
+            model_name: "yamnet-tflite",
+            model_version: "1.0",
+            embedding_dim: 1024,
+            vector: meanEmb,
+            sensor_zone: ctxWithSession.sensor_zone,
+            labels: audio?.recording_summary.top_sounds.slice(0, 5).map((s) => s.label) || [],
+          }
+        : null;
+    discovery = await apiClient.analyzeDiscovery(
+      {
+        source: params.image?.name || params.video?.name || params.audio?.name || "multimodal_session",
+        vision_detections: visionEvents,
+        wildlife_detections: wildlife?.wildlife_detections ?? [],
+        audio_predictions: audioEvents,
+        birdnet_predictions: birdnet?.predictions || [],
+        audio_summary_features: audio?.summary_features || null,
+        audio_embedding: embPayload,
+        fusion_response: fusion || null,
+        image_quality: yoloImage?.image_dimensions
+          ? {
+              valid: true,
+              width: yoloImage.image_dimensions.width,
+              height: yoloImage.image_dimensions.height,
+            }
+          : null,
+        context: ctxWithSession,
+        anomaly_result: anomalyCheck || null,
+      },
+      signal
+    );
+  } catch (err) {
+    if (err instanceof ApiError && err.isAborted) throw err;
+    nonFatalWarnings.push(
+      `BioNovel open-set decision unavailable: ${err instanceof Error ? err.message : String(err)}`
+    );
+  }
+
   // Explicit Persistence to SQLite when requested
   if (params.saveResults && (collectedEvents.length > 0 || (fusion?.observations?.length ?? 0) > 0)) {
     params.onStage?.("Persisting observations, embeddings & evaluating decision rules...");
@@ -823,6 +1077,7 @@ export async function orchestrateMultimodalAnalysis(
     audio,
     birdnet,
     fusion,
+    discovery,
     anomalyCheck,
     similarityCheck,
     persistence,

@@ -1,3 +1,4 @@
+import { ResearchPanel } from "../components/ResearchPanel";
 import React, { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Database, Download, Eye, Trash2 } from "lucide-react";
 import { appConfig } from "../config/appConfig";
@@ -364,6 +365,7 @@ export function ObservationsPage() {
               )}
             </div>
           </div>
+          <ResearchPanel payload={{ observation_id: selectedObs.observation_id }} />
         </Card>
       )}
 

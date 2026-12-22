@@ -1,0 +1,35 @@
+{
+  "status": "2 Adaption AI exports verified locally",
+  "source_filename": "wildlife_eco_intelligence.jsonl, wildsense_rare_ecological_scenarios.jsonl",
+  "sha256": "c2ab9c16353ec4e4df48b61cc1c3268db8d912fccf07ad70e522a1a8c84eb655",
+  "origin": "operator_confirmed_adaption",
+  "verified": true,
+  "indexed_rows": 1064,
+  "index_version": "tfidf-eco-2",
+  "challenge_sha256": "de11953fdf79f8f360942993ba1eb23c64a37399086a35156eea5ca2928f6cee",
+  "threshold": 0.12,
+  "sources": [
+    {
+      "source_filename": "wildlife_eco_intelligence.jsonl",
+      "sha256": "10258b0a347fb3593c2df59cd878f78e8bf795f063531fc0383e7da80a7b0a23",
+      "total_rows": 1000,
+      "accepted_rows": 626,
+      "rejected_rows": 374,
+      "duplicate_rows": 0,
+      "indexed_rows": 626,
+      "origin": "operator_confirmed_adaption",
+      "verified": true
+    },
+    {
+      "source_filename": "wildsense_rare_ecological_scenarios.jsonl",
+      "sha256": "8da87a6c299a07cd826239aa6643996f30b44cbe5b21cb93418d49db5673c2c2",
+      "total_rows": 500,
+      "accepted_rows": 438,
+      "rejected_rows": 62,
+      "duplicate_rows": 0,
+      "indexed_rows": 438,
+      "origin": "operator_confirmed_adaption",
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,2591 @@
+{
+  "solver": "scipy.optimize.milp",
+  "status": "optimal",
+  "message": "Exact optimal solution found under budget and regional constraints.",
+  "budget": 30.0,
+  "min_sites_per_region": 2,
+  "candidate_scope": "BLIND",
+  "candidate_count": 60,
+  "total_cost": 30.0,
+  "remaining_budget": 0.0,
+  "total_utility": 9.518975,
+  "region_counts": {
+    "CENTRAL": 6,
+    "NORTH": 9,
+    "SOUTH": 5
+  },
+  "selected_site_ids": [
+    "SITE-113",
+    "SITE-114",
+    "SITE-047",
+    "SITE-015",
+    "SITE-004",
+    "SITE-039",
+    "SITE-073",
+    "SITE-062",
+    "SITE-026",
+    "SITE-031",
+    "SITE-041",
+    "SITE-009",
+    "SITE-001",
+    "SITE-040",
+    "SITE-044",
+    "SITE-077",
+    "SITE-074",
+    "SITE-096",
+    "SITE-099",
+    "SITE-088"
+  ],
+  "selected_sites": [
+    {
+      "site_id": "SITE-113",
+      "region": "CENTRAL",
+      "split": "BLIND",
+      "audit_cost": 3.0,
+      "priority_score": 0.708747,
+      "utility_per_cost": 0.236249,
+      "priority_components": {
+        "prediction_uncertainty": 0.606119,
+        "potential_local_loss": 0.861952,
+        "conservation_weight": 0.877388,
+        "sampling_bias_risk": 0.256993,
+        "monitoring_coverage_gap": 0.715717,
+        "expected_info_value": 1.0
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.580991,
+        "potential_local_loss": 0.45775,
+        "conservation_weight": 1.435277,
+        "sampling_bias_risk": 0.18707,
+        "monitoring_coverage_gap": 0.331222,
+        "expected_info_value": 1.414874
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP01",
+        "SP09"
+      ],
+      "scientific_reasoning": "Prioritized for potential local loss (0.86), prediction uncertainty (0.61); top species of concern: SP07, SP01, SP09. Utility derived without ground-truth labels.",
+      "rank": 2
+    },
+    {
+      "site_id": "SITE-114",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 1.0,
+      "priority_score": 0.601512,
+      "utility_per_cost": 0.601512,
+      "priority_components": {
+        "prediction_uncertainty": 0.841762,
+        "potential_local_loss": 0.32643,
+        "conservation_weight": 0.45525,
+        "sampling_bias_risk": 0.457132,
+        "monitoring_coverage_gap": 0.907978,
+        "expected_info_value": 0.818093
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.686548,
+        "potential_local_loss": 0.189073,
+        "conservation_weight": 0.798267,
+        "sampling_bias_risk": 0.249234,
+        "monitoring_coverage_gap": 0.38125,
+        "expected_info_value": 1.234597
+      },
+      "main_species_of_concern": [
+        "SP05",
+        "SP03",
+        "SP07"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.84), monitoring coverage gap (0.91); top species of concern: SP05, SP03, SP07. Utility derived without ground-truth labels.",
+      "rank": 4
+    },
+    {
+      "site_id": "SITE-047",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 2.0,
+      "priority_score": 0.596585,
+      "utility_per_cost": 0.298293,
+      "priority_components": {
+        "prediction_uncertainty": 0.892899,
+        "potential_local_loss": 0.332642,
+        "conservation_weight": 0.420035,
+        "sampling_bias_risk": 0.412986,
+        "monitoring_coverage_gap": 0.830848,
+        "expected_info_value": 0.821616
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.709455,
+        "potential_local_loss": 0.19219,
+        "conservation_weight": 0.745126,
+        "sampling_bias_risk": 0.235522,
+        "monitoring_coverage_gap": 0.36118,
+        "expected_info_value": 1.238088
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP03",
+        "SP01"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.89), potential local loss (0.33); top species of concern: SP07, SP03, SP01. Utility derived without ground-truth labels.",
+      "rank": 5
+    },
+    {
+      "site_id": "SITE-015",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 2.0,
+      "priority_score": 0.573681,
+      "utility_per_cost": 0.28684,
+      "priority_components": {
+        "prediction_uncertainty": 0.650662,
+        "potential_local_loss": 0.469518,
+        "conservation_weight": 0.514089,
+        "sampling_bias_risk": 0.398652,
+        "monitoring_coverage_gap": 0.850651,
+        "expected_info_value": 0.716601
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.600944,
+        "potential_local_loss": 0.260862,
+        "conservation_weight": 0.887055,
+        "sampling_bias_risk": 0.23107,
+        "monitoring_coverage_gap": 0.366333,
+        "expected_info_value": 1.134014
+      },
+      "main_species_of_concern": [
+        "SP04",
+        "SP03",
+        "SP05"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.65), potential local loss (0.47); top species of concern: SP04, SP03, SP05. Utility derived without ground-truth labels.",
+      "rank": 6
+    },
+    {
+      "site_id": "SITE-004",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 1.0,
+      "priority_score": 0.568968,
+      "utility_per_cost": 0.568968,
+      "priority_components": {
+        "prediction_uncertainty": 0.898163,
+        "potential_local_loss": 0.213101,
+        "conservation_weight": 0.360007,
+        "sampling_bias_risk": 0.60213,
+        "monitoring_coverage_gap": 0.707604,
+        "expected_info_value": 0.760709
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.711813,
+        "potential_local_loss": 0.132215,
+        "conservation_weight": 0.654544,
+        "sampling_bias_risk": 0.294271,
+        "monitoring_coverage_gap": 0.329111,
+        "expected_info_value": 1.177727
+      },
+      "main_species_of_concern": [
+        "SP01",
+        "SP05",
+        "SP08"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.90), sampling bias risk (0.60); top species of concern: SP01, SP05, SP08. Utility derived without ground-truth labels.",
+      "rank": 8
+    },
+    {
+      "site_id": "SITE-039",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 2.0,
+      "priority_score": 0.564063,
+      "utility_per_cost": 0.282031,
+      "priority_components": {
+        "prediction_uncertainty": 0.793481,
+        "potential_local_loss": 0.306438,
+        "conservation_weight": 0.352968,
+        "sampling_bias_risk": 0.608843,
+        "monitoring_coverage_gap": 0.772829,
+        "expected_info_value": 0.675293
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.66492,
+        "potential_local_loss": 0.179043,
+        "conservation_weight": 0.643921,
+        "sampling_bias_risk": 0.296356,
+        "monitoring_coverage_gap": 0.346083,
+        "expected_info_value": 1.093076
+      },
+      "main_species_of_concern": [
+        "SP01",
+        "SP04",
+        "SP08"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.79), sampling bias risk (0.61); top species of concern: SP01, SP04, SP08. Utility derived without ground-truth labels.",
+      "rank": 9
+    },
+    {
+      "site_id": "SITE-073",
+      "region": "CENTRAL",
+      "split": "BLIND",
+      "audit_cost": 3.0,
+      "priority_score": 0.559647,
+      "utility_per_cost": 0.186549,
+      "priority_components": {
+        "prediction_uncertainty": 0.349226,
+        "potential_local_loss": 0.652002,
+        "conservation_weight": 0.530893,
+        "sampling_bias_risk": 0.570112,
+        "monitoring_coverage_gap": 0.970481,
+        "expected_info_value": 0.471412
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.465915,
+        "potential_local_loss": 0.352416,
+        "conservation_weight": 0.912412,
+        "sampling_bias_risk": 0.284326,
+        "monitoring_coverage_gap": 0.397514,
+        "expected_info_value": 0.891021
+      },
+      "main_species_of_concern": [
+        "SP09",
+        "SP01",
+        "SP03"
+      ],
+      "scientific_reasoning": "Prioritized for potential local loss (0.65), monitoring coverage gap (0.97); top species of concern: SP09, SP01, SP03. Utility derived without ground-truth labels.",
+      "rank": 12
+    },
+    {
+      "site_id": "SITE-062",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 1.0,
+      "priority_score": 0.530799,
+      "utility_per_cost": 0.530799,
+      "priority_components": {
+        "prediction_uncertainty": 0.445147,
+        "potential_local_loss": 0.461296,
+        "conservation_weight": 0.594816,
+        "sampling_bias_risk": 0.526597,
+        "monitoring_coverage_gap": 0.755908,
+        "expected_info_value": 0.603858
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.508883,
+        "potential_local_loss": 0.256737,
+        "conservation_weight": 1.008873,
+        "sampling_bias_risk": 0.27081,
+        "monitoring_coverage_gap": 0.34168,
+        "expected_info_value": 1.022281
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP05",
+        "SP03"
+      ],
+      "scientific_reasoning": "Prioritized for potential local loss (0.46), prediction uncertainty (0.45); top species of concern: SP07, SP05, SP03. Utility derived without ground-truth labels.",
+      "rank": 14
+    },
+    {
+      "site_id": "SITE-026",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 1.0,
+      "priority_score": 0.522217,
+      "utility_per_cost": 0.522217,
+      "priority_components": {
+        "prediction_uncertainty": 0.857697,
+        "potential_local_loss": 0.247232,
+        "conservation_weight": 0.26371,
+        "sampling_bias_risk": 0.436727,
+        "monitoring_coverage_gap": 0.780461,
+        "expected_info_value": 0.628732
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.693686,
+        "potential_local_loss": 0.149339,
+        "conservation_weight": 0.50923,
+        "sampling_bias_risk": 0.242896,
+        "monitoring_coverage_gap": 0.348069,
+        "expected_info_value": 1.046932
+      },
+      "main_species_of_concern": [
+        "SP09",
+        "SP03",
+        "SP08"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.86), monitoring coverage gap (0.78); top species of concern: SP09, SP03, SP08. Utility derived without ground-truth labels.",
+      "rank": 16
+    },
+    {
+      "site_id": "SITE-031",
+      "region": "SOUTH",
+      "split": "BLIND",
+      "audit_cost": 2.0,
+      "priority_score": 0.496511,
+      "utility_per_cost": 0.248255,
+      "priority_components": {
+        "prediction_uncertainty": 0.492835,
+        "potential_local_loss": 0.47592,
+        "conservation_weight": 0.721158,
+        "sampling_bias_risk": 0.474881,
+        "monitoring_coverage_gap": 0.0,
+        "expected_info_value": 0.749167
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.530245,
+        "potential_local_loss": 0.264074,
+        "conservation_weight": 1.199524,
+        "sampling_bias_risk": 0.254747,
+        "monitoring_coverage_gap": 0.144986,
+        "expected_info_value": 1.166288
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP05",
+        "SP04"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.49), potential local loss (0.48); top species of concern: SP07, SP05, SP04. Utility derived without ground-truth labels.",
+      "rank": 18
+    },
+    {
+      "site_id": "SITE-041",
+      "region": "CENTRAL",
+      "split": "BLIND",
+      "audit_cost": 1.0,
+      "priority_score": 0.456359,
+      "utility_per_cost": 0.456359,
+      "priority_components": {
+        "prediction_uncertainty": 0.407719,
+        "potential_local_loss": 0.380535,
+        "conservation_weight": 0.628928,
+        "sampling_bias_risk": 0.161019,
+        "monitoring_coverage_gap": 0.812597,
+        "expected_info_value": 0.595434
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.492117,
+        "potential_local_loss": 0.216218,
+        "conservation_weight": 1.060349,
+        "sampling_bias_risk": 0.15726,
+        "monitoring_coverage_gap": 0.356431,
+        "expected_info_value": 1.013932
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP09",
+        "SP04"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.41), potential local loss (0.38); top species of concern: SP07, SP09, SP04. Utility derived without ground-truth labels.",
+      "rank": 22
+    },
+    {
+      "site_id": "SITE-009",
+      "region": "SOUTH",
+      "split": "BLIND",
+      "audit_cost": 1.0,
+      "priority_score": 0.447001,
+      "utility_per_cost": 0.447001,
+      "priority_components": {
+        "prediction_uncertainty": 0.252614,
+        "potential_local_loss": 0.491445,
+        "conservation_weight": 0.359264,
+        "sampling_bias_risk": 1.0,
+        "monitoring_coverage_gap": 0.293514,
+        "expected_info_value": 0.277451
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.422637,
+        "potential_local_loss": 0.271863,
+        "conservation_weight": 0.653423,
+        "sampling_bias_risk": 0.417851,
+        "monitoring_coverage_gap": 0.221361,
+        "expected_info_value": 0.698798
+      },
+      "main_species_of_concern": [
+        "SP09",
+        "SP03",
+        "SP02"
+      ],
+      "scientific_reasoning": "Prioritized for sampling bias risk (1.00), potential local loss (0.49); top species of concern: SP09, SP03, SP02. Utility derived without ground-truth labels.",
+      "rank": 26
+    },
+    {
+      "site_id": "SITE-001",
+      "region": "CENTRAL",
+      "split": "BLIND",
+      "audit_cost": 2.0,
+      "priority_score": 0.432934,
+      "utility_per_cost": 0.216467,
+      "priority_components": {
+        "prediction_uncertainty": 0.296047,
+        "potential_local_loss": 0.376512,
+        "conservation_weight": 0.680802,
+        "sampling_bias_risk": 0.180793,
+        "monitoring_coverage_gap": 0.829195,
+        "expected_info_value": 0.526356
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.442093,
+        "potential_local_loss": 0.2142,
+        "conservation_weight": 1.138627,
+        "sampling_bias_risk": 0.163402,
+        "monitoring_coverage_gap": 0.36075,
+        "expected_info_value": 0.945473
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP03",
+        "SP04"
+      ],
+      "scientific_reasoning": "Prioritized for conservation weight (0.68), potential local loss (0.38); top species of concern: SP07, SP03, SP04. Utility derived without ground-truth labels.",
+      "rank": 28
+    },
+    {
+      "site_id": "SITE-040",
+      "region": "CENTRAL",
+      "split": "BLIND",
+      "audit_cost": 1.0,
+      "priority_score": 0.430735,
+      "utility_per_cost": 0.430735,
+      "priority_components": {
+        "prediction_uncertainty": 0.283056,
+        "potential_local_loss": 0.507301,
+        "conservation_weight": 0.346361,
+        "sampling_bias_risk": 0.554632,
+        "monitoring_coverage_gap": 0.688335,
+        "expected_info_value": 0.291631
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.436274,
+        "potential_local_loss": 0.279818,
+        "conservation_weight": 0.633952,
+        "sampling_bias_risk": 0.279518,
+        "monitoring_coverage_gap": 0.324097,
+        "expected_info_value": 0.712851
+      },
+      "main_species_of_concern": [
+        "SP05",
+        "SP08",
+        "SP06"
+      ],
+      "scientific_reasoning": "Prioritized for potential local loss (0.51), sampling bias risk (0.55); top species of concern: SP05, SP08, SP06. Utility derived without ground-truth labels.",
+      "rank": 29
+    },
+    {
+      "site_id": "SITE-044",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 2.0,
+      "priority_score": 0.388377,
+      "utility_per_cost": 0.194188,
+      "priority_components": {
+        "prediction_uncertainty": 0.266693,
+        "potential_local_loss": 0.399197,
+        "conservation_weight": 0.202025,
+        "sampling_bias_risk": 0.74425,
+        "monitoring_coverage_gap": 0.614356,
+        "expected_info_value": 0.185275
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.428944,
+        "potential_local_loss": 0.225581,
+        "conservation_weight": 0.416147,
+        "sampling_bias_risk": 0.338414,
+        "monitoring_coverage_gap": 0.304847,
+        "expected_info_value": 0.607447
+      },
+      "main_species_of_concern": [
+        "SP03",
+        "SP02",
+        "SP06"
+      ],
+      "scientific_reasoning": "Prioritized for sampling bias risk (0.74), potential local loss (0.40); top species of concern: SP03, SP02, SP06. Utility derived without ground-truth labels.",
+      "rank": 37
+    },
+    {
+      "site_id": "SITE-077",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 1.0,
+      "priority_score": 0.378641,
+      "utility_per_cost": 0.378641,
+      "priority_components": {
+        "prediction_uncertainty": 0.652926,
+        "potential_local_loss": 0.111586,
+        "conservation_weight": 0.104359,
+        "sampling_bias_risk": 0.302894,
+        "monitoring_coverage_gap": 0.921267,
+        "expected_info_value": 0.342985
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.601958,
+        "potential_local_loss": 0.081284,
+        "conservation_weight": 0.268768,
+        "sampling_bias_risk": 0.201327,
+        "monitoring_coverage_gap": 0.384708,
+        "expected_info_value": 0.763745
+      },
+      "main_species_of_concern": [
+        "SP10",
+        "SP08",
+        "SP02"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.65), monitoring coverage gap (0.92); top species of concern: SP10, SP08, SP02. Utility derived without ground-truth labels.",
+      "rank": 39
+    },
+    {
+      "site_id": "SITE-074",
+      "region": "CENTRAL",
+      "split": "BLIND",
+      "audit_cost": 1.0,
+      "priority_score": 0.377099,
+      "utility_per_cost": 0.377099,
+      "priority_components": {
+        "prediction_uncertainty": 0.14829,
+        "potential_local_loss": 0.411977,
+        "conservation_weight": 0.461038,
+        "sampling_bias_risk": 0.470525,
+        "monitoring_coverage_gap": 0.715237,
+        "expected_info_value": 0.257738
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.375905,
+        "potential_local_loss": 0.231993,
+        "conservation_weight": 0.807001,
+        "sampling_bias_risk": 0.253394,
+        "monitoring_coverage_gap": 0.331097,
+        "expected_info_value": 0.679261
+      },
+      "main_species_of_concern": [
+        "SP01",
+        "SP04",
+        "SP06"
+      ],
+      "scientific_reasoning": "Prioritized for potential local loss (0.41), monitoring coverage gap (0.72); top species of concern: SP01, SP04, SP06. Utility derived without ground-truth labels.",
+      "rank": 40
+    },
+    {
+      "site_id": "SITE-096",
+      "region": "SOUTH",
+      "split": "BLIND",
+      "audit_cost": 1.0,
+      "priority_score": 0.329903,
+      "utility_per_cost": 0.329903,
+      "priority_components": {
+        "prediction_uncertainty": 0.235987,
+        "potential_local_loss": 0.335008,
+        "conservation_weight": 0.580403,
+        "sampling_bias_risk": 0.301934,
+        "monitoring_coverage_gap": 0.143208,
+        "expected_info_value": 0.404826
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.415189,
+        "potential_local_loss": 0.193377,
+        "conservation_weight": 0.987123,
+        "sampling_bias_risk": 0.201029,
+        "monitoring_coverage_gap": 0.18225,
+        "expected_info_value": 0.825032
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP03",
+        "SP01"
+      ],
+      "scientific_reasoning": "Prioritized for conservation weight (0.58), potential local loss (0.34); top species of concern: SP07, SP03, SP01. Utility derived without ground-truth labels.",
+      "rank": 50
+    },
+    {
+      "site_id": "SITE-099",
+      "region": "SOUTH",
+      "split": "BLIND",
+      "audit_cost": 1.0,
+      "priority_score": 0.278491,
+      "utility_per_cost": 0.278491,
+      "priority_components": {
+        "prediction_uncertainty": 0.4635,
+        "potential_local_loss": 0.029852,
+        "conservation_weight": 0.193093,
+        "sampling_bias_risk": 0.343421,
+        "monitoring_coverage_gap": 0.44254,
+        "expected_info_value": 0.304219
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.517104,
+        "potential_local_loss": 0.040277,
+        "conservation_weight": 0.402668,
+        "sampling_bias_risk": 0.213915,
+        "monitoring_coverage_gap": 0.260139,
+        "expected_info_value": 0.725326
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP08",
+        "SP06"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.46), sampling bias risk (0.34); top species of concern: SP07, SP08, SP06. Utility derived without ground-truth labels.",
+      "rank": 52
+    },
+    {
+      "site_id": "SITE-088",
+      "region": "SOUTH",
+      "split": "BLIND",
+      "audit_cost": 1.0,
+      "priority_score": 0.276705,
+      "utility_per_cost": 0.276705,
+      "priority_components": {
+        "prediction_uncertainty": 0.185319,
+        "potential_local_loss": 0.267005,
+        "conservation_weight": 0.249127,
+        "sampling_bias_risk": 0.676601,
+        "monitoring_coverage_gap": 0.086308,
+        "expected_info_value": 0.161337
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.392492,
+        "potential_local_loss": 0.159259,
+        "conservation_weight": 0.487224,
+        "sampling_bias_risk": 0.317402,
+        "monitoring_coverage_gap": 0.167444,
+        "expected_info_value": 0.583724
+      },
+      "main_species_of_concern": [
+        "SP03",
+        "SP08",
+        "SP09"
+      ],
+      "scientific_reasoning": "Prioritized for sampling bias risk (0.68), potential local loss (0.27); top species of concern: SP03, SP08, SP09. Utility derived without ground-truth labels.",
+      "rank": 53
+    }
+  ],
+  "validation": {
+    "feasible": true,
+    "no_duplicate_sites": true,
+    "all_sites_exist": true,
+    "budget_satisfied": true,
+    "regions_satisfied": true,
+    "total_cost": 30.0,
+    "remaining_budget": 0.0,
+    "total_utility": 9.518975,
+    "selected_count": 20,
+    "region_counts": {
+      "CENTRAL": 6,
+      "NORTH": 9,
+      "SOUTH": 5
+    }
+  },
+  "greedy_comparison": {
+    "greedy_total_utility": 9.501161,
+    "greedy_total_cost": 30.0,
+    "greedy_selected_count": 21,
+    "greedy_feasible": true,
+    "exact_utility_gain_over_greedy": 0.017814,
+    "greedy_site_ids": [
+      "SITE-113",
+      "SITE-114",
+      "SITE-047",
+      "SITE-015",
+      "SITE-004",
+      "SITE-039",
+      "SITE-062",
+      "SITE-026",
+      "SITE-031",
+      "SITE-041",
+      "SITE-009",
+      "SITE-001",
+      "SITE-040",
+      "SITE-044",
+      "SITE-077",
+      "SITE-074",
+      "SITE-028",
+      "SITE-096",
+      "SITE-099",
+      "SITE-088",
+      "SITE-083"
+    ]
+  },
+  "config": {
+    "schema_version": "1.0",
+    "official_budget": 30,
+    "min_sites_per_region": 2,
+    "regions": [
+      "CENTRAL",
+      "NORTH",
+      "SOUTH"
+    ],
+    "default_candidate_scope": "BLIND",
+    "random_seed": 42,
+    "utility_weights": {
+      "prediction_uncertainty": 0.25,
+      "potential_local_loss": 0.25,
+      "conservation_weight": 0.15,
+      "sampling_bias_risk": 0.15,
+      "monitoring_coverage_gap": 0.1,
+      "expected_info_value": 0.1
+    },
+    "notes": "Priority components are min-max normalized within the eligible candidate pool without accessing BLIND ground truth."
+  },
+  "all_candidate_priorities": [
+    {
+      "site_id": "SITE-093",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 5.0,
+      "priority_score": 0.712052,
+      "utility_per_cost": 0.14241,
+      "priority_components": {
+        "prediction_uncertainty": 0.595326,
+        "potential_local_loss": 0.843521,
+        "conservation_weight": 0.78064,
+        "sampling_bias_risk": 0.38024,
+        "monitoring_coverage_gap": 0.878836,
+        "expected_info_value": 0.903244
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.576156,
+        "potential_local_loss": 0.448503,
+        "conservation_weight": 1.289283,
+        "sampling_bias_risk": 0.225351,
+        "monitoring_coverage_gap": 0.373667,
+        "expected_info_value": 1.318985
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP01",
+        "SP05"
+      ],
+      "scientific_reasoning": "Prioritized for potential local loss (0.84), prediction uncertainty (0.60); top species of concern: SP07, SP01, SP05. Utility derived without ground-truth labels.",
+      "rank": 1
+    },
+    {
+      "site_id": "SITE-113",
+      "region": "CENTRAL",
+      "split": "BLIND",
+      "audit_cost": 3.0,
+      "priority_score": 0.708747,
+      "utility_per_cost": 0.236249,
+      "priority_components": {
+        "prediction_uncertainty": 0.606119,
+        "potential_local_loss": 0.861952,
+        "conservation_weight": 0.877388,
+        "sampling_bias_risk": 0.256993,
+        "monitoring_coverage_gap": 0.715717,
+        "expected_info_value": 1.0
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.580991,
+        "potential_local_loss": 0.45775,
+        "conservation_weight": 1.435277,
+        "sampling_bias_risk": 0.18707,
+        "monitoring_coverage_gap": 0.331222,
+        "expected_info_value": 1.414874
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP01",
+        "SP09"
+      ],
+      "scientific_reasoning": "Prioritized for potential local loss (0.86), prediction uncertainty (0.61); top species of concern: SP07, SP01, SP09. Utility derived without ground-truth labels.",
+      "rank": 2
+    },
+    {
+      "site_id": "SITE-109",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 5.0,
+      "priority_score": 0.657576,
+      "utility_per_cost": 0.131515,
+      "priority_components": {
+        "prediction_uncertainty": 1.0,
+        "potential_local_loss": 0.288876,
+        "conservation_weight": 0.498191,
+        "sampling_bias_risk": 0.535904,
+        "monitoring_coverage_gap": 0.80619,
+        "expected_info_value": 0.996235
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.757431,
+        "potential_local_loss": 0.170232,
+        "conservation_weight": 0.863064,
+        "sampling_bias_risk": 0.273701,
+        "monitoring_coverage_gap": 0.354764,
+        "expected_info_value": 1.411143
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP09",
+        "SP01"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (1.00), expected info value (1.00); top species of concern: SP07, SP09, SP01. Utility derived without ground-truth labels.",
+      "rank": 3
+    },
+    {
+      "site_id": "SITE-114",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 1.0,
+      "priority_score": 0.601512,
+      "utility_per_cost": 0.601512,
+      "priority_components": {
+        "prediction_uncertainty": 0.841762,
+        "potential_local_loss": 0.32643,
+        "conservation_weight": 0.45525,
+        "sampling_bias_risk": 0.457132,
+        "monitoring_coverage_gap": 0.907978,
+        "expected_info_value": 0.818093
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.686548,
+        "potential_local_loss": 0.189073,
+        "conservation_weight": 0.798267,
+        "sampling_bias_risk": 0.249234,
+        "monitoring_coverage_gap": 0.38125,
+        "expected_info_value": 1.234597
+      },
+      "main_species_of_concern": [
+        "SP05",
+        "SP03",
+        "SP07"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.84), monitoring coverage gap (0.91); top species of concern: SP05, SP03, SP07. Utility derived without ground-truth labels.",
+      "rank": 4
+    },
+    {
+      "site_id": "SITE-047",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 2.0,
+      "priority_score": 0.596585,
+      "utility_per_cost": 0.298293,
+      "priority_components": {
+        "prediction_uncertainty": 0.892899,
+        "potential_local_loss": 0.332642,
+        "conservation_weight": 0.420035,
+        "sampling_bias_risk": 0.412986,
+        "monitoring_coverage_gap": 0.830848,
+        "expected_info_value": 0.821616
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.709455,
+        "potential_local_loss": 0.19219,
+        "conservation_weight": 0.745126,
+        "sampling_bias_risk": 0.235522,
+        "monitoring_coverage_gap": 0.36118,
+        "expected_info_value": 1.238088
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP03",
+        "SP01"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.89), potential local loss (0.33); top species of concern: SP07, SP03, SP01. Utility derived without ground-truth labels.",
+      "rank": 5
+    },
+    {
+      "site_id": "SITE-015",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 2.0,
+      "priority_score": 0.573681,
+      "utility_per_cost": 0.28684,
+      "priority_components": {
+        "prediction_uncertainty": 0.650662,
+        "potential_local_loss": 0.469518,
+        "conservation_weight": 0.514089,
+        "sampling_bias_risk": 0.398652,
+        "monitoring_coverage_gap": 0.850651,
+        "expected_info_value": 0.716601
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.600944,
+        "potential_local_loss": 0.260862,
+        "conservation_weight": 0.887055,
+        "sampling_bias_risk": 0.23107,
+        "monitoring_coverage_gap": 0.366333,
+        "expected_info_value": 1.134014
+      },
+      "main_species_of_concern": [
+        "SP04",
+        "SP03",
+        "SP05"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.65), potential local loss (0.47); top species of concern: SP04, SP03, SP05. Utility derived without ground-truth labels.",
+      "rank": 6
+    },
+    {
+      "site_id": "SITE-100",
+      "region": "CENTRAL",
+      "split": "BLIND",
+      "audit_cost": 4.0,
+      "priority_score": 0.569902,
+      "utility_per_cost": 0.142476,
+      "priority_components": {
+        "prediction_uncertainty": 0.0,
+        "potential_local_loss": 1.0,
+        "conservation_weight": 1.0,
+        "sampling_bias_risk": 0.342262,
+        "monitoring_coverage_gap": 0.795034,
+        "expected_info_value": 0.390591
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.309478,
+        "potential_local_loss": 0.52701,
+        "conservation_weight": 1.6203,
+        "sampling_bias_risk": 0.213555,
+        "monitoring_coverage_gap": 0.351861,
+        "expected_info_value": 0.810924
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP04",
+        "SP01"
+      ],
+      "scientific_reasoning": "Prioritized for potential local loss (1.00), conservation weight (1.00); top species of concern: SP07, SP04, SP01. Utility derived without ground-truth labels.",
+      "rank": 7
+    },
+    {
+      "site_id": "SITE-004",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 1.0,
+      "priority_score": 0.568968,
+      "utility_per_cost": 0.568968,
+      "priority_components": {
+        "prediction_uncertainty": 0.898163,
+        "potential_local_loss": 0.213101,
+        "conservation_weight": 0.360007,
+        "sampling_bias_risk": 0.60213,
+        "monitoring_coverage_gap": 0.707604,
+        "expected_info_value": 0.760709
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.711813,
+        "potential_local_loss": 0.132215,
+        "conservation_weight": 0.654544,
+        "sampling_bias_risk": 0.294271,
+        "monitoring_coverage_gap": 0.329111,
+        "expected_info_value": 1.177727
+      },
+      "main_species_of_concern": [
+        "SP01",
+        "SP05",
+        "SP08"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.90), sampling bias risk (0.60); top species of concern: SP01, SP05, SP08. Utility derived without ground-truth labels.",
+      "rank": 8
+    },
+    {
+      "site_id": "SITE-039",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 2.0,
+      "priority_score": 0.564063,
+      "utility_per_cost": 0.282031,
+      "priority_components": {
+        "prediction_uncertainty": 0.793481,
+        "potential_local_loss": 0.306438,
+        "conservation_weight": 0.352968,
+        "sampling_bias_risk": 0.608843,
+        "monitoring_coverage_gap": 0.772829,
+        "expected_info_value": 0.675293
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.66492,
+        "potential_local_loss": 0.179043,
+        "conservation_weight": 0.643921,
+        "sampling_bias_risk": 0.296356,
+        "monitoring_coverage_gap": 0.346083,
+        "expected_info_value": 1.093076
+      },
+      "main_species_of_concern": [
+        "SP01",
+        "SP04",
+        "SP08"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.79), sampling bias risk (0.61); top species of concern: SP01, SP04, SP08. Utility derived without ground-truth labels.",
+      "rank": 9
+    },
+    {
+      "site_id": "SITE-050",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 4.0,
+      "priority_score": 0.561829,
+      "utility_per_cost": 0.140457,
+      "priority_components": {
+        "prediction_uncertainty": 0.703143,
+        "potential_local_loss": 0.370977,
+        "conservation_weight": 0.502481,
+        "sampling_bias_risk": 0.406984,
+        "monitoring_coverage_gap": 0.818465,
+        "expected_info_value": 0.750327
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.624453,
+        "potential_local_loss": 0.211423,
+        "conservation_weight": 0.869538,
+        "sampling_bias_risk": 0.233658,
+        "monitoring_coverage_gap": 0.357958,
+        "expected_info_value": 1.167438
+      },
+      "main_species_of_concern": [
+        "SP09",
+        "SP05",
+        "SP03"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.70), potential local loss (0.37); top species of concern: SP09, SP05, SP03. Utility derived without ground-truth labels.",
+      "rank": 10
+    },
+    {
+      "site_id": "SITE-059",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 4.0,
+      "priority_score": 0.561471,
+      "utility_per_cost": 0.140368,
+      "priority_components": {
+        "prediction_uncertainty": 0.928999,
+        "potential_local_loss": 0.131287,
+        "conservation_weight": 0.400892,
+        "sampling_bias_risk": 0.491632,
+        "monitoring_coverage_gap": 0.796264,
+        "expected_info_value": 0.828941
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.725626,
+        "potential_local_loss": 0.091168,
+        "conservation_weight": 0.716239,
+        "sampling_bias_risk": 0.25995,
+        "monitoring_coverage_gap": 0.352181,
+        "expected_info_value": 1.245347
+      },
+      "main_species_of_concern": [
+        "SP01",
+        "SP04",
+        "SP03"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.93), expected info value (0.83); top species of concern: SP01, SP04, SP03. Utility derived without ground-truth labels.",
+      "rank": 11
+    },
+    {
+      "site_id": "SITE-073",
+      "region": "CENTRAL",
+      "split": "BLIND",
+      "audit_cost": 3.0,
+      "priority_score": 0.559647,
+      "utility_per_cost": 0.186549,
+      "priority_components": {
+        "prediction_uncertainty": 0.349226,
+        "potential_local_loss": 0.652002,
+        "conservation_weight": 0.530893,
+        "sampling_bias_risk": 0.570112,
+        "monitoring_coverage_gap": 0.970481,
+        "expected_info_value": 0.471412
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.465915,
+        "potential_local_loss": 0.352416,
+        "conservation_weight": 0.912412,
+        "sampling_bias_risk": 0.284326,
+        "monitoring_coverage_gap": 0.397514,
+        "expected_info_value": 0.891021
+      },
+      "main_species_of_concern": [
+        "SP09",
+        "SP01",
+        "SP03"
+      ],
+      "scientific_reasoning": "Prioritized for potential local loss (0.65), monitoring coverage gap (0.97); top species of concern: SP09, SP01, SP03. Utility derived without ground-truth labels.",
+      "rank": 12
+    },
+    {
+      "site_id": "SITE-005",
+      "region": "CENTRAL",
+      "split": "BLIND",
+      "audit_cost": 4.0,
+      "priority_score": 0.554675,
+      "utility_per_cost": 0.138669,
+      "priority_components": {
+        "prediction_uncertainty": 0.391385,
+        "potential_local_loss": 0.646692,
+        "conservation_weight": 0.712117,
+        "sampling_bias_risk": 0.291014,
+        "monitoring_coverage_gap": 0.80523,
+        "expected_info_value": 0.641631
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.4848,
+        "potential_local_loss": 0.349752,
+        "conservation_weight": 1.185882,
+        "sampling_bias_risk": 0.197637,
+        "monitoring_coverage_gap": 0.354514,
+        "expected_info_value": 1.059715
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP01",
+        "SP05"
+      ],
+      "scientific_reasoning": "Prioritized for potential local loss (0.65), conservation weight (0.71); top species of concern: SP07, SP01, SP05. Utility derived without ground-truth labels.",
+      "rank": 13
+    },
+    {
+      "site_id": "SITE-062",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 1.0,
+      "priority_score": 0.530799,
+      "utility_per_cost": 0.530799,
+      "priority_components": {
+        "prediction_uncertainty": 0.445147,
+        "potential_local_loss": 0.461296,
+        "conservation_weight": 0.594816,
+        "sampling_bias_risk": 0.526597,
+        "monitoring_coverage_gap": 0.755908,
+        "expected_info_value": 0.603858
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.508883,
+        "potential_local_loss": 0.256737,
+        "conservation_weight": 1.008873,
+        "sampling_bias_risk": 0.27081,
+        "monitoring_coverage_gap": 0.34168,
+        "expected_info_value": 1.022281
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP05",
+        "SP03"
+      ],
+      "scientific_reasoning": "Prioritized for potential local loss (0.46), prediction uncertainty (0.45); top species of concern: SP07, SP05, SP03. Utility derived without ground-truth labels.",
+      "rank": 14
+    },
+    {
+      "site_id": "SITE-063",
+      "region": "CENTRAL",
+      "split": "BLIND",
+      "audit_cost": 3.0,
+      "priority_score": 0.528707,
+      "utility_per_cost": 0.176236,
+      "priority_components": {
+        "prediction_uncertainty": 0.569562,
+        "potential_local_loss": 0.4358,
+        "conservation_weight": 0.457293,
+        "sampling_bias_risk": 0.452447,
+        "monitoring_coverage_gap": 0.81046,
+        "expected_info_value": 0.598599
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.564615,
+        "potential_local_loss": 0.243945,
+        "conservation_weight": 0.801349,
+        "sampling_bias_risk": 0.247779,
+        "monitoring_coverage_gap": 0.355875,
+        "expected_info_value": 1.017069
+      },
+      "main_species_of_concern": [
+        "SP01",
+        "SP05",
+        "SP03"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.57), potential local loss (0.44); top species of concern: SP01, SP05, SP03. Utility derived without ground-truth labels.",
+      "rank": 15
+    },
+    {
+      "site_id": "SITE-026",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 1.0,
+      "priority_score": 0.522217,
+      "utility_per_cost": 0.522217,
+      "priority_components": {
+        "prediction_uncertainty": 0.857697,
+        "potential_local_loss": 0.247232,
+        "conservation_weight": 0.26371,
+        "sampling_bias_risk": 0.436727,
+        "monitoring_coverage_gap": 0.780461,
+        "expected_info_value": 0.628732
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.693686,
+        "potential_local_loss": 0.149339,
+        "conservation_weight": 0.50923,
+        "sampling_bias_risk": 0.242896,
+        "monitoring_coverage_gap": 0.348069,
+        "expected_info_value": 1.046932
+      },
+      "main_species_of_concern": [
+        "SP09",
+        "SP03",
+        "SP08"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.86), monitoring coverage gap (0.78); top species of concern: SP09, SP03, SP08. Utility derived without ground-truth labels.",
+      "rank": 16
+    },
+    {
+      "site_id": "SITE-098",
+      "region": "CENTRAL",
+      "split": "BLIND",
+      "audit_cost": 4.0,
+      "priority_score": 0.497051,
+      "utility_per_cost": 0.124263,
+      "priority_components": {
+        "prediction_uncertainty": 0.215721,
+        "potential_local_loss": 0.598368,
+        "conservation_weight": 0.407584,
+        "sampling_bias_risk": 0.938571,
+        "monitoring_coverage_gap": 0.636296,
+        "expected_info_value": 0.279759
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.406111,
+        "potential_local_loss": 0.325507,
+        "conservation_weight": 0.726337,
+        "sampling_bias_risk": 0.398771,
+        "monitoring_coverage_gap": 0.310556,
+        "expected_info_value": 0.701085
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP06",
+        "SP02"
+      ],
+      "scientific_reasoning": "Prioritized for potential local loss (0.60), sampling bias risk (0.94); top species of concern: SP07, SP06, SP02. Utility derived without ground-truth labels.",
+      "rank": 17
+    },
+    {
+      "site_id": "SITE-031",
+      "region": "SOUTH",
+      "split": "BLIND",
+      "audit_cost": 2.0,
+      "priority_score": 0.496511,
+      "utility_per_cost": 0.248255,
+      "priority_components": {
+        "prediction_uncertainty": 0.492835,
+        "potential_local_loss": 0.47592,
+        "conservation_weight": 0.721158,
+        "sampling_bias_risk": 0.474881,
+        "monitoring_coverage_gap": 0.0,
+        "expected_info_value": 0.749167
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.530245,
+        "potential_local_loss": 0.264074,
+        "conservation_weight": 1.199524,
+        "sampling_bias_risk": 0.254747,
+        "monitoring_coverage_gap": 0.144986,
+        "expected_info_value": 1.166288
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP05",
+        "SP04"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.49), potential local loss (0.48); top species of concern: SP07, SP05, SP04. Utility derived without ground-truth labels.",
+      "rank": 18
+    },
+    {
+      "site_id": "SITE-072",
+      "region": "SOUTH",
+      "split": "BLIND",
+      "audit_cost": 3.0,
+      "priority_score": 0.495636,
+      "utility_per_cost": 0.165212,
+      "priority_components": {
+        "prediction_uncertainty": 0.443609,
+        "potential_local_loss": 0.474659,
+        "conservation_weight": 0.679191,
+        "sampling_bias_risk": 0.572468,
+        "monitoring_coverage_gap": 0.115453,
+        "expected_info_value": 0.667751
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.508194,
+        "potential_local_loss": 0.263441,
+        "conservation_weight": 1.136195,
+        "sampling_bias_risk": 0.285058,
+        "monitoring_coverage_gap": 0.175028,
+        "expected_info_value": 1.085601
+      },
+      "main_species_of_concern": [
+        "SP09",
+        "SP04",
+        "SP05"
+      ],
+      "scientific_reasoning": "Prioritized for potential local loss (0.47), prediction uncertainty (0.44); top species of concern: SP09, SP04, SP05. Utility derived without ground-truth labels.",
+      "rank": 19
+    },
+    {
+      "site_id": "SITE-049",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 5.0,
+      "priority_score": 0.485714,
+      "utility_per_cost": 0.097143,
+      "priority_components": {
+        "prediction_uncertainty": 0.681355,
+        "potential_local_loss": 0.130739,
+        "conservation_weight": 0.516103,
+        "sampling_bias_risk": 0.328473,
+        "monitoring_coverage_gap": 0.815371,
+        "expected_info_value": 0.744667
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.614693,
+        "potential_local_loss": 0.090893,
+        "conservation_weight": 0.890094,
+        "sampling_bias_risk": 0.209272,
+        "monitoring_coverage_gap": 0.357153,
+        "expected_info_value": 1.161828
+      },
+      "main_species_of_concern": [
+        "SP01",
+        "SP07",
+        "SP09"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.68), monitoring coverage gap (0.82); top species of concern: SP01, SP07, SP09. Utility derived without ground-truth labels.",
+      "rank": 20
+    },
+    {
+      "site_id": "SITE-011",
+      "region": "CENTRAL",
+      "split": "BLIND",
+      "audit_cost": 4.0,
+      "priority_score": 0.470271,
+      "utility_per_cost": 0.117568,
+      "priority_components": {
+        "prediction_uncertainty": 0.596534,
+        "potential_local_loss": 0.214046,
+        "conservation_weight": 0.475191,
+        "sampling_bias_risk": 0.336341,
+        "monitoring_coverage_gap": 0.822685,
+        "expected_info_value": 0.636275
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.576697,
+        "potential_local_loss": 0.132689,
+        "conservation_weight": 0.828357,
+        "sampling_bias_risk": 0.211716,
+        "monitoring_coverage_gap": 0.359056,
+        "expected_info_value": 1.054407
+      },
+      "main_species_of_concern": [
+        "SP01",
+        "SP07",
+        "SP09"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.60), monitoring coverage gap (0.82); top species of concern: SP01, SP07, SP09. Utility derived without ground-truth labels.",
+      "rank": 21
+    },
+    {
+      "site_id": "SITE-041",
+      "region": "CENTRAL",
+      "split": "BLIND",
+      "audit_cost": 1.0,
+      "priority_score": 0.456359,
+      "utility_per_cost": 0.456359,
+      "priority_components": {
+        "prediction_uncertainty": 0.407719,
+        "potential_local_loss": 0.380535,
+        "conservation_weight": 0.628928,
+        "sampling_bias_risk": 0.161019,
+        "monitoring_coverage_gap": 0.812597,
+        "expected_info_value": 0.595434
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.492117,
+        "potential_local_loss": 0.216218,
+        "conservation_weight": 1.060349,
+        "sampling_bias_risk": 0.15726,
+        "monitoring_coverage_gap": 0.356431,
+        "expected_info_value": 1.013932
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP09",
+        "SP04"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.41), potential local loss (0.38); top species of concern: SP07, SP09, SP04. Utility derived without ground-truth labels.",
+      "rank": 22
+    },
+    {
+      "site_id": "SITE-032",
+      "region": "CENTRAL",
+      "split": "BLIND",
+      "audit_cost": 5.0,
+      "priority_score": 0.455659,
+      "utility_per_cost": 0.091132,
+      "priority_components": {
+        "prediction_uncertainty": 0.372528,
+        "potential_local_loss": 0.392723,
+        "conservation_weight": 0.609284,
+        "sampling_bias_risk": 0.255647,
+        "monitoring_coverage_gap": 0.797651,
+        "expected_info_value": 0.548414
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.476353,
+        "potential_local_loss": 0.222333,
+        "conservation_weight": 1.030706,
+        "sampling_bias_risk": 0.186652,
+        "monitoring_coverage_gap": 0.352542,
+        "expected_info_value": 0.967333
+      },
+      "main_species_of_concern": [
+        "SP01",
+        "SP05",
+        "SP04"
+      ],
+      "scientific_reasoning": "Prioritized for potential local loss (0.39), prediction uncertainty (0.37); top species of concern: SP01, SP05, SP04. Utility derived without ground-truth labels.",
+      "rank": 23
+    },
+    {
+      "site_id": "SITE-082",
+      "region": "CENTRAL",
+      "split": "BLIND",
+      "audit_cost": 4.0,
+      "priority_score": 0.453194,
+      "utility_per_cost": 0.113298,
+      "priority_components": {
+        "prediction_uncertainty": 0.630939,
+        "potential_local_loss": 0.193295,
+        "conservation_weight": 0.267083,
+        "sampling_bias_risk": 0.477109,
+        "monitoring_coverage_gap": 0.877979,
+        "expected_info_value": 0.477084
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.592109,
+        "potential_local_loss": 0.122278,
+        "conservation_weight": 0.51432,
+        "sampling_bias_risk": 0.255439,
+        "monitoring_coverage_gap": 0.373444,
+        "expected_info_value": 0.896642
+      },
+      "main_species_of_concern": [
+        "SP09",
+        "SP01",
+        "SP08"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.63), monitoring coverage gap (0.88); top species of concern: SP09, SP01, SP08. Utility derived without ground-truth labels.",
+      "rank": 24
+    },
+    {
+      "site_id": "SITE-095",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 5.0,
+      "priority_score": 0.449667,
+      "utility_per_cost": 0.089933,
+      "priority_components": {
+        "prediction_uncertainty": 0.767043,
+        "potential_local_loss": 0.105872,
+        "conservation_weight": 0.125998,
+        "sampling_bias_risk": 0.544938,
+        "monitoring_coverage_gap": 0.878033,
+        "expected_info_value": 0.429947
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.653077,
+        "potential_local_loss": 0.078417,
+        "conservation_weight": 0.301421,
+        "sampling_bias_risk": 0.276507,
+        "monitoring_coverage_gap": 0.373458,
+        "expected_info_value": 0.849928
+      },
+      "main_species_of_concern": [
+        "SP03",
+        "SP08",
+        "SP07"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.77), monitoring coverage gap (0.88); top species of concern: SP03, SP08, SP07. Utility derived without ground-truth labels.",
+      "rank": 25
+    },
+    {
+      "site_id": "SITE-009",
+      "region": "SOUTH",
+      "split": "BLIND",
+      "audit_cost": 1.0,
+      "priority_score": 0.447001,
+      "utility_per_cost": 0.447001,
+      "priority_components": {
+        "prediction_uncertainty": 0.252614,
+        "potential_local_loss": 0.491445,
+        "conservation_weight": 0.359264,
+        "sampling_bias_risk": 1.0,
+        "monitoring_coverage_gap": 0.293514,
+        "expected_info_value": 0.277451
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.422637,
+        "potential_local_loss": 0.271863,
+        "conservation_weight": 0.653423,
+        "sampling_bias_risk": 0.417851,
+        "monitoring_coverage_gap": 0.221361,
+        "expected_info_value": 0.698798
+      },
+      "main_species_of_concern": [
+        "SP09",
+        "SP03",
+        "SP02"
+      ],
+      "scientific_reasoning": "Prioritized for sampling bias risk (1.00), potential local loss (0.49); top species of concern: SP09, SP03, SP02. Utility derived without ground-truth labels.",
+      "rank": 26
+    },
+    {
+      "site_id": "SITE-101",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 3.0,
+      "priority_score": 0.435485,
+      "utility_per_cost": 0.145162,
+      "priority_components": {
+        "prediction_uncertainty": 0.671508,
+        "potential_local_loss": 0.230075,
+        "conservation_weight": 0.374628,
+        "sampling_bias_risk": 0.160755,
+        "monitoring_coverage_gap": 0.693031,
+        "expected_info_value": 0.604789
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.610282,
+        "potential_local_loss": 0.140731,
+        "conservation_weight": 0.676607,
+        "sampling_bias_risk": 0.157178,
+        "monitoring_coverage_gap": 0.325319,
+        "expected_info_value": 1.023203
+      },
+      "main_species_of_concern": [
+        "SP05",
+        "SP09",
+        "SP04"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.67), monitoring coverage gap (0.69); top species of concern: SP05, SP09, SP04. Utility derived without ground-truth labels.",
+      "rank": 27
+    },
+    {
+      "site_id": "SITE-001",
+      "region": "CENTRAL",
+      "split": "BLIND",
+      "audit_cost": 2.0,
+      "priority_score": 0.432934,
+      "utility_per_cost": 0.216467,
+      "priority_components": {
+        "prediction_uncertainty": 0.296047,
+        "potential_local_loss": 0.376512,
+        "conservation_weight": 0.680802,
+        "sampling_bias_risk": 0.180793,
+        "monitoring_coverage_gap": 0.829195,
+        "expected_info_value": 0.526356
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.442093,
+        "potential_local_loss": 0.2142,
+        "conservation_weight": 1.138627,
+        "sampling_bias_risk": 0.163402,
+        "monitoring_coverage_gap": 0.36075,
+        "expected_info_value": 0.945473
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP03",
+        "SP04"
+      ],
+      "scientific_reasoning": "Prioritized for conservation weight (0.68), potential local loss (0.38); top species of concern: SP07, SP03, SP04. Utility derived without ground-truth labels.",
+      "rank": 28
+    },
+    {
+      "site_id": "SITE-040",
+      "region": "CENTRAL",
+      "split": "BLIND",
+      "audit_cost": 1.0,
+      "priority_score": 0.430735,
+      "utility_per_cost": 0.430735,
+      "priority_components": {
+        "prediction_uncertainty": 0.283056,
+        "potential_local_loss": 0.507301,
+        "conservation_weight": 0.346361,
+        "sampling_bias_risk": 0.554632,
+        "monitoring_coverage_gap": 0.688335,
+        "expected_info_value": 0.291631
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.436274,
+        "potential_local_loss": 0.279818,
+        "conservation_weight": 0.633952,
+        "sampling_bias_risk": 0.279518,
+        "monitoring_coverage_gap": 0.324097,
+        "expected_info_value": 0.712851
+      },
+      "main_species_of_concern": [
+        "SP05",
+        "SP08",
+        "SP06"
+      ],
+      "scientific_reasoning": "Prioritized for potential local loss (0.51), sampling bias risk (0.55); top species of concern: SP05, SP08, SP06. Utility derived without ground-truth labels.",
+      "rank": 29
+    },
+    {
+      "site_id": "SITE-067",
+      "region": "SOUTH",
+      "split": "BLIND",
+      "audit_cost": 3.0,
+      "priority_score": 0.428276,
+      "utility_per_cost": 0.142759,
+      "priority_components": {
+        "prediction_uncertainty": 0.192933,
+        "potential_local_loss": 0.619848,
+        "conservation_weight": 0.779208,
+        "sampling_bias_risk": 0.121054,
+        "monitoring_coverage_gap": 0.414409,
+        "expected_info_value": 0.486001
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.395903,
+        "potential_local_loss": 0.336284,
+        "conservation_weight": 1.287123,
+        "sampling_bias_risk": 0.144847,
+        "monitoring_coverage_gap": 0.252819,
+        "expected_info_value": 0.905479
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP01",
+        "SP05"
+      ],
+      "scientific_reasoning": "Prioritized for potential local loss (0.62), conservation weight (0.78); top species of concern: SP07, SP01, SP05. Utility derived without ground-truth labels.",
+      "rank": 30
+    },
+    {
+      "site_id": "SITE-021",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 5.0,
+      "priority_score": 0.427452,
+      "utility_per_cost": 0.08549,
+      "priority_components": {
+        "prediction_uncertainty": 0.587077,
+        "potential_local_loss": 0.194979,
+        "conservation_weight": 0.370089,
+        "sampling_bias_risk": 0.309162,
+        "monitoring_coverage_gap": 0.763652,
+        "expected_info_value": 0.536848
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.572461,
+        "potential_local_loss": 0.123123,
+        "conservation_weight": 0.669757,
+        "sampling_bias_risk": 0.203274,
+        "monitoring_coverage_gap": 0.343695,
+        "expected_info_value": 0.955871
+      },
+      "main_species_of_concern": [
+        "SP03",
+        "SP09",
+        "SP04"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.59), monitoring coverage gap (0.76); top species of concern: SP03, SP09, SP04. Utility derived without ground-truth labels.",
+      "rank": 31
+    },
+    {
+      "site_id": "SITE-117",
+      "region": "CENTRAL",
+      "split": "BLIND",
+      "audit_cost": 3.0,
+      "priority_score": 0.410689,
+      "utility_per_cost": 0.136896,
+      "priority_components": {
+        "prediction_uncertainty": 0.344092,
+        "potential_local_loss": 0.278171,
+        "conservation_weight": 0.47118,
+        "sampling_bias_risk": 0.347516,
+        "monitoring_coverage_gap": 0.89837,
+        "expected_info_value": 0.424821
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.463615,
+        "potential_local_loss": 0.164861,
+        "conservation_weight": 0.822305,
+        "sampling_bias_risk": 0.215187,
+        "monitoring_coverage_gap": 0.37875,
+        "expected_info_value": 0.844847
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP04",
+        "SP08"
+      ],
+      "scientific_reasoning": "Prioritized for monitoring coverage gap (0.90), prediction uncertainty (0.34); top species of concern: SP07, SP04, SP08. Utility derived without ground-truth labels.",
+      "rank": 32
+    },
+    {
+      "site_id": "SITE-022",
+      "region": "CENTRAL",
+      "split": "BLIND",
+      "audit_cost": 4.0,
+      "priority_score": 0.40652,
+      "utility_per_cost": 0.10163,
+      "priority_components": {
+        "prediction_uncertainty": 0.39708,
+        "potential_local_loss": 0.270473,
+        "conservation_weight": 0.569785,
+        "sampling_bias_risk": 0.0,
+        "monitoring_coverage_gap": 1.0,
+        "expected_info_value": 0.541638
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.487351,
+        "potential_local_loss": 0.160999,
+        "conservation_weight": 0.971101,
+        "sampling_bias_risk": 0.107247,
+        "monitoring_coverage_gap": 0.405195,
+        "expected_info_value": 0.960618
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP05",
+        "SP04"
+      ],
+      "scientific_reasoning": "Prioritized for monitoring coverage gap (1.00), prediction uncertainty (0.40); top species of concern: SP07, SP05, SP04. Utility derived without ground-truth labels.",
+      "rank": 33
+    },
+    {
+      "site_id": "SITE-030",
+      "region": "SOUTH",
+      "split": "BLIND",
+      "audit_cost": 3.0,
+      "priority_score": 0.403641,
+      "utility_per_cost": 0.134547,
+      "priority_components": {
+        "prediction_uncertainty": 0.24434,
+        "potential_local_loss": 0.50772,
+        "conservation_weight": 0.550897,
+        "sampling_bias_risk": 0.545882,
+        "monitoring_coverage_gap": 0.117586,
+        "expected_info_value": 0.393508
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.418931,
+        "potential_local_loss": 0.280028,
+        "conservation_weight": 0.942599,
+        "sampling_bias_risk": 0.2768,
+        "monitoring_coverage_gap": 0.175583,
+        "expected_info_value": 0.813815
+      },
+      "main_species_of_concern": [
+        "SP01",
+        "SP09",
+        "SP06"
+      ],
+      "scientific_reasoning": "Prioritized for potential local loss (0.51), conservation weight (0.55); top species of concern: SP01, SP09, SP06. Utility derived without ground-truth labels.",
+      "rank": 34
+    },
+    {
+      "site_id": "SITE-102",
+      "region": "CENTRAL",
+      "split": "BLIND",
+      "audit_cost": 4.0,
+      "priority_score": 0.399494,
+      "utility_per_cost": 0.099874,
+      "priority_components": {
+        "prediction_uncertainty": 0.452074,
+        "potential_local_loss": 0.212563,
+        "conservation_weight": 0.368593,
+        "sampling_bias_risk": 0.33893,
+        "monitoring_coverage_gap": 0.838268,
+        "expected_info_value": 0.433791
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.511986,
+        "potential_local_loss": 0.131945,
+        "conservation_weight": 0.6675,
+        "sampling_bias_risk": 0.21252,
+        "monitoring_coverage_gap": 0.363111,
+        "expected_info_value": 0.853737
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP01",
+        "SP08"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.45), monitoring coverage gap (0.84); top species of concern: SP07, SP01, SP08. Utility derived without ground-truth labels.",
+      "rank": 35
+    },
+    {
+      "site_id": "SITE-010",
+      "region": "SOUTH",
+      "split": "BLIND",
+      "audit_cost": 5.0,
+      "priority_score": 0.394747,
+      "utility_per_cost": 0.078949,
+      "priority_components": {
+        "prediction_uncertainty": 0.246747,
+        "potential_local_loss": 0.636493,
+        "conservation_weight": 0.617001,
+        "sampling_bias_risk": 0.169441,
+        "monitoring_coverage_gap": 0.121806,
+        "expected_info_value": 0.437897
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.420009,
+        "potential_local_loss": 0.344635,
+        "conservation_weight": 1.04235,
+        "sampling_bias_risk": 0.159876,
+        "monitoring_coverage_gap": 0.176681,
+        "expected_info_value": 0.857806
+      },
+      "main_species_of_concern": [
+        "SP04",
+        "SP01",
+        "SP03"
+      ],
+      "scientific_reasoning": "Prioritized for potential local loss (0.64), conservation weight (0.62); top species of concern: SP04, SP01, SP03. Utility derived without ground-truth labels.",
+      "rank": 36
+    },
+    {
+      "site_id": "SITE-044",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 2.0,
+      "priority_score": 0.388377,
+      "utility_per_cost": 0.194188,
+      "priority_components": {
+        "prediction_uncertainty": 0.266693,
+        "potential_local_loss": 0.399197,
+        "conservation_weight": 0.202025,
+        "sampling_bias_risk": 0.74425,
+        "monitoring_coverage_gap": 0.614356,
+        "expected_info_value": 0.185275
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.428944,
+        "potential_local_loss": 0.225581,
+        "conservation_weight": 0.416147,
+        "sampling_bias_risk": 0.338414,
+        "monitoring_coverage_gap": 0.304847,
+        "expected_info_value": 0.607447
+      },
+      "main_species_of_concern": [
+        "SP03",
+        "SP02",
+        "SP06"
+      ],
+      "scientific_reasoning": "Prioritized for sampling bias risk (0.74), potential local loss (0.40); top species of concern: SP03, SP02, SP06. Utility derived without ground-truth labels.",
+      "rank": 37
+    },
+    {
+      "site_id": "SITE-043",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 3.0,
+      "priority_score": 0.386889,
+      "utility_per_cost": 0.128963,
+      "priority_components": {
+        "prediction_uncertainty": 0.631167,
+        "potential_local_loss": 0.080152,
+        "conservation_weight": 0.166085,
+        "sampling_bias_risk": 0.430889,
+        "monitoring_coverage_gap": 0.808965,
+        "expected_info_value": 0.386166
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.592211,
+        "potential_local_loss": 0.065513,
+        "conservation_weight": 0.361913,
+        "sampling_bias_risk": 0.241083,
+        "monitoring_coverage_gap": 0.355486,
+        "expected_info_value": 0.806539
+      },
+      "main_species_of_concern": [
+        "SP03",
+        "SP08",
+        "SP06"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.63), monitoring coverage gap (0.81); top species of concern: SP03, SP08, SP06. Utility derived without ground-truth labels.",
+      "rank": 38
+    },
+    {
+      "site_id": "SITE-077",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 1.0,
+      "priority_score": 0.378641,
+      "utility_per_cost": 0.378641,
+      "priority_components": {
+        "prediction_uncertainty": 0.652926,
+        "potential_local_loss": 0.111586,
+        "conservation_weight": 0.104359,
+        "sampling_bias_risk": 0.302894,
+        "monitoring_coverage_gap": 0.921267,
+        "expected_info_value": 0.342985
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.601958,
+        "potential_local_loss": 0.081284,
+        "conservation_weight": 0.268768,
+        "sampling_bias_risk": 0.201327,
+        "monitoring_coverage_gap": 0.384708,
+        "expected_info_value": 0.763745
+      },
+      "main_species_of_concern": [
+        "SP10",
+        "SP08",
+        "SP02"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.65), monitoring coverage gap (0.92); top species of concern: SP10, SP08, SP02. Utility derived without ground-truth labels.",
+      "rank": 39
+    },
+    {
+      "site_id": "SITE-074",
+      "region": "CENTRAL",
+      "split": "BLIND",
+      "audit_cost": 1.0,
+      "priority_score": 0.377099,
+      "utility_per_cost": 0.377099,
+      "priority_components": {
+        "prediction_uncertainty": 0.14829,
+        "potential_local_loss": 0.411977,
+        "conservation_weight": 0.461038,
+        "sampling_bias_risk": 0.470525,
+        "monitoring_coverage_gap": 0.715237,
+        "expected_info_value": 0.257738
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.375905,
+        "potential_local_loss": 0.231993,
+        "conservation_weight": 0.807001,
+        "sampling_bias_risk": 0.253394,
+        "monitoring_coverage_gap": 0.331097,
+        "expected_info_value": 0.679261
+      },
+      "main_species_of_concern": [
+        "SP01",
+        "SP04",
+        "SP06"
+      ],
+      "scientific_reasoning": "Prioritized for potential local loss (0.41), monitoring coverage gap (0.72); top species of concern: SP01, SP04, SP06. Utility derived without ground-truth labels.",
+      "rank": 40
+    },
+    {
+      "site_id": "SITE-007",
+      "region": "SOUTH",
+      "split": "BLIND",
+      "audit_cost": 4.0,
+      "priority_score": 0.374728,
+      "utility_per_cost": 0.093682,
+      "priority_components": {
+        "prediction_uncertainty": 0.439709,
+        "potential_local_loss": 0.215646,
+        "conservation_weight": 0.308252,
+        "sampling_bias_risk": 0.608299,
+        "monitoring_coverage_gap": 0.356125,
+        "expected_info_value": 0.37794
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.506447,
+        "potential_local_loss": 0.133492,
+        "conservation_weight": 0.576445,
+        "sampling_bias_risk": 0.296187,
+        "monitoring_coverage_gap": 0.237653,
+        "expected_info_value": 0.798386
+      },
+      "main_species_of_concern": [
+        "SP03",
+        "SP04",
+        "SP08"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.44), sampling bias risk (0.61); top species of concern: SP03, SP04, SP08. Utility derived without ground-truth labels.",
+      "rank": 41
+    },
+    {
+      "site_id": "SITE-029",
+      "region": "CENTRAL",
+      "split": "BLIND",
+      "audit_cost": 5.0,
+      "priority_score": 0.364543,
+      "utility_per_cost": 0.072909,
+      "priority_components": {
+        "prediction_uncertainty": 0.225798,
+        "potential_local_loss": 0.424038,
+        "conservation_weight": 0.233708,
+        "sampling_bias_risk": 0.583006,
+        "monitoring_coverage_gap": 0.616866,
+        "expected_info_value": 0.178908
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.410625,
+        "potential_local_loss": 0.238044,
+        "conservation_weight": 0.463957,
+        "sampling_bias_risk": 0.288331,
+        "monitoring_coverage_gap": 0.3055,
+        "expected_info_value": 0.601137
+      },
+      "main_species_of_concern": [
+        "SP03",
+        "SP08",
+        "SP10"
+      ],
+      "scientific_reasoning": "Prioritized for potential local loss (0.42), sampling bias risk (0.58); top species of concern: SP03, SP08, SP10. Utility derived without ground-truth labels.",
+      "rank": 42
+    },
+    {
+      "site_id": "SITE-094",
+      "region": "CENTRAL",
+      "split": "BLIND",
+      "audit_cost": 3.0,
+      "priority_score": 0.354477,
+      "utility_per_cost": 0.118159,
+      "priority_components": {
+        "prediction_uncertainty": 0.290584,
+        "potential_local_loss": 0.24496,
+        "conservation_weight": 0.194734,
+        "sampling_bias_risk": 0.572868,
+        "monitoring_coverage_gap": 0.858817,
+        "expected_info_value": 0.195688
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.439646,
+        "potential_local_loss": 0.148199,
+        "conservation_weight": 0.405145,
+        "sampling_bias_risk": 0.285182,
+        "monitoring_coverage_gap": 0.368458,
+        "expected_info_value": 0.617767
+      },
+      "main_species_of_concern": [
+        "SP03",
+        "SP08",
+        "SP02"
+      ],
+      "scientific_reasoning": "Prioritized for sampling bias risk (0.57), monitoring coverage gap (0.86); top species of concern: SP03, SP08, SP02. Utility derived without ground-truth labels.",
+      "rank": 43
+    },
+    {
+      "site_id": "SITE-089",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 3.0,
+      "priority_score": 0.35236,
+      "utility_per_cost": 0.117453,
+      "priority_components": {
+        "prediction_uncertainty": 0.616833,
+        "potential_local_loss": 0.056758,
+        "conservation_weight": 0.276131,
+        "sampling_bias_risk": 0.122049,
+        "monitoring_coverage_gap": 0.766853,
+        "expected_info_value": 0.4755
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.58579,
+        "potential_local_loss": 0.053776,
+        "conservation_weight": 0.527973,
+        "sampling_bias_risk": 0.145156,
+        "monitoring_coverage_gap": 0.344528,
+        "expected_info_value": 0.895072
+      },
+      "main_species_of_concern": [
+        "SP01",
+        "SP09",
+        "SP03"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.62), monitoring coverage gap (0.77); top species of concern: SP01, SP09, SP03. Utility derived without ground-truth labels.",
+      "rank": 44
+    },
+    {
+      "site_id": "SITE-028",
+      "region": "SOUTH",
+      "split": "BLIND",
+      "audit_cost": 2.0,
+      "priority_score": 0.344954,
+      "utility_per_cost": 0.172477,
+      "priority_components": {
+        "prediction_uncertainty": 0.53206,
+        "potential_local_loss": 0.155273,
+        "conservation_weight": 0.270374,
+        "sampling_bias_risk": 0.379129,
+        "monitoring_coverage_gap": 0.344807,
+        "expected_info_value": 0.412149
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.547816,
+        "potential_local_loss": 0.103202,
+        "conservation_weight": 0.519286,
+        "sampling_bias_risk": 0.225006,
+        "monitoring_coverage_gap": 0.234708,
+        "expected_info_value": 0.832289
+      },
+      "main_species_of_concern": [
+        "SP03",
+        "SP05",
+        "SP08"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.53), sampling bias risk (0.38); top species of concern: SP03, SP05, SP08. Utility derived without ground-truth labels.",
+      "rank": 45
+    },
+    {
+      "site_id": "SITE-038",
+      "region": "CENTRAL",
+      "split": "BLIND",
+      "audit_cost": 3.0,
+      "priority_score": 0.341994,
+      "utility_per_cost": 0.113998,
+      "priority_components": {
+        "prediction_uncertainty": 0.349017,
+        "potential_local_loss": 0.166889,
+        "conservation_weight": 0.296303,
+        "sampling_bias_risk": 0.333698,
+        "monitoring_coverage_gap": 0.880331,
+        "expected_info_value": 0.304841
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.465821,
+        "potential_local_loss": 0.10903,
+        "conservation_weight": 0.558413,
+        "sampling_bias_risk": 0.210895,
+        "monitoring_coverage_gap": 0.374056,
+        "expected_info_value": 0.725942
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP08",
+        "SP06"
+      ],
+      "scientific_reasoning": "Prioritized for monitoring coverage gap (0.88), prediction uncertainty (0.35); top species of concern: SP07, SP08, SP06. Utility derived without ground-truth labels.",
+      "rank": 46
+    },
+    {
+      "site_id": "SITE-087",
+      "region": "SOUTH",
+      "split": "BLIND",
+      "audit_cost": 3.0,
+      "priority_score": 0.340589,
+      "utility_per_cost": 0.11353,
+      "priority_components": {
+        "prediction_uncertainty": 0.512192,
+        "potential_local_loss": 0.140808,
+        "conservation_weight": 0.430377,
+        "sampling_bias_risk": 0.30602,
+        "monitoring_coverage_gap": 0.138992,
+        "expected_info_value": 0.5298
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.538916,
+        "potential_local_loss": 0.095945,
+        "conservation_weight": 0.760732,
+        "sampling_bias_risk": 0.202298,
+        "monitoring_coverage_gap": 0.181153,
+        "expected_info_value": 0.948886
+      },
+      "main_species_of_concern": [
+        "SP04",
+        "SP09",
+        "SP03"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.51), conservation weight (0.43); top species of concern: SP04, SP09, SP03. Utility derived without ground-truth labels.",
+      "rank": 47
+    },
+    {
+      "site_id": "SITE-116",
+      "region": "CENTRAL",
+      "split": "BLIND",
+      "audit_cost": 4.0,
+      "priority_score": 0.335292,
+      "utility_per_cost": 0.083823,
+      "priority_components": {
+        "prediction_uncertainty": 0.057535,
+        "potential_local_loss": 0.294317,
+        "conservation_weight": 0.273643,
+        "sampling_bias_risk": 0.775241,
+        "monitoring_coverage_gap": 0.812009,
+        "expected_info_value": 0.087952
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.335251,
+        "potential_local_loss": 0.172962,
+        "conservation_weight": 0.52422,
+        "sampling_bias_risk": 0.34804,
+        "monitoring_coverage_gap": 0.356278,
+        "expected_info_value": 0.510996
+      },
+      "main_species_of_concern": [
+        "SP01",
+        "SP03",
+        "SP08"
+      ],
+      "scientific_reasoning": "Prioritized for sampling bias risk (0.78), monitoring coverage gap (0.81); top species of concern: SP01, SP03, SP08. Utility derived without ground-truth labels.",
+      "rank": 48
+    },
+    {
+      "site_id": "SITE-078",
+      "region": "NORTH",
+      "split": "BLIND",
+      "audit_cost": 5.0,
+      "priority_score": 0.331698,
+      "utility_per_cost": 0.06634,
+      "priority_components": {
+        "prediction_uncertainty": 0.098772,
+        "potential_local_loss": 0.424903,
+        "conservation_weight": 0.370113,
+        "sampling_bias_risk": 0.285083,
+        "monitoring_coverage_gap": 0.856684,
+        "expected_info_value": 0.16832
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.353723,
+        "potential_local_loss": 0.238478,
+        "conservation_weight": 0.669793,
+        "sampling_bias_risk": 0.195795,
+        "monitoring_coverage_gap": 0.367903,
+        "expected_info_value": 0.590644
+      },
+      "main_species_of_concern": [
+        "SP01",
+        "SP09",
+        "SP02"
+      ],
+      "scientific_reasoning": "Prioritized for potential local loss (0.42), monitoring coverage gap (0.86); top species of concern: SP01, SP09, SP02. Utility derived without ground-truth labels.",
+      "rank": 49
+    },
+    {
+      "site_id": "SITE-096",
+      "region": "SOUTH",
+      "split": "BLIND",
+      "audit_cost": 1.0,
+      "priority_score": 0.329903,
+      "utility_per_cost": 0.329903,
+      "priority_components": {
+        "prediction_uncertainty": 0.235987,
+        "potential_local_loss": 0.335008,
+        "conservation_weight": 0.580403,
+        "sampling_bias_risk": 0.301934,
+        "monitoring_coverage_gap": 0.143208,
+        "expected_info_value": 0.404826
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.415189,
+        "potential_local_loss": 0.193377,
+        "conservation_weight": 0.987123,
+        "sampling_bias_risk": 0.201029,
+        "monitoring_coverage_gap": 0.18225,
+        "expected_info_value": 0.825032
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP03",
+        "SP01"
+      ],
+      "scientific_reasoning": "Prioritized for conservation weight (0.58), potential local loss (0.34); top species of concern: SP07, SP03, SP01. Utility derived without ground-truth labels.",
+      "rank": 50
+    },
+    {
+      "site_id": "SITE-065",
+      "region": "SOUTH",
+      "split": "BLIND",
+      "audit_cost": 3.0,
+      "priority_score": 0.315541,
+      "utility_per_cost": 0.10518,
+      "priority_components": {
+        "prediction_uncertainty": 0.27145,
+        "potential_local_loss": 0.291146,
+        "conservation_weight": 0.348546,
+        "sampling_bias_risk": 0.428645,
+        "monitoring_coverage_gap": 0.298641,
+        "expected_info_value": 0.284495
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.431075,
+        "potential_local_loss": 0.171371,
+        "conservation_weight": 0.637248,
+        "sampling_bias_risk": 0.240386,
+        "monitoring_coverage_gap": 0.222695,
+        "expected_info_value": 0.705778
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP06",
+        "SP03"
+      ],
+      "scientific_reasoning": "Prioritized for potential local loss (0.29), prediction uncertainty (0.27); top species of concern: SP07, SP06, SP03. Utility derived without ground-truth labels.",
+      "rank": 51
+    },
+    {
+      "site_id": "SITE-099",
+      "region": "SOUTH",
+      "split": "BLIND",
+      "audit_cost": 1.0,
+      "priority_score": 0.278491,
+      "utility_per_cost": 0.278491,
+      "priority_components": {
+        "prediction_uncertainty": 0.4635,
+        "potential_local_loss": 0.029852,
+        "conservation_weight": 0.193093,
+        "sampling_bias_risk": 0.343421,
+        "monitoring_coverage_gap": 0.44254,
+        "expected_info_value": 0.304219
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.517104,
+        "potential_local_loss": 0.040277,
+        "conservation_weight": 0.402668,
+        "sampling_bias_risk": 0.213915,
+        "monitoring_coverage_gap": 0.260139,
+        "expected_info_value": 0.725326
+      },
+      "main_species_of_concern": [
+        "SP07",
+        "SP08",
+        "SP06"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.46), sampling bias risk (0.34); top species of concern: SP07, SP08, SP06. Utility derived without ground-truth labels.",
+      "rank": 52
+    },
+    {
+      "site_id": "SITE-088",
+      "region": "SOUTH",
+      "split": "BLIND",
+      "audit_cost": 1.0,
+      "priority_score": 0.276705,
+      "utility_per_cost": 0.276705,
+      "priority_components": {
+        "prediction_uncertainty": 0.185319,
+        "potential_local_loss": 0.267005,
+        "conservation_weight": 0.249127,
+        "sampling_bias_risk": 0.676601,
+        "monitoring_coverage_gap": 0.086308,
+        "expected_info_value": 0.161337
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.392492,
+        "potential_local_loss": 0.159259,
+        "conservation_weight": 0.487224,
+        "sampling_bias_risk": 0.317402,
+        "monitoring_coverage_gap": 0.167444,
+        "expected_info_value": 0.583724
+      },
+      "main_species_of_concern": [
+        "SP03",
+        "SP08",
+        "SP09"
+      ],
+      "scientific_reasoning": "Prioritized for sampling bias risk (0.68), potential local loss (0.27); top species of concern: SP03, SP08, SP09. Utility derived without ground-truth labels.",
+      "rank": 53
+    },
+    {
+      "site_id": "SITE-085",
+      "region": "SOUTH",
+      "split": "BLIND",
+      "audit_cost": 4.0,
+      "priority_score": 0.256227,
+      "utility_per_cost": 0.064057,
+      "priority_components": {
+        "prediction_uncertainty": 0.026362,
+        "potential_local_loss": 0.318004,
+        "conservation_weight": 0.287612,
+        "sampling_bias_risk": 0.705017,
+        "monitoring_coverage_gap": 0.1391,
+        "expected_info_value": 0.073309
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.321287,
+        "potential_local_loss": 0.184846,
+        "conservation_weight": 0.545298,
+        "sampling_bias_risk": 0.326228,
+        "monitoring_coverage_gap": 0.181181,
+        "expected_info_value": 0.496484
+      },
+      "main_species_of_concern": [
+        "SP03",
+        "SP04",
+        "SP06"
+      ],
+      "scientific_reasoning": "Prioritized for sampling bias risk (0.71), potential local loss (0.32); top species of concern: SP03, SP04, SP06. Utility derived without ground-truth labels.",
+      "rank": 54
+    },
+    {
+      "site_id": "SITE-034",
+      "region": "SOUTH",
+      "split": "BLIND",
+      "audit_cost": 4.0,
+      "priority_score": 0.244994,
+      "utility_per_cost": 0.061248,
+      "priority_components": {
+        "prediction_uncertainty": 0.133056,
+        "potential_local_loss": 0.289845,
+        "conservation_weight": 0.245987,
+        "sampling_bias_risk": 0.471411,
+        "monitoring_coverage_gap": 0.192153,
+        "expected_info_value": 0.124441
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.369081,
+        "potential_local_loss": 0.170718,
+        "conservation_weight": 0.482486,
+        "sampling_bias_risk": 0.253669,
+        "monitoring_coverage_gap": 0.194986,
+        "expected_info_value": 0.547158
+      },
+      "main_species_of_concern": [
+        "SP03",
+        "SP08",
+        "SP06"
+      ],
+      "scientific_reasoning": "Prioritized for potential local loss (0.29), sampling bias risk (0.47); top species of concern: SP03, SP08, SP06. Utility derived without ground-truth labels.",
+      "rank": 55
+    },
+    {
+      "site_id": "SITE-120",
+      "region": "SOUTH",
+      "split": "BLIND",
+      "audit_cost": 5.0,
+      "priority_score": 0.233195,
+      "utility_per_cost": 0.046639,
+      "priority_components": {
+        "prediction_uncertainty": 0.310774,
+        "potential_local_loss": 0.097576,
+        "conservation_weight": 0.241707,
+        "sampling_bias_risk": 0.262994,
+        "monitoring_coverage_gap": 0.313425,
+        "expected_info_value": 0.240602
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.44869,
+        "potential_local_loss": 0.074255,
+        "conservation_weight": 0.476027,
+        "sampling_bias_risk": 0.188934,
+        "monitoring_coverage_gap": 0.226542,
+        "expected_info_value": 0.662279
+      },
+      "main_species_of_concern": [
+        "SP04",
+        "SP08",
+        "SP03"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.31), sampling bias risk (0.26); top species of concern: SP04, SP08, SP03. Utility derived without ground-truth labels.",
+      "rank": 56
+    },
+    {
+      "site_id": "SITE-083",
+      "region": "SOUTH",
+      "split": "BLIND",
+      "audit_cost": 1.0,
+      "priority_score": 0.196879,
+      "utility_per_cost": 0.196879,
+      "priority_components": {
+        "prediction_uncertainty": 0.16053,
+        "potential_local_loss": 0.0,
+        "conservation_weight": 0.0,
+        "sampling_bias_risk": 0.79187,
+        "monitoring_coverage_gap": 0.379664,
+        "expected_info_value": 0.0
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.381388,
+        "potential_local_loss": 0.0253,
+        "conservation_weight": 0.111289,
+        "sampling_bias_risk": 0.353205,
+        "monitoring_coverage_gap": 0.243778,
+        "expected_info_value": 0.423832
+      },
+      "main_species_of_concern": [
+        "SP08",
+        "SP04",
+        "SP05"
+      ],
+      "scientific_reasoning": "Prioritized for sampling bias risk (0.79), prediction uncertainty (0.16); top species of concern: SP08, SP04, SP05. Utility derived without ground-truth labels.",
+      "rank": 57
+    },
+    {
+      "site_id": "SITE-025",
+      "region": "SOUTH",
+      "split": "BLIND",
+      "audit_cost": 4.0,
+      "priority_score": 0.192181,
+      "utility_per_cost": 0.048045,
+      "priority_components": {
+        "prediction_uncertainty": 0.00594,
+        "potential_local_loss": 0.266235,
+        "conservation_weight": 0.248903,
+        "sampling_bias_risk": 0.515956,
+        "monitoring_coverage_gap": 0.05343,
+        "expected_info_value": 0.040647
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.312139,
+        "potential_local_loss": 0.158873,
+        "conservation_weight": 0.486887,
+        "sampling_bias_risk": 0.267505,
+        "monitoring_coverage_gap": 0.158889,
+        "expected_info_value": 0.464115
+      },
+      "main_species_of_concern": [
+        "SP01",
+        "SP02",
+        "SP03"
+      ],
+      "scientific_reasoning": "Prioritized for sampling bias risk (0.52), potential local loss (0.27); top species of concern: SP01, SP02, SP03. Utility derived without ground-truth labels.",
+      "rank": 58
+    },
+    {
+      "site_id": "SITE-058",
+      "region": "SOUTH",
+      "split": "BLIND",
+      "audit_cost": 4.0,
+      "priority_score": 0.183702,
+      "utility_per_cost": 0.045926,
+      "priority_components": {
+        "prediction_uncertainty": 0.187296,
+        "potential_local_loss": 0.041133,
+        "conservation_weight": 0.22759,
+        "sampling_bias_risk": 0.241214,
+        "monitoring_coverage_gap": 0.412972,
+        "expected_info_value": 0.149766
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.393378,
+        "potential_local_loss": 0.045937,
+        "conservation_weight": 0.454725,
+        "sampling_bias_risk": 0.182169,
+        "monitoring_coverage_gap": 0.252445,
+        "expected_info_value": 0.572256
+      },
+      "main_species_of_concern": [
+        "SP04",
+        "SP08",
+        "SP02"
+      ],
+      "scientific_reasoning": "Prioritized for prediction uncertainty (0.19), monitoring coverage gap (0.41); top species of concern: SP04, SP08, SP02. Utility derived without ground-truth labels.",
+      "rank": 59
+    },
+    {
+      "site_id": "SITE-017",
+      "region": "SOUTH",
+      "split": "BLIND",
+      "audit_cost": 2.0,
+      "priority_score": 0.176471,
+      "utility_per_cost": 0.088235,
+      "priority_components": {
+        "prediction_uncertainty": 0.198376,
+        "potential_local_loss": 0.041614,
+        "conservation_weight": 0.063582,
+        "sampling_bias_risk": 0.554146,
+        "monitoring_coverage_gap": 0.18057,
+        "expected_info_value": 0.057575
+      },
+      "raw_components": {
+        "prediction_uncertainty": 0.398341,
+        "potential_local_loss": 0.046178,
+        "conservation_weight": 0.207235,
+        "sampling_bias_risk": 0.279367,
+        "monitoring_coverage_gap": 0.191972,
+        "expected_info_value": 0.480891
+      },
+      "main_species_of_concern": [
+        "SP05",
+        "SP10",
+        "SP07"
+      ],
+      "scientific_reasoning": "Prioritized for sampling bias risk (0.55), prediction uncertainty (0.20); top species of concern: SP05, SP10, SP07. Utility derived without ground-truth labels.",
+      "rank": 60
+    }
+  ],
+  "generated_at": "2026-12-22T14:03:19.757424+00:00"
+}

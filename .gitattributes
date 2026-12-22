@@ -1,0 +1,2 @@
+# Challenge fingerprints must be identical on Windows and Linux.
+evaluation/research_challenge.json text eol=lf

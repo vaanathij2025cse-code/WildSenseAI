@@ -1,0 +1,45 @@
+{
+  "evaluated_at": "2026-12-19T21:42:51.665315Z",
+  "eval_dataset_path": "datasets/adaption_reasoning/reasoning_eval.jsonl",
+  "eval_dataset_sha256": "0326d8ed257c79c58108eec32bf1af1ab4eda3086987dfab76d4bca976e1af22",
+  "eval_denominator": 22,
+  "baseline_metrics": {
+    "status": "evaluated",
+    "denominator": 22,
+    "reason": null,
+    "structured_output_validity_rate": 1.0,
+    "category_consistency_rate": 1.0,
+    "evidence_grounding_rate": 1.0,
+    "unsupported_claim_rate": 0.0,
+    "contradiction_handling_rate": 1.0,
+    "uncertainty_completeness_rate": 1.0,
+    "investigation_relevance_rate": 1.0,
+    "retrieval_coverage_rate": 1.0,
+    "duplicate_rate": 0.0909
+  },
+  "adaption_enhanced_metrics": {
+    "status": "not_evaluated",
+    "denominator": 0,
+    "reason": "No real Adaption-optimized artifact has been imported yet; before-and-after comparison awaits Adaption execution.",
+    "structured_output_validity_rate": null,
+    "category_consistency_rate": null,
+    "evidence_grounding_rate": null,
+    "unsupported_claim_rate": null,
+    "contradiction_handling_rate": null,
+    "uncertainty_completeness_rate": null,
+    "investigation_relevance_rate": null,
+    "retrieval_coverage_rate": null,
+    "duplicate_rate": null
+  },
+  "leakage_verified": true,
+  "human_review_rubric": [
+    "Verify every cited species name and confidence value matches original BioNovel model outputs.",
+    "Verify higher taxonomic ranks (family/genus) and reference holdouts are never overstated as global species discoveries.",
+    "Verify missing modalities, missing ecological context, and contradictions are explicitly explained."
+  ],
+  "scientific_limitations": [
+    "Automated metrics verify schema validity, category preservation, and evidence grounding; they do not substitute for biological field accuracy.",
+    "Evaluation set uses calibration-split inference and disjoint synthetic boundary scenarios; frozen Phase 3 test records are never included."
+  ],
+  "report_path": "evaluation/results/adaption_evaluation.json"
+}

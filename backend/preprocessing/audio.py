@@ -116,6 +116,10 @@ def decode_audio_bytes(
     ext = validate_audio_extension(filename)
     if not data:
         raise InvalidMediaError("Uploaded audio file is empty.")
+    # A WAV needs at least the RIFF identifier, chunk size and WAVE identifier.
+    # A truncated header can leave audioread's temporary file locked on Windows.
+    if ext == ".wav" and len(data) < 12:
+        raise InvalidMediaError("Uploaded WAV header is incomplete.")
 
     raw_audio, original_sr = _decode_raw_audio(data, ext, filename)
     if original_sr <= 0 or raw_audio.size == 0 or raw_audio.shape[0] == 0:

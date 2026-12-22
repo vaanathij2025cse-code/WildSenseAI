@@ -13,8 +13,24 @@ env/
 
 # Environment & local secrets
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.key
+credentials*.json
+secrets*.json
+token.json
+uploads/
+*.pt
+*.pth
+*.tflite
+*.joblib
+*.npz
+*.onnx
+PS2_THE_GHOST_POPULATION_Datasets*.zip
+*.sqlite*-wal
+*.sqlite*-shm
 
 # SQLite databases and runtime data
 data/
@@ -40,6 +56,11 @@ models/*
 !models/.gitkeep
 datasets/*
 !datasets/.gitkeep
+**/adaption_tfidf.json
+**/adaption_import.json
+**/wildlife_eco_intelligence*.json*
+**/wildlife_eco_intelligence*.csv
+evaluation/results/ghost_*.csv
 sample_inputs/*
 !sample_inputs/.gitkeep
 

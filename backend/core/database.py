@@ -200,6 +200,58 @@ CREATE TABLE IF NOT EXISTS alerts (
 CREATE INDEX IF NOT EXISTS idx_alerts_status ON alerts (status);
 CREATE INDEX IF NOT EXISTS idx_alerts_rule ON alerts (rule_id);
 CREATE INDEX IF NOT EXISTS idx_alerts_sig ON alerts (dedup_signature, created_at);
+
+CREATE TABLE IF NOT EXISTS dataset_catalog (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    revision INTEGER NOT NULL,
+    manifest_path TEXT NOT NULL,
+    plan_json TEXT
+);
+CREATE TABLE IF NOT EXISTS dataset_samples (
+    row_number INTEGER PRIMARY KEY,
+    canonical_json TEXT NOT NULL,
+    annotation_json TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS bionovel_reference_meta (
+    index_id TEXT PRIMARY KEY,
+    dataset_revision INTEGER,
+    manifest_path TEXT,
+    reference_split TEXT NOT NULL,
+    held_out_species_json TEXT NOT NULL DEFAULT '[]',
+    total_entries INTEGER NOT NULL DEFAULT 0,
+    acoustic_embedding_entries INTEGER NOT NULL DEFAULT 0,
+    visual_reference_entries INTEGER NOT NULL DEFAULT 0,
+    tabular_reference_entries INTEGER NOT NULL DEFAULT 0,
+    rejected_duplicates INTEGER NOT NULL DEFAULT 0,
+    rejected_invalid INTEGER NOT NULL DEFAULT 0,
+    excluded_non_reference INTEGER NOT NULL DEFAULT 0,
+    excluded_held_out INTEGER NOT NULL DEFAULT 0,
+    model_compatibility_json TEXT NOT NULL DEFAULT '{}',
+    build_fingerprint TEXT NOT NULL,
+    built_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS bionovel_reference_index (
+    sample_id TEXT PRIMARY KEY,
+    source_dataset TEXT NOT NULL,
+    source_record_id TEXT,
+    source_hash TEXT NOT NULL,
+    modality TEXT NOT NULL,
+    embedding_model TEXT NOT NULL,
+    model_version TEXT NOT NULL,
+    embedding_dim INTEGER,
+    vector_ref TEXT,
+    embedding_status TEXT NOT NULL,
+    species_label TEXT,
+    taxon_rank TEXT,
+    biological_label TEXT,
+    reference_split TEXT NOT NULL,
+    model_provenance_json TEXT NOT NULL DEFAULT '{}',
+    created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_bionovel_ref_mod ON bionovel_reference_index (modality, embedding_model);
+CREATE INDEX IF NOT EXISTS idx_bionovel_ref_species ON bionovel_reference_index (species_label);
 """
 
 

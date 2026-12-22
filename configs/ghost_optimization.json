@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "official_budget": 30,
+  "min_sites_per_region": 2,
+  "regions": ["CENTRAL", "NORTH", "SOUTH"],
+  "default_candidate_scope": "BLIND",
+  "random_seed": 42,
+  "utility_weights": {
+    "prediction_uncertainty": 0.25,
+    "potential_local_loss": 0.25,
+    "conservation_weight": 0.15,
+    "sampling_bias_risk": 0.15,
+    "monitoring_coverage_gap": 0.10,
+    "expected_info_value": 0.10
+  },
+  "notes": "Priority components are min-max normalized within the eligible candidate pool without accessing BLIND ground truth."
+}
