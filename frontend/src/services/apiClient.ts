@@ -42,6 +42,10 @@ import type {
   PersistentObservation,
   ReferenceBuildResponse,
   ResearchStatusResponse,
+  ResearchAdvice,
+  ResearchMatch,
+  ResearchQuality,
+  ResearchRequest,
   SampleMediaItem,
   ScientificExplanationResponse,
   SimilarityResult,
@@ -601,6 +605,16 @@ export const apiClient = {
     }),
 
   // Scientific Investigation Copilot & Adaption Research Lab (Phase 4)
+  researchQuality: () => request<ResearchQuality>("/api/v1/research/dataset-summary"),
+  researchSearch: (q: string, category: string, signal?: AbortSignal) => {
+    const params = new URLSearchParams({ q });
+    if (category) params.set("category", category);
+    return request<ResearchMatch[]>(`/api/v1/research/search?${params}`, { signal });
+  },
+  recommend: (payload: ResearchRequest, signal?: AbortSignal) =>
+    request<ResearchAdvice>("/api/v1/research/recommend", {
+      method: "POST", body: JSON.stringify(payload), signal,
+    }),
   fetchResearchStatus: (signal?: AbortSignal) =>
     request<ResearchStatusResponse>("/api/v1/research/status", { signal }),
   fetchAdaptionStatus: (signal?: AbortSignal) =>
@@ -980,6 +994,7 @@ export async function orchestrateMultimodalAnalysis(
       {
         source: params.image?.name || params.video?.name || params.audio?.name || "multimodal_session",
         vision_detections: visionEvents,
+        wildlife_detections: wildlife?.wildlife_detections ?? [],
         audio_predictions: audioEvents,
         birdnet_predictions: birdnet?.predictions || [],
         audio_summary_features: audio?.summary_features || null,

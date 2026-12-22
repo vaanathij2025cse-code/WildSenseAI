@@ -755,6 +755,17 @@ def _breakdown_metrics(
     }
 
 
+VERIFICATION_ACTIONS = {
+    "potential_local_loss": "Priority field verification (acoustic + camera check) to confirm suspected local disappearance.",
+    "potential_colonization": "Confirm presence with targeted survey to verify apparent expansion.",
+    "apparent_decline_monitoring_change": "Restore monitoring effort before interpreting non-detection as ecological decline.",
+    "temporary_non_detection": "Maintain routine monitoring; model indicates species likely persists despite missed detection.",
+    "persistent_presence": "Continue standard monitoring cadence.",
+    "persistent_absence": "No urgent audit required unless habitat improves.",
+    "uncertain_ecological_change": "Review environmental covariates and schedule follow-up survey if high conservation weight.",
+}
+
+
 def _run_local_loss_analysis(
     pred_map: dict[tuple[str, str, str], dict[str, Any]],
     all_records_map: dict[tuple[str, str, str], dict[str, Any]],
@@ -912,28 +923,18 @@ def _run_local_loss_analysis(
 
         if lp >= best_thr or (pr0 >= 0.60 and pr3 <= 0.40):
             category = "potential_local_loss"
-            action = "Priority field verification (acoustic + camera check) to confirm suspected local disappearance."
         elif pr0 <= 0.40 and pr3 >= 0.60:
             category = "potential_colonization"
-            action = "Confirm presence with targeted survey to verify apparent expansion."
         elif d0 == 1 and d3 == 0 and pr3 >= 0.50 and eff_chg < -0.10:
             category = "apparent_decline_monitoring_change"
-            action = "Restore monitoring effort before interpreting non-detection as ecological decline."
         elif d0 == 1 and d3 == 0 and pr3 >= 0.50:
             category = "temporary_non_detection"
-            action = "Maintain routine monitoring; model indicates species likely persists despite missed detection."
         elif pr0 >= 0.60 and pr3 >= 0.60:
             category = "persistent_presence"
-            action = "Continue standard monitoring cadence."
         elif pr0 <= 0.40 and pr3 <= 0.40:
             category = "persistent_absence"
-            action = "No urgent audit required unless habitat improves."
-        elif unc_flag:
-            category = "uncertain_ecological_change"
-            action = "Collect additional replicate surveys to resolve ambiguous trajectory."
         else:
             category = "uncertain_ecological_change"
-            action = "Review environmental covariates and schedule follow-up survey if high conservation weight."
 
         row = dict(meta)
         row["loss_probability"] = round(lp, 6)
@@ -943,7 +944,10 @@ def _run_local_loss_analysis(
             f"Occupancy {pr0:.2f} (W0) -> {pr3:.2f} (W3); decline score {meta['decline_score']:.2f}; "
             f"raw det {d0}->{d3}; effort delta {eff_chg:+.2f}."
         )
-        row["recommended_verification_action"] = action
+        row["recommended_verification_action"] = (
+            "Collect additional replicate surveys to resolve ambiguous trajectory."
+            if category == "uncertain_ecological_change" and unc_flag else VERIFICATION_ACTIONS[category]
+        )
         row["loss_model_threshold"] = round(best_thr, 4)
         loss_rows.append(row)
 

@@ -1,8 +1,8 @@
 # OOTY HACKS 2026 · Mission 02 · Beyond the Canopy
 
-**Source** — The user supplied both pages of the official text in chat. `docs/PS2_1.pdf` was absent at baseline. IDs below are local traceability IDs in brief order. Sections 1 and 7 share the end-to-end row. Section 2 objectives cross-reference the detailed tests below.
+**Phase 5 evidence update** · Both pages of the supplied Mission 02 PDF and the one-page Ghost Population directive were checked locally on 22 December 2026. Detailed findings, measurements and priorities are in the [submission audit](PHASE_5_GAP_AUDIT.md). IDs below are local traceability IDs. The team specified mandatory Adaption use separately from the two briefs.
 
-**Reading the evidence** — Present means a code path exists. Partial means only part is supported. Gap means the required capability was not found. Unmeasured means no qualifying benchmark was found. These are source assessments, not scores. Paths are relative to the repository root. Evidence names beginning with `test_` refer to files in `tests/` and cover only existing behavior. A plus sign introduces a proposed artifact that does not exist yet. See [actual executions and skips](BASELINE_AUDIT.md). Acceptance checks are proposed checks, with no invented contest thresholds.
+**Status** · Present covers a working path with execution evidence. Partial identifies limited functionality or missing validation. Gap identifies a missing capability. Unmeasured indicates a missing benchmark. Proposed artifacts use a plus sign. Historical evidence is distinct from current runs.
 
 ## Problem, objectives and outcome (§§1, 2, 7)
 
@@ -14,11 +14,11 @@
 | 2.3 Self-supervised learning | backend/engines/embedding_engine.py | Gap | Demonstrate self-supervised representations on unlabelled data | Trace training objective and evaluate held-out retrieval | +representation-card.md |
 | 2.4 Open-set recognition | backend/engines/open_set_engine.py, backend/services/discovery_service.py, backend/api/routes/discovery.py | Partial | Verified visual embeddings & independent acoustic species holdouts | Withhold species, verify 4-way abstention and reference isolation | test_open_set.py, test_discovery_api.py, evaluation/results/open_set_evaluation.json |
 | 2.5 Unsupervised clustering | backend/engines/clustering_engine.py | Present | Extend acoustic coverage per D3 | Recover repeated groups and isolate outliers | test_analytics.py |
-| 2.6 Explainable AI | backend/engines/fusion_engine.py, backend/engines/decision_engine.py, backend/services/scientific_reasoning_service.py | Partial | Execute Adaption optimization job & human review rubric | Ground explanations in BioNovel outputs without overriding decisions | test_fusion.py, test_scientific_reasoning.py, evaluation/results/adaption_evaluation.json |
+| 2.6 Explainable AI | backend/engines/fusion_engine.py, backend/engines/decision_engine.py, backend/services/scientific_reasoning_service.py | Partial | Verify the ecological export and run expert review | Ground explanations in BioNovel outputs without overriding decisions | test_fusion.py, test_scientific_reasoning.py, test_research_assistant.py, evaluation/results/adaption_retrieval_evaluation.json |
 
 ## Dataset environment (§3)
 
-Phase 2B imported 69 eligible records from the [source register](DATASET_SOURCES.md) and ran [reference inference](RUNTIME_VERIFICATION.md). See [split checks](../evaluation/results/dataset_validation.json) and [predictions](../evaluation/results/pilot_inference.json). The [dataset card](DATASET_CARD.md) explains the limits of this pilot. No threshold tuning, open-set classifier or test-set scoring was performed.
+Phase 2B imported 69 eligible records from the [source register](DATASET_SOURCES.md) and ran [reference inference](RUNTIME_VERIFICATION.md). See [split checks](../evaluation/results/dataset_validation.json) and [predictions](../evaluation/results/pilot_inference.json). The [dataset card](DATASET_CARD.md) explains the limits of this pilot. The subsequent [Phase 3 test report](../evaluation/results/open_set_evaluation.json) records provisional open-set outcomes. Phase 5 preserves this benchmark unchanged.
 
 | ID and requirement | Existing source | Status | Missing work | Acceptance test | Evidence artifact |
 |---|---|---|---|---|---|
@@ -58,18 +58,18 @@ Phase 2B imported 69 eligible records from the [source register](DATASET_SOURCES
 | F1 Distribution and unusual ecology | backend/services/biodiversity_service.py, backend/engines/anomaly_engine.py | Partial | Site and season baselines for ecological deviations | Compare observed richness by zone and flag a planted shift | test_analytics.py, +shift.csv |
 | F2 Habitat and environmental evaluation | backend/engines/birdnet_adapter.py | Partial | Apply habitat and measured conditions beyond seasonal priors | Vary habitat alone and inspect rationale with missing-data control | +habitat.json |
 | F3 Scores and evidence explanations | backend/engines/fusion_engine.py, backend/engines/decision_engine.py | Partial | Calibrate scores and connect reasons to original media | Trace scores, conflicts and rule triggers to events | test_fusion.py, +trace.json |
-| F4 Scientific investigation priorities | configs/decision_rules.json, backend/services/alert_service.py, backend/services/scientific_reasoning_service.py | Partial | Execute Adaption dataset optimization & rank mixed queue | Review explanations and verify evidence grounding | test_persistence_decision.py, test_scientific_reasoning.py, evaluation/results/adaption_evaluation.json |
+| F4 Scientific investigation priorities | configs/decision_rules.json, backend/services/alert_service.py, backend/services/scientific_reasoning_service.py | Partial | Verify the ecological export and evaluate mixed-queue ranking | Review explanations and verify evidence grounding | test_persistence_decision.py, test_scientific_reasoning.py, test_research_assistant.py, evaluation/results/adaption_retrieval_evaluation.json |
 
 ## Interactive dashboard (§5)
 
 | ID and requirement | Existing source | Status | Missing work | Acceptance test | Evidence artifact |
 |---|---|---|---|---|---|
-| 5.1 Species results | frontend/src/pages/WildlifePage.tsx, frontend/src/pages/AcousticPage.tsx | Present | Verify live results | Match displayed species and ranks against API responses | +species.png |
+| 5.1 Species results | frontend/src/pages/WildlifePage.tsx, frontend/src/pages/AcousticPage.tsx | Present | Expand independent media checks | Match displayed species and ranks against API responses | +species.png |
 | 5.2 Signals and spectrograms | frontend/src/components/AudioWaveformPlayer.tsx | Partial | Spectrogram alongside waveform | Seek to a known call and compare both views at the same time | +signal.png |
-| 5.3 Camera-trap observations | frontend/src/pages/WildlifePage.tsx | Present | Verify restored images | Inspect a multi-animal image and compare detections with API | +camera.png |
+| 5.3 Camera-trap observations | frontend/src/pages/WildlifePage.tsx | Present | Expand multi-animal checks | Inspect a multi-animal image and compare detections with API | +camera.png |
 | 5.4 Unknown biological clusters | frontend/src/pages/AnomaliesPage.tsx | Partial | Isolate unfamiliar biological groups in acoustic projection and add visual evidence | Select a cluster and trace members to withheld media | +clusters.png |
 | 5.5 Biodiversity trends and ecological correlations | frontend/src/pages/BiodiversityPage.tsx | Partial | Connect activity summaries with ecological covariates | Compare site trends with known environmental variation | +trends.png |
-| 5.6 Confidence and scientific priorities | frontend/src/pages/ObservationsPage.tsx, frontend/src/pages/AlertsPage.tsx | Partial | Scientific review ranking with score explanations | Inspect confidence and reasons in a prioritized queue | +priorities.png |
+| 5.6 Confidence and scientific priorities | frontend/src/pages/ObservationsPage.tsx, frontend/src/pages/AlertsPage.tsx | Partial | Validate cross-record priority ranking | Inspect confidence and reasons in a prioritized queue | +priorities.png |
 
 ## Evaluation (§6)
 
@@ -82,7 +82,7 @@ Use independent labelled references and disjoint recording sessions for evaluati
 | 6.3 Multimodal integration | tests/test_fusion.py | Unmeasured | Paired benchmark | Compare joint, single, mismatched and missing-source results | +ablation.csv |
 | 6.4 Noise resilience and uncertainty | tests/test_audio.py, tests/test_fusion.py | Unmeasured | Controlled degradation and calibration | Plot accuracy and abstention against signal quality | +robustness.csv |
 | 6.5 Biological clustering quality | tests/test_analytics.py | Unmeasured | Independent expert groups | Compare assignments with expert labels using adjusted Rand index and report outlier rate | +clusters.csv |
-| 6.6 Explainability and scientific reasoning | backend/engines/decision_engine.py, backend/services/scientific_reasoning_service.py | Partial | Execute real Adaption comparison & independent reviewer assessment | Measure schema validity, grounding, contradiction & uncertainty coverage | test_scientific_reasoning.py, evaluation/results/adaption_evaluation.json |
+| 6.6 Explainability and scientific reasoning | backend/engines/decision_engine.py, backend/services/scientific_reasoning_service.py | Partial | Run a genuine assisted comparison and independent reviewer assessment | Measure schema validity, grounding, contradiction & uncertainty coverage | test_scientific_reasoning.py, test_research_assistant.py, evaluation/results/adaption_retrieval_evaluation.json |
 | 6.7 Functionality and innovation | backend/main.py, frontend/src/App.tsx | Unmeasured | Reproducible integrated comparison | Replay a complete discovery case and document improvements over known-only classification | +demo.md |
 
 
@@ -92,9 +92,19 @@ Use independent labelled references and disjoint recording sessions for evaluati
 |---|---|---|---|---|---|
 | GP-1 Safe ingestion & SHA-256 checksums | backend/engines/ghost_engine.py, scripts/prepare_ghost_dataset.py | Present | None for Phase 4A | Reject traversal, unexpected files, corrupt archives and size limits | tests/test_ghost_population.py, evaluation/results/ghost_data_quality.json |
 | GP-2 Deterministic cleaning & duplicate handling | backend/engines/ghost_engine.py | Present | None for Phase 4A | Collapse equivalent dups, quarantine conflicts, never coerce missing to 0 | tests/test_ghost_population.py, docs/GHOST_CLEANING_REPORT.md |
-| GP-3 Strict CAL/BLIND isolation | backend/engines/ghost_engine.py | Present | Maintain isolation in Phase 4B modeling | Verify 60 CAL / 60 BLIND mutually exclusive and no `occupied` in features | tests/test_ghost_population.py |
-| GP-4 Reproducible feature grid (site, species, wave) | backend/engines/ghost_engine.py | Present | Fit any scaling/imputation strictly on CAL in Phase 4B | 4,800 rows covering 120×10×4 without target or future-wave leakage | tests/test_ghost_population.py, docs/GHOST_DATA_DICTIONARY.md |
+| GP-3 Strict CAL/BLIND isolation | backend/engines/ghost_engine.py | Present | Maintain isolation when changing features | Verify 60 CAL / 60 BLIND mutually exclusive and no `occupied` in features | tests/test_ghost_population.py |
+| GP-4 Reproducible feature grid (site, species, wave) | backend/engines/ghost_engine.py | Present | Retain fold-specific CAL preprocessing | 4,800 rows covering 120×10×4 without target or future-wave leakage | tests/test_ghost_population.py, docs/GHOST_DATA_DICTIONARY.md |
 | GP-5 Naive CAL-only baseline & W0→W3 loss audit | backend/engines/ghost_engine.py | Present | None for Phase 4A | Reproduce W0–W3 detected/occupied counts and 101/120/47 local losses | evaluation/results/ghost_naive_baseline.json |
-| GP-6 Backend API & offline dashboard | backend/api/routes/ghost.py, frontend/src/pages/GhostPopulationPage.tsx | Present | Add corrected occupancy layer in Phase 4B | Verify `/api/v1/ghost/*` endpoints and frontend build | tests/test_ghost_population.py |
+| GP-6 Backend API & offline dashboard | backend/api/routes/ghost.py, frontend/src/pages/GhostPopulationPage.tsx | Present | Continue cross-device UI checks | Verify `/api/v1/ghost/*` endpoints and frontend build | tests/test_ghost_population.py |
 | GP-7 Bias-corrected occupancy modeling across all waves | backend/engines/ghost_intelligence_engine.py, scripts/train_ghost_models.py | Present | Supervised detection-aware estimator (not Bayesian MCMC) | GroupKFold-5 by site_id, Brier selection, CAL OOF & 2,400 BLIND preds | tests/test_ghost_intelligence.py, evaluation/results/ghost_model_comparison.json, evaluation/results/ghost_evaluation.json |
 | GP-8 Field-verification optimizer (budget 30, min 2/region) | backend/engines/ghost_optimizer.py, configs/ghost_optimization.json | Present | None | Exact MILP vs exhaustive fixture & constraint checks | tests/test_ghost_intelligence.py, evaluation/results/ghost_verification_plan.json |
+| GP-9 Local loss, bias and uncertainty | backend/engines/ghost_intelligence_engine.py | Present | External validation and interval coverage | Reproduce 1,200 changes, 12 region-wave summaries and 4,800 uncertainty rows | ghost_evaluation.json, ghost_sampling_bias.json, PHASE_5_GAP_AUDIT.md |
+
+## Research and mandatory Adaption use
+
+| ID and requirement | Existing source | Status | Missing work | Acceptance test | Evidence artifact |
+|---|---|---|---|---|---|
+| R1 Offline import and provenance | scripts/prepare_adaption_dataset.py, backend/engines/adaption_dataset.py | Present | Check the team's eventual export schema | Parse malformed, escaped, CSV, JSONL and JSON inputs without modifying originals | test_research_assistant.py, adaption_dataset_quality.json |
+| R2 Actual Adaption use | backend/services/research_import.py | Gap | Original export and team generation evidence unavailable | Verify origin, checksum, accepted rows and real example IDs | adaption_integration_status.json |
+| R3 Scientific guidance for both missions | backend/engines/research_engine.py, frontend/src/components/ResearchPanel.tsx | Partial | Expert validation and imported retrieval | Review actual media, saved records and Ghost cases without changing predictions or allocations | test_research_assistant.py, PHASE_5_GAP_AUDIT.md |
+| R4 Independent retrieval evaluation | evaluation/research_challenge.json, backend/services/research_evaluation.py | Partial | Assisted arm awaits verified export | Compare the same 34 cases and measure relevant methods at 3 | adaption_retrieval_evaluation.json |

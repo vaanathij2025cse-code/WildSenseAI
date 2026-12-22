@@ -7,6 +7,7 @@ import logging
 from datetime import datetime
 from typing import Annotated, Literal
 
+from starlette.concurrency import run_in_threadpool
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Request, UploadFile, status
 from pydantic import ValidationError
 
@@ -234,7 +235,8 @@ async def analyze_and_fuse(
             audio_bytes = await audio.read()
             audio_name = audio.filename or "upload.wav"
 
-        response = service.analyze_and_fuse(
+        response = await run_in_threadpool(
+            service.analyze_and_fuse,
             image_bytes=image_bytes,
             image_filename=image_name,
             video_bytes=video_bytes,

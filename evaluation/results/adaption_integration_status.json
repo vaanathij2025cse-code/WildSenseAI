@@ -1,0 +1,11 @@
+{
+  "status": "Awaiting Adaption AI dataset",
+  "source_filename": null,
+  "sha256": null,
+  "origin": "unavailable",
+  "verified": false,
+  "indexed_rows": 0,
+  "index_version": "tfidf-1",
+  "challenge_sha256": "de11953fdf79f8f360942993ba1eb23c64a37399086a35156eea5ca2928f6cee",
+  "threshold": 0.12
+}

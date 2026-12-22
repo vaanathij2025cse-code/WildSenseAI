@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 from typing import Annotated
 
+from starlette.concurrency import run_in_threadpool
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile, status
 
 from backend.core.config import Settings, get_settings
@@ -103,7 +104,8 @@ async def analyze_wildlife(
     filename = file.filename or "upload.jpg"
     try:
         payload = await file.read()
-        result = service.analyze_image_bytes(
+        result = await run_in_threadpool(
+            service.analyze_image_bytes,
             payload,
             filename=filename,
             source=source,
@@ -121,7 +123,7 @@ async def analyze_wildlife(
                 cands_by_ev[det_ev.event_id] = [
                     SpeciesCandidateRecord(
                         rank_order=idx + 1,
-                        common_name=c.common_name or c.label,
+                        common_name=c.common_name or c.raw_label,
                         scientific_name=c.scientific_name,
                         taxon_rank=c.taxon_rank,
                         confidence=c.confidence,

@@ -9,6 +9,7 @@ from uuid import uuid4
 from pydantic import BaseModel, ConfigDict, Field
 
 from backend.schemas.discovery import DecisionCategory, DiscoveryAnalysisResponse
+from backend.schemas.research import ChallengeReport, Provenance
 
 AdaptionIntegrationState = Literal[
     "not_configured",
@@ -172,6 +173,7 @@ class ResearchStatusResponse(BaseModel):
     """Summary of the Scientific Investigation Copilot and dataset/evaluation readiness."""
 
     service_name: str = "WildSense Scientific Investigation Copilot"
+    research_dataset: Provenance = Field(default_factory=Provenance)
     active_reasoning_source: ReasoningSource
     adaption_state: AdaptionIntegrationState
     offline_capable: bool = True
@@ -205,6 +207,7 @@ class AdaptionEvaluationResponse(BaseModel):
     """Before-and-after evaluation report saved to evaluation/results/adaption_evaluation.json."""
 
     evaluated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    research_challenge: ChallengeReport | None = None
     eval_dataset_path: str | None = None
     eval_dataset_sha256: str | None = None
     eval_denominator: int = Field(default=0, ge=0)

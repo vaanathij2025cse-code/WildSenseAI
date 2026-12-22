@@ -74,6 +74,7 @@ class YoloDetectionEngine:
 
         self._model: Any = None
         self._load_lock = threading.Lock()
+        self._infer_lock = threading.Lock()
 
     @property
     def is_loaded(self) -> bool:
@@ -128,14 +129,15 @@ class YoloDetectionEngine:
         model = self.load()
 
         try:
-            results = model.predict(
-                source=frame_bgr,
-                conf=conf,
-                iou=iou,
-                imgsz=self.imgsz,
-                device=self.device,
-                verbose=False,
-            )
+            with self._infer_lock:
+                results = model.predict(
+                    source=frame_bgr,
+                    conf=conf,
+                    iou=iou,
+                    imgsz=self.imgsz,
+                    device=self.device,
+                    verbose=False,
+                )
         except Exception as exc:
             raise InferenceError(f"YOLO inference failed: {exc}") from exc
 

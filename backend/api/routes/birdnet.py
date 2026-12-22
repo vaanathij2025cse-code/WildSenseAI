@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Annotated
 
+from starlette.concurrency import run_in_threadpool
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile, status
 
 from backend.core.config import Settings, get_settings
@@ -105,7 +106,8 @@ async def analyze_bird_audio(
     filename = file.filename or "upload.wav"
     try:
         payload = await file.read()
-        result = service.analyze_audio_bytes(
+        result = await run_in_threadpool(
+            service.analyze_audio_bytes,
             payload,
             filename=filename,
             source=source,

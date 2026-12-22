@@ -185,8 +185,8 @@ class ScientificReasoningService:
             )
         if not adapted_rows:
             notes.append(
-                "No exported Adaption-optimized artifact is present yet; Scientific Investigation Copilot "
-                "uses the local grounded baseline over prepared development records."
+                "The Phase 4 optimized artifact is unavailable. The independent ecological export "
+                "has its own validation status."
             )
 
         return AdaptionStatusResponse(
@@ -337,25 +337,17 @@ class ScientificReasoningService:
         )
 
         expert_guidance: list[str] = [res.recommended_investigation]
-        for row, _score, _src in retrieved:
-            comp = row.get("completion") or {}
-            # Only adopt general workflow guidance if it does not introduce foreign species names
-            rec_txt = str(comp.get("recommended_investigation") or "").strip()
-            if rec_txt and rec_txt not in expert_guidance:
-                # Ensure no foreign binomial from another species is copied
-                cand_names = {
-                    (c.scientific_name or "").lower()
-                    for c in res.candidate_species
-                    if c.scientific_name
-                }
-                row_cands = {
-                    str(c.get("scientific_name") or "").lower()
-                    for c in ((row.get("context") or {}).get("candidate_species") or [])
-                    if c.get("scientific_name")
-                }
-                foreign = row_cands - cand_names
-                if not any(f in rec_txt.lower() for f in foreign if f):
-                    expert_guidance.append(rec_txt)
+        # Legacy matches remain traceable. Never propagate free-form corpus text.
+        from backend.engines.research_engine import recommend
+        from backend.engines.research_index import current
+        from backend.services.research_evidence import discovery_evidence
+
+        corpus = current(self.settings)
+        research = recommend(discovery_evidence(res), corpus, request.top_k_examples)
+        if corpus.index:
+            retrieved = []
+            reasoning_source = "adaption_enhanced_retrieval" if research.retrieved_examples else "local_baseline"
+        expert_guidance.extend(a for a in research.recommended_actions if a not in expert_guidance)
 
         limitations = [
             f"Calibration status is {res.calibration_status.status} ({res.calibration_status.policy_version}); scores are not calibrated probabilities.",
@@ -389,6 +381,14 @@ class ScientificReasoningService:
             for row, score, src in retrieved
         ]
 
+        contributing.extend(
+            ContributingArtifactRef(
+                record_id=hit.record_id, scenario_group=hit.category, synthetic_status="synthetic_scenario",
+                decision_category=res.decision_category, similarity_score=hit.similarity,
+                source="adaption_optimized_artifact",
+            )
+            for hit in research.retrieved_examples
+        )
         return ScientificExplanationResponse(
             observation_id=res.observation_id,
             preserved_decision_category=res.decision_category,

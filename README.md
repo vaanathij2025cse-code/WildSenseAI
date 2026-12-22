@@ -1,8 +1,24 @@
 # WildSense AI
 
-WildSense AI is a local FastAPI and SQLite application with a ten-page React and TypeScript dashboard. It processes images, sampled video frames and audio, correlates evidence by time and place, and stores observations for review. Saved records support verification, exports, configurable alerts and biodiversity summaries.
+WildSense AI is a local FastAPI and SQLite application with a twelve-page React and TypeScript dashboard. It processes images, sampled video frames and audio, correlates evidence by time and place, and stores observations for review. Saved records support verification, exports, configurable alerts and biodiversity summaries.
 
 YOLO11n detects broad object classes. MegaDetector and SpeciesNet handle camera-trap images. YAMNet provides sound categories and acoustic embeddings, and BirdNET v2.4 produces species candidates. Similarity search, DBSCAN and Isolation Forest help inspect recordings. An outlier or cluster alone does not establish an unfamiliar species.
+
+## AI Research Assistant · Phase 5
+
+Open [Research](http://127.0.0.1:8000/research) for evidence-based guidance from SQLite observations and the Ghost field plan. The same review is available in media, discovery and ecological result panels. Without a genuine ecological export the assistant shows **Awaiting Adaption AI dataset** and uses offline rules. The earlier development corpus is separate.
+
+```powershell
+# Validate the local export if present and write the independent challenge reports
+.\.venv\Scripts\python.exe scripts\prepare_adaption_dataset.py
+# After checking that the team's original export is genuine and synthetic
+.\.venv\Scripts\python.exe scripts\prepare_adaption_dataset.py --confirm-adaption
+.\.venv\Scripts\python.exe scripts\demo_adaption.py
+# With the official Ghost data prepared
+.\.venv\Scripts\python.exe scripts\demo_adaption.py --ghost SITE-113 SP07
+```
+
+Place a single `wildlife_eco_intelligence` JSONL, JSON or CSV under `datasets/adaption_reasoning/` or pass `--input`. The command makes no network calls. See [verified import and installation](docs/ADAPTION_AI_INTEGRATION.md), [API and challenge protocol](docs/RESEARCH_RECOMMENDATION_ENGINE.md) and [submission gaps](docs/PHASE_5_GAP_AUDIT.md).
 
 ## Start here
 
@@ -119,13 +135,13 @@ Review the acquisition guide before downloading or replacing a catalogue. Histor
 - `GET /api/v1/research/status`, `GET /api/v1/research/adaption/status`, `POST /api/v1/research/explain`, `GET /api/v1/research/evaluation` — retrieval-grounded Scientific Investigation Copilot (`local_baseline` offline fallback or `adaption_enhanced_retrieval` over validated Adaption-optimized artifacts).
 - **Dataset & Credit-Safe Pipeline:**
   ```powershell
-  .\.venv\Scripts\python.exe scripts/prepare_adaption_dataset.py
+  .\.venv\Scripts\python.exe scripts/prepare_adaption_dataset.py --legacy-dev
   .\.venv\Scripts\python.exe scripts/run_adaption_pipeline.py --mode dry-run
   ```
 - See [ADAPTION_INTEGRATION.md](docs/ADAPTION_INTEGRATION.md) and [SCIENTIFIC_REASONING_METHODOLOGY.md](docs/SCIENTIFIC_REASONING_METHODOLOGY.md). Credit-consuming Adaption operations remain gated behind explicit user approval.
 
 ## Frontend dashboard
-- **Pages (`/`, `/datasets`, `/analyze`, `/wildlife`, `/acoustic`, `/biodiversity`, `/anomalies`, `/observations`, `/alerts`, `/research`, `/settings`):** Modular React + Vite + Tailwind CSS + Recharts + Lucide UI connected to FastAPI via [frontend/src/services/apiClient.ts](frontend/src/services/apiClient.ts).
+- **Pages (`/`, `/datasets`, `/analyze`, `/wildlife`, `/acoustic`, `/biodiversity`, `/anomalies`, `/observations`, `/alerts`, `/research`, `/ghost`, `/settings`):** Modular React + Vite + Tailwind CSS + Recharts + Lucide UI connected to FastAPI via [frontend/src/services/apiClient.ts](frontend/src/services/apiClient.ts).
 - **Hackathon Adaptability:** Toggle enabled routes, labels, default monitoring profiles, confidence thresholds, and feature flags from [frontend/src/config/appConfig.ts](frontend/src/config/appConfig.ts) without rewriting page logic.
 - **Offline Assets:** Uses system typography, bundled Lucide SVG icons, client-side Web Audio waveform decoding, and local licensed sample media served via `/api/v1/media/samples/*` and `/api/v1/media/outputs/*` (zero external CDNs).
 

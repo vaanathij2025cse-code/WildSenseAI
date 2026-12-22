@@ -797,6 +797,35 @@ class ReferenceIndexManager:
         return self.load_snapshot(include_vectors=include_vectors_in_response), warnings
 
 
+def investigation_guidance(decision: str, novelty_basis: str = "none", scientific_name: str | None = None) -> str:
+    """BioNovel rule baseline, also used for independent investigation challenges."""
+    # Recommended investigation guidance
+    if decision == "known_species":
+        recommended = (
+            f"Verify '{scientific_name}' against local site logs or confirm in Observation History."
+            if scientific_name is not None
+            else "Confirm candidate species record in Observation History."
+        )
+    elif decision == "potentially_unfamiliar_biology":
+        if novelty_basis == "reference_taxonomic_holdout":
+            recommended = (
+                "Inspect media and review whether this reference-novel taxon should be added to the curated reference database; "
+                "do not report as a globally new species."
+            )
+        else:
+            recommended = (
+                "Prioritize expert bioacoustic/taxonomic review, inspect spectrogram and nearest reference matches, "
+                "and collect synchronized visual/ecological context."
+            )
+    elif decision == "environmental_noise":
+        recommended = "Log as non-biological environmental/background event; spot-check only if background trends shift."
+    else:
+        recommended = (
+            "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context."
+        )
+    return recommended
+
+
 class BioNovelOpenSetEngine:
     """Explainable four-way open-set recognition engine for WildSense AI."""
 
@@ -1468,30 +1497,9 @@ class BioNovelOpenSetEngine:
                 "Abstaining as ambiguous because available model and signal evidence is below decision thresholds."
             )
 
-        # Recommended investigation guidance
-        if decision == "known_species":
-            recommended = (
-                f"Verify '{distinct_species[0].scientific_name}' against local site logs or confirm in Observation History."
-                if distinct_species
-                else "Confirm candidate species record in Observation History."
-            )
-        elif decision == "potentially_unfamiliar_biology":
-            if novelty_basis == "reference_taxonomic_holdout":
-                recommended = (
-                    "Inspect media and review whether this reference-novel taxon should be added to the curated reference database; "
-                    "do not report as a globally new species."
-                )
-            else:
-                recommended = (
-                    "Prioritize expert bioacoustic/taxonomic review, inspect spectrogram and nearest reference matches, "
-                    "and collect synchronized visual/ecological context."
-                )
-        elif decision == "environmental_noise":
-            recommended = "Log as non-biological environmental/background event; spot-check only if background trends shift."
-        else:
-            recommended = (
-                "Route to human-in-the-loop review: inspect original media, signal quality, and missing modality/reference context."
-            )
+        recommended = investigation_guidance(
+            decision, novelty_basis, distinct_species[0].scientific_name if distinct_species else None
+        )
 
         novelty_notes: list[str] = []
         if anom_outlier is True and not has_bio:

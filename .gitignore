@@ -40,6 +40,11 @@ models/*
 !models/.gitkeep
 datasets/*
 !datasets/.gitkeep
+**/adaption_tfidf.json
+**/adaption_import.json
+**/wildlife_eco_intelligence*.json*
+**/wildlife_eco_intelligence*.csv
+evaluation/results/ghost_*.csv
 sample_inputs/*
 !sample_inputs/.gitkeep
 

@@ -1,3 +1,4 @@
+import { ResearchPanel } from "../components/ResearchPanel";
 import React, { useState } from "react";
 import { Binoculars, Columns2, HelpCircle, Play } from "lucide-react";
 import { appConfig } from "../config/appConfig";
@@ -176,6 +177,10 @@ export function WildlifePage() {
 
       {wildlifeRes && (
         <div className="space-y-6">
+          <ResearchPanel payload={{ analysis: {
+            source: wildlifeRes.source, vision_detections: wildlifeRes.detections,
+            wildlife_detections: wildlifeRes.wildlife_detections,
+          } }} />
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             {origUrl && (
               <Card>

@@ -1,3 +1,4 @@
+import { ResearchExplorer } from "../components/ResearchExplorer";
 import { useEffect, useState } from "react";
 import { BookOpenCheck, CheckCircle2, FileCode2, FlaskConical, RefreshCw, ShieldAlert } from "lucide-react";
 import { Card, EmptyState, ErrorBanner, MetricCard, SectionHeader } from "../components/ui";
@@ -7,6 +8,7 @@ import type {
   AdaptionStatusResponse,
   ReasoningEvaluatorMetrics,
   ResearchStatusResponse,
+  ResearchQuality,
 } from "../types/api";
 
 function fmtRate(val?: number | null): string {
@@ -58,6 +60,7 @@ export function ResearchLabPage() {
   const [research, setResearch] = useState<ResearchStatusResponse | null>(null);
   const [adaption, setAdaption] = useState<AdaptionStatusResponse | null>(null);
   const [evaluation, setEvaluation] = useState<AdaptionEvaluationResponse | null>(null);
+  const [quality, setQuality] = useState<ResearchQuality>();
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -65,12 +68,14 @@ export function ResearchLabPage() {
     setBusy(true);
     setError(null);
     try {
-      const [resSt, adpSt, evalRes] = await Promise.all([
+      const [resSt, adpSt, evalRes, dataset] = await Promise.all([
         apiClient.fetchResearchStatus(),
         apiClient.fetchAdaptionStatus(),
-        apiClient.fetchResearchEvaluation().catch(() => null),
+        apiClient.fetchResearchEvaluation(),
+        apiClient.researchQuality(),
       ]);
       setResearch(resSt);
+      setQuality(dataset);
       setAdaption(adpSt);
       setEvaluation(evalRes);
     } catch (e) {
@@ -84,7 +89,7 @@ export function ResearchLabPage() {
     void load();
   }, []);
 
-  if (!research || !adaption) {
+  if (!research || !adaption || !quality) {
     return error ? (
       <ErrorBanner message={error} onRetry={() => void load()} />
     ) : (
@@ -98,6 +103,13 @@ export function ResearchLabPage() {
     <div className="space-y-6" aria-busy={busy}>
       {error && <ErrorBanner message={error} onRetry={() => void load()} />}
 
+      <ResearchExplorer
+        key={research.research_dataset.status + research.research_dataset.sha256}
+        provenance={research.research_dataset} quality={quality}
+        report={evaluation?.research_challenge} refresh={load} busy={busy}
+      />
+      <details className="space-y-4">
+        <summary className="cursor-pointer text-sm text-slate-400">Phase 4 development corpus and earlier evaluation</summary>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard
           label="Adaption State"
@@ -181,7 +193,7 @@ export function ResearchLabPage() {
             <div className="text-slate-400">Credits (Estimated / Consumed)</div>
             <div className="mt-1 font-mono text-slate-100">
               {adaption.estimated_credits ?? "unavailable"} /{" "}
-              {adaption.actual_credits_consumed ?? "0 (none spent)"}
+              {adaption.actual_credits_consumed ?? "unavailable"}
             </div>
           </div>
         </div>
@@ -235,7 +247,7 @@ export function ResearchLabPage() {
             <EmptyState
               icon={FlaskConical}
               title="No reasoning records prepared"
-              description="Run scripts/prepare_adaption_dataset.py to build and validate the development and evaluation reasoning sets."
+              description="Run scripts/prepare_adaption_dataset.py --legacy-dev to build and validate the development and evaluation reasoning sets."
             />
           </div>
         ) : (
@@ -269,6 +281,7 @@ export function ResearchLabPage() {
           ))}
         </ul>
       </Card>
+      </details>
     </div>
   );
 }

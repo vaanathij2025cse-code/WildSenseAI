@@ -1,3 +1,5 @@
+import { ResearchPanel } from "../components/ResearchPanel";
+import type { GhostCase } from "../types/api";
 import React, { useEffect, useMemo, useState } from "react";
 import {
   Bar,
@@ -57,6 +59,25 @@ function heatColor(prob: number): string {
   if (p >= 0.5) return "bg-emerald-500/40 text-emerald-100";
   if (p >= 0.25) return "bg-amber-500/30 text-amber-100";
   return "bg-slate-800/80 text-slate-400";
+}
+
+function SurveyReview({ records, focus }: { records: GhostCase[]; focus: GhostCase["focus"] }) {
+  const [selected, setSelected] = useState("");
+  const id = (r: GhostCase) => [r.site_id, r.species_id, r.wave ?? "W3"].join(" · ");
+  const row = records.find(r => id(r) === selected) ?? records[0];
+  if (!row) return null;
+  return (
+    <Card>
+      <label className="flex flex-wrap items-center gap-3 text-xs font-medium text-slate-300">
+        Review site and species
+        <select value={id(row)} onChange={e => setSelected(e.target.value)}
+          className="max-w-full rounded-lg border border-[#365446] bg-[#0b1310] px-3 py-2 text-sm">
+          {records.map(r => <option key={id(r)}>{id(r)}</option>)}
+        </select>
+      </label>
+      <ResearchPanel payload={{ ghost: { site_id: row.site_id, species_id: row.species_id, wave: row.wave, focus } }} />
+    </Card>
+  );
 }
 
 export function GhostPopulationPage() {
@@ -119,7 +140,7 @@ export function GhostPopulationPage() {
               apiClient.fetchGhostEvaluation(ac.signal),
               apiClient.fetchGhostTrends(ac.signal),
               apiClient.fetchGhostVerificationPlan(30, "BLIND", ac.signal),
-              apiClient.fetchGhostUncertainty({ limit: 500 }, ac.signal),
+              apiClient.fetchGhostUncertainty({ limit: 5000 }, ac.signal),
             ]);
             setModelComp(mc);
             setEvaluation(ev);
@@ -441,6 +462,9 @@ export function GhostPopulationPage() {
                     Demo: SITE-002 / SP02
                   </button>
                 </div>
+                {trajPreds.length > 0 && trajPreds[0].site_id === selSite && trajPreds[0].species_id === selSpecies && (
+                  <SurveyReview records={trajPreds} focus="occupancy" />
+                )}
                 {trajPreds.length > 0 ? (
                   <div className="mt-4 grid gap-6 lg:grid-cols-2">
                     <div className="h-60 w-full">
@@ -494,7 +518,7 @@ export function GhostPopulationPage() {
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <SectionHeader
                     title="Site × Species Occupancy Heatmap"
-                    subtitle="Color encodes calibrated occupancy probability (first 15 sites in selected region)."
+                    subtitle="Color encodes estimated occupancy probability (first 15 sites in selected region)."
                   />
                   <div className="flex gap-2 text-xs">
                     <select
@@ -566,6 +590,7 @@ export function GhostPopulationPage() {
           {/* 3. SPECIES LOSS */}
           {tab === "loss" && (
             <div className="space-y-6">
+              <SurveyReview focus="loss" records={localLoss?.items ?? []} />
               {evaluation && (
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   <MetricCard
@@ -662,6 +687,7 @@ export function GhostPopulationPage() {
           {/* 4. SAMPLING BIAS */}
           {tab === "bias" && trends && (
             <div className="space-y-6">
+              <SurveyReview focus="bias" records={uncertainty.filter(r => r.wave === "W3").slice(0, 150)} />
               <div className="grid gap-6 lg:grid-cols-3">
                 {trends.regional_trend_classifications.map((tc) => (
                   <Card key={tc.region}>
@@ -719,6 +745,7 @@ export function GhostPopulationPage() {
           {/* 5. UNCERTAINTY */}
           {tab === "uncertainty" && evaluation && (
             <div className="space-y-6">
+              <SurveyReview focus="uncertainty" records={uncertainty.slice(0, 150)} />
               <div className="grid gap-4 sm:grid-cols-3">
                 <MetricCard
                   label="Mean Predictive Entropy"
@@ -732,7 +759,7 @@ export function GhostPopulationPage() {
                 />
                 <MetricCard
                   label="Top Uncertainty Driver"
-                  value={Object.keys(evaluation.uncertainty_summary.driver_counts)[0] ?? "none"}
+                  value={Object.entries(evaluation.uncertainty_summary.driver_counts).sort((a,b) => b[1] - a[1])[0]?.[0] ?? "none"}
                   subtext="Based on missingness, effort, conflict & model disagreement"
                 />
               </div>
@@ -759,6 +786,10 @@ export function GhostPopulationPage() {
           {/* 6. FIELD VERIFICATION */}
           {tab === "verification" && verPlan && (
             <div className="space-y-6">
+              {verPlan.budget === 30 && verPlan.candidate_scope === "BLIND" && verPlan.status === "optimal" ? (
+                <SurveyReview focus="verification" records={verPlan.selected_sites.flatMap(s =>
+                  s.main_species_of_concern.map(species_id => ({ site_id: s.site_id, species_id })))} />
+              ) : <p className="text-xs text-amber-200">Exploratory plan. Restore the official budget and BLIND scope for recommendations.</p>}
               <Card>
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>

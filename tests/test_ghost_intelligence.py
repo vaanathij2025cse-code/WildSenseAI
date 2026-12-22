@@ -37,6 +37,17 @@ def _assert_no_nan_inf(obj):
             _assert_no_nan_inf(v)
 
 
+# Clean checkouts exclude organizer inputs, derived per-site CSVs and model weights.
+# Keep assertions strict whenever the dataset or any local predictions are present.
+requires_local_ghost = pytest.mark.skipif(
+    not get_settings().ghost_population_zip_path.exists()
+    and not get_settings().ghost_population_processed_dir.exists()
+    and not (get_settings().ghost_eval_dir / "ghost_occupancy_predictions.csv").exists(),
+    reason="Restore the official Ghost dataset and run the preparation and training scripts",
+)
+
+
+@requires_local_ghost
 def test_real_predictions_grid_probabilities_and_isolation():
     settings = get_settings()
     eval_dir = settings.ghost_eval_dir
@@ -83,6 +94,7 @@ def test_no_target_or_id_leakage_in_feature_schema():
         assert forbidden not in all_cols
 
 
+@requires_local_ghost
 def test_model_serialization_reload_and_staleness_check():
     settings = get_settings()
     model_path = settings.ghost_models_dir / "ghost_occupancy_model.joblib"
@@ -167,6 +179,7 @@ def test_real_verification_plan_constraints():
     assert len(plan["selected_site_ids"]) == len(set(plan["selected_site_ids"]))
 
 
+@requires_local_ghost
 def test_phase_4b_4d_api_endpoints_and_exports():
     app = create_app(get_settings())
     with TestClient(app) as client:

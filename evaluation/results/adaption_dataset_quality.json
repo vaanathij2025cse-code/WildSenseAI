@@ -1,0 +1,13 @@
+{
+  "source_filename": null,
+  "sha256": null,
+  "total_rows": 0,
+  "accepted_rows": 0,
+  "rejected_rows": 0,
+  "duplicate_rows": 0,
+  "structured_completion_percentage": null,
+  "category_distribution": {},
+  "priority_distribution": {},
+  "missing_fields": {},
+  "rejection_reasons": {}
+}

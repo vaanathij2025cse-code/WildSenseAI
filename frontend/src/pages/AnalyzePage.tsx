@@ -8,7 +8,7 @@ import {
   resolveMediaUrl,
   type OrchestratedAnalysisResult,
 } from "../services/apiClient";
-import type { ScientificExplanationResponse } from "../types/api";
+import { ResearchPanel } from "../components/ResearchPanel";
 import { useToast } from "../components/ToastProvider";
 import { UploadDropzone } from "../components/UploadDropzone";
 import {
@@ -65,8 +65,6 @@ export function AnalyzePage() {
   const [elapsedSec, setElapsedSec] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<OrchestratedAnalysisResult | null>(null);
-  const [explanation, setExplanation] = useState<ScientificExplanationResponse | null>(null);
-  const [explaining, setExplaining] = useState(false);
 
   const abortRef = useRef<AbortController | null>(null);
 
@@ -95,7 +93,6 @@ export function AnalyzePage() {
     setRunning(true);
     setError(null);
     setResult(null);
-    setExplanation(null);
     setElapsedSec(0);
     setStageText("Initializing frontend orchestration...");
 
@@ -149,23 +146,6 @@ export function AnalyzePage() {
 
   const handleCancel = () => {
     abortRef.current?.abort();
-  };
-
-  const handleExplainDiscovery = async () => {
-    if (!result?.discovery || explaining) return;
-    setExplaining(true);
-    try {
-      const exp = await apiClient.explainDiscovery(result.discovery, 3);
-      setExplanation(exp);
-    } catch (err) {
-      pushToast({
-        type: "error",
-        title: "Explanation Failed",
-        message: err instanceof Error ? err.message : "Failed to generate scientific explanation.",
-      });
-    } finally {
-      setExplaining(false);
-    }
   };
 
   const wildlifeImgUrl = resolveMediaUrl(result?.wildlife?.annotated_image_path);
@@ -590,57 +570,14 @@ export function AnalyzePage() {
                 <p className="text-[11px] text-slate-400">
                   {result.discovery.calibration_status.note}
                 </p>
-                <button
-                  type="button"
-                  disabled={explaining}
-                  onClick={() => void handleExplainDiscovery()}
-                  className="rounded-lg border border-emerald-500/40 bg-emerald-950/40 px-3 py-1.5 text-xs font-medium text-emerald-200 hover:bg-emerald-900/50 disabled:opacity-50"
-                >
-                  {explaining ? "Generating Copilot Explanation..." : "Scientific Investigation Copilot"}
-                </button>
               </div>
-              {explanation && (
-                <div className="mt-4 rounded-xl border border-[#2d463b] bg-[#0b1310] p-4 space-y-3 text-xs">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-semibold text-emerald-300">
-                      Scientific Investigation Explanation
-                    </span>
-                    <span className="rounded border border-[#2d463b] bg-[#111c17] px-2 py-0.5 font-mono text-[10px] text-slate-300">
-                      Source: {explanation.reasoning_source.replace(/_/g, " ")} · Decision preserved:{" "}
-                      {explanation.preserved_decision_category.replace(/_/g, " ")}
-                    </span>
-                  </div>
-                  <p className="leading-relaxed text-slate-200">{explanation.evidence_summary}</p>
-                  <div className="grid gap-3 md:grid-cols-2">
-                    <div>
-                      <div className="font-medium text-slate-300">Contradiction Analysis</div>
-                      <p className="mt-1 text-slate-400">{explanation.contradiction_analysis}</p>
-                    </div>
-                    <div>
-                      <div className="font-medium text-slate-300">Expert Review Guidance</div>
-                      <ul className="mt-1 space-y-0.5 text-slate-400">
-                        {explanation.expert_review_guidance.map((g, i) => (
-                          <li key={i}>• {g}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                  {explanation.contributing_artifacts.length > 0 && (
-                    <div className="border-t border-[#1e2e27] pt-2 text-[11px] text-slate-400">
-                      <span className="font-medium text-slate-300">Artifact Provenance: </span>
-                      {explanation.contributing_artifacts
-                        .map(
-                          (a) =>
-                            `${a.record_id} [${a.scenario_group}, ${a.source.replace(/_/g, " ")}, sim=${a.similarity_score.toFixed(2)}]`
-                        )
-                        .join(" · ")}
-                    </div>
-                  )}
-                </div>
-              )}
+              <ResearchPanel payload={{ discovery_result: result.discovery }} />
             </Card>
           )}
 
+          {!result.discovery && result.fusion && (
+            <ResearchPanel payload={{ analysis: { fusion_response: result.fusion } }} />
+          )}
           {/* Multimodal Fusion Evidence Cards */}
           {result.fusion && (
             <Card>

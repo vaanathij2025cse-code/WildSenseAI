@@ -1,0 +1,75 @@
+{
+  "challenge_sha256": "de11953fdf79f8f360942993ba1eb23c64a37399086a35156eea5ca2928f6cee",
+  "dataset_sha256": null,
+  "threshold": 0.12,
+  "challenge_size": 34,
+  "retrieval_cases": 32,
+  "missing_evidence_cases": 9,
+  "k": 3,
+  "baseline": {
+    "status": "evaluated",
+    "denominator": 34,
+    "reason": null,
+    "relevant_at_k": null,
+    "retrieval_coverage": null,
+    "valid_output": 1.0,
+    "recommendation_coverage": 1.0,
+    "expected_method_coverage": 0.71875,
+    "required_fields_complete": 1.0,
+    "appropriate_abstention": 1.0,
+    "missing_evidence_handling": 1.0,
+    "unsupported_discovery_claims": 0,
+    "unsupported_extinction_claims": 0,
+    "mean_latency_ms": 0.01454,
+    "mean_retrieval_ms": null,
+    "p95_latency_ms": 0.03513
+  },
+  "assisted": {
+    "status": "not_evaluated",
+    "denominator": 0,
+    "reason": "Awaiting Adaption AI dataset",
+    "relevant_at_k": null,
+    "retrieval_coverage": null,
+    "valid_output": null,
+    "recommendation_coverage": null,
+    "expected_method_coverage": null,
+    "required_fields_complete": null,
+    "appropriate_abstention": null,
+    "missing_evidence_handling": null,
+    "unsupported_discovery_claims": null,
+    "unsupported_extinction_claims": null,
+    "mean_latency_ms": null,
+    "mean_retrieval_ms": null,
+    "p95_latency_ms": null
+  },
+  "expert_reviewed": false,
+  "failed_checks": {
+    "baseline-8": [
+      "expected_method"
+    ],
+    "baseline-9": [
+      "expected_method"
+    ],
+    "baseline-15": [
+      "expected_method"
+    ],
+    "baseline-18": [
+      "expected_method"
+    ],
+    "baseline-22": [
+      "expected_method"
+    ],
+    "baseline-24": [
+      "expected_method"
+    ],
+    "baseline-26": [
+      "expected_method"
+    ],
+    "baseline-28": [
+      "expected_method"
+    ],
+    "baseline-30": [
+      "expected_method"
+    ]
+  }
+}

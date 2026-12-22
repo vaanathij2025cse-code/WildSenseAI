@@ -164,9 +164,9 @@ export const appConfig: AppConfig = {
     {
       key: "research",
       path: "/research",
-      label: "Research Lab",
+      label: "AI Research Assistant",
       shortLabel: "Research",
-      description: "Adaption AI optimization status, reasoning corpus & copilot evaluation",
+      description: "Investigation guidance, evidence and retrieval evaluation",
       enabled: true,
     },
     {
@@ -174,7 +174,7 @@ export const appConfig: AppConfig = {
       path: "/ghost",
       label: "Ghost Population",
       shortLabel: "Ghost",
-      description: "Bonus mission data quality, CAL/BLIND split & naive baseline",
+      description: "Occupancy, local loss, sampling bias and field verification",
       enabled: true,
     },
     {

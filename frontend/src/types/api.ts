@@ -912,7 +912,87 @@ export interface AdaptionStatusResponse {
   notes: string[];
 }
 
+export interface ResearchProvenance {
+  status: string;
+  source_filename: string | null;
+  sha256: string | null;
+  origin: string;
+  verified: boolean;
+  indexed_rows: number;
+  index_version: string;
+  threshold: number;
+}
+
+export interface ResearchQuality {
+  total_rows: number;
+  accepted_rows: number;
+  rejected_rows: number;
+  duplicate_rows: number;
+  structured_completion_percentage: number | null;
+  category_distribution: Record<string, number>;
+  priority_distribution: Record<string, number>;
+  rejection_reasons: Record<string, number>;
+  missing_fields: Record<string, number>;
+}
+
+export interface ResearchMatch {
+  record_id: string;
+  category: string;
+  similarity: number;
+  methods: string[];
+}
+
+export interface GhostCase {
+  site_id: string;
+  species_id: string;
+  wave?: string;
+  focus?: "occupancy" | "loss" | "bias" | "uncertainty" | "verification";
+}
+
+export type ResearchRequest =
+  | { observation_id: string }
+  | { discovery_result: DiscoveryAnalysisResponse }
+  | { analysis: Record<string, unknown> }
+  | { ghost: GhostCase };
+
+export interface ResearchAdvice {
+  category: string;
+  observation_assessment: string;
+  scientific_interpretation: string;
+  supporting_evidence: string[];
+  uncertainty_factors: string[];
+  missing_evidence: string[];
+  possible_sampling_bias: string[];
+  recommended_actions: string[];
+  verification_priority: string;
+  expert_review_required: boolean;
+  retrieved_examples: ResearchMatch[];
+  provenance: ResearchProvenance;
+  limitations: string[];
+  fallback_reason: string | null;
+  abstained: boolean;
+}
+
+export interface ChallengeMetrics {
+  status: string;
+  denominator: number;
+  reason: string | null;
+  relevant_at_k: number | null;
+  retrieval_coverage: number | null;
+  valid_output: number | null;
+  recommendation_coverage: number | null;
+  expected_method_coverage: number | null;
+  required_fields_complete: number | null;
+  appropriate_abstention: number | null;
+  missing_evidence_handling: number | null;
+  unsupported_discovery_claims: number | null;
+  unsupported_extinction_claims: number | null;
+  mean_latency_ms: number | null;
+  mean_retrieval_ms: number | null;
+}
+
 export interface ResearchStatusResponse {
+  research_dataset: ResearchProvenance;
   service_name: string;
   active_reasoning_source: "local_baseline" | "adaption_enhanced_retrieval";
   adaption_state: AdaptionIntegrationState;
@@ -988,6 +1068,14 @@ export interface ReasoningEvaluatorMetrics {
 }
 
 export interface AdaptionEvaluationResponse {
+  research_challenge: {
+    challenge_size: number;
+    retrieval_cases: number;
+    missing_evidence_cases: number;
+    k: number;
+    baseline: ChallengeMetrics;
+    assisted: ChallengeMetrics;
+  } | null;
   evaluated_at: string;
   eval_dataset_path?: string | null;
   eval_dataset_sha256?: string | null;

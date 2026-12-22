@@ -1,4 +1,4 @@
-"""Build and validate Phase 4 Scientific Reasoning dev/eval datasets without touching frozen test rows.
+"""Import an offline Adaption export. --legacy-dev preserves Phase 4 preparation.
 
 Generates:
 - datasets/adaption_reasoning/reasoning_dev.jsonl (dev records: reference inference + synthetic scenarios)
@@ -659,9 +659,25 @@ def validate_and_export(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Prepare Phase 4 Adaption reasoning dev & eval datasets.")
+    parser = argparse.ArgumentParser(description="Validate, index and evaluate an offline ecological export.")
+    parser.add_argument("--input", type=Path, help="Original JSONL, JSON or CSV export")
+    parser.add_argument("--confirm-adaption", action="store_true",
+                        help="Attest that this is the team's genuine synthetic Adaption AI export")
+    parser.add_argument("--legacy-dev", action="store_true", help="Build the Phase 4 development upload instead")
     parser.add_argument("--output-dir", type=Path, default=None)
     args = parser.parse_args()
+    if not args.legacy_dev and not args.output_dir:
+        from backend.services.research_import import prepare
+        try:
+            corpus = prepare(Settings.from_env(), args.input, args.confirm_adaption)
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
+        print(corpus.provenance.status)
+        print(corpus.quality.model_dump_json(indent=2))
+        return 1 if (args.confirm_adaption and not corpus.provenance.verified) or (
+            corpus.quality.sha256 and not corpus.quality.accepted_rows) else 0
+    if args.input or args.confirm_adaption:
+        parser.error("Legacy development options cannot be combined with export import")
 
     os.environ.setdefault("HF_HUB_OFFLINE", "1")
     os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")

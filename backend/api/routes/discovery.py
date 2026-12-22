@@ -6,6 +6,7 @@ import json
 import logging
 from typing import Annotated
 
+from starlette.concurrency import run_in_threadpool
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile, status
 from pydantic import ValidationError
 
@@ -157,7 +158,8 @@ async def analyze_discovery(
                 audio_bytes = await audio.read()  # type: ignore[union-attr]
                 audio_name = getattr(audio, "filename", None) or "upload.wav"
 
-            return service.analyze_media_bytes(
+            return await run_in_threadpool(
+                service.analyze_media_bytes,
                 image_bytes=image_bytes,
                 image_filename=image_name,
                 audio_bytes=audio_bytes,
@@ -190,7 +192,7 @@ async def analyze_discovery(
         ) from exc
 
     try:
-        return service.analyze_payload(payload)
+        return await run_in_threadpool(service.analyze_payload, payload)
     except (InvalidMediaError, UnsupportedDeviceError, ModelNotFoundError, InferenceError, DatasetError, WildSenseError) as exc:
         logger.warning("Discovery JSON analyze error: %s", exc)
         _raise_http_for_discovery_error(exc)
@@ -236,7 +238,8 @@ async def analyze_discovery_media(
         audio_bytes = await audio.read() if audio is not None else None
         audio_name = audio.filename or "upload.wav" if audio is not None else None
 
-        return service.analyze_media_bytes(
+        return await run_in_threadpool(
+            service.analyze_media_bytes,
             image_bytes=image_bytes,
             image_filename=image_name,
             audio_bytes=audio_bytes,

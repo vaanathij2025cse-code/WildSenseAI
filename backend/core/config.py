@@ -212,6 +212,7 @@ class Settings(BaseModel):
         default_factory=lambda: _resolve_path("evaluation/results/adaption_evaluation.json")
     )
     adaption_timeout_sec: float = Field(default=60.0, gt=0.0, le=600.0)
+    research_min_similarity: float = Field(default=0.12, gt=0, le=1)
 
     # Ghost Population bonus mission defaults (Phase 4A)
     ghost_population_dir: Path = Field(
@@ -441,6 +442,7 @@ class Settings(BaseModel):
                 os.getenv("ADAPTION_EVALUATION_PATH", "evaluation/results/adaption_evaluation.json")
             ),
             "adaption_timeout_sec": float(os.getenv("ADAPTION_TIMEOUT_SEC", "60.0")),
+            "research_min_similarity": float(os.getenv("RESEARCH_MIN_SIMILARITY", "0.12")),
             "ghost_population_dir": _resolve_path(
                 os.getenv("GHOST_POPULATION_DIR", "datasets/ghost_population")
             ),

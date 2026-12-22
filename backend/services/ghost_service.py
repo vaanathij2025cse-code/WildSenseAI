@@ -79,6 +79,13 @@ class GhostPopulationService:
         self._cache.clear()
         return result
 
+    def occupancy_status(self) -> str:
+        if not all((self.eval_dir / f"ghost_{name}.csv").is_file()
+                   for name in ("occupancy_predictions", "local_loss", "uncertainty")):
+            return "pending_phase_4b"
+        check = check_artifact_staleness(self.processed_dir, self.settings.ghost_models_dir)
+        return "stale" if check["is_stale"] else "ready"
+
     def get_status(self) -> dict[str, Any]:
         zip_present = self.zip_path.is_file()
         manifest_present = (self.processed_dir / ARTIFACT_MANIFEST).is_file()
@@ -86,6 +93,7 @@ class GhostPopulationService:
         dq_present = self.data_quality_path.is_file()
         bl_present = self.baseline_path.is_file()
         processed_ok = manifest_present and features_present
+        corrected = self.occupancy_status()
 
         zip_sha: str | None = None
         if manifest_present:
@@ -103,6 +111,8 @@ class GhostPopulationService:
         if processed_ok and dq_present and bl_present:
             status = "ready"
             message = "Ghost Population dataset ingested, cleaned, and naive CAL baseline ready."
+            if corrected == "ready":
+                message = "Ghost occupancy, local change and uncertainty estimates are available."
         elif zip_present:
             status = "raw_only"
             message = (
@@ -114,14 +124,14 @@ class GhostPopulationService:
 
         return {
             "namespace": "ghost_population",
-            "phase": "4A",
+            "phase": "4D" if corrected == "ready" else "4A",
             "status": status,
             "zip_present": zip_present,
             "zip_sha256": zip_sha,
             "processed_artifacts_present": processed_ok,
             "data_quality_report_present": dq_present,
             "baseline_report_present": bl_present,
-            "corrected_occupancy_status": "pending_phase_4b",
+            "corrected_occupancy_status": corrected,
             "offline_only": True,
             "message": message,
         }
@@ -166,7 +176,7 @@ class GhostPopulationService:
             "reference_occupancy_labels": counts["reference_occupancy_cal"],
             "feature_grid_rows": counts["feature_grid_rows"],
             "regions": [regions_map[k] for k in sorted(regions_map.keys())],
-            "corrected_occupancy_status": "pending_phase_4b",
+            "corrected_occupancy_status": self.occupancy_status(),
         }
 
     def get_data_quality(self) -> dict[str, Any]:

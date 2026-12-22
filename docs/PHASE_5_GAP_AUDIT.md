@@ -1,0 +1,34 @@
+# Submission audit · 22 December 2026
+
+Scope covers both pages of the supplied Mission 02 Beyond the Canopy brief, the one-page Ghost Population bonus directive, the [requirements matrix](REQUIREMENTS_MATRIX.md) and the team's mandatory Adaption requirement. Source PDFs remain local. Evidence is separated below by what was executed and what still requires scientific validation.
+
+## Submission blockers and priorities
+
+1. **Mandatory Adaption use remains unproven.** No downloaded ecological export was found. The earlier development upload and successful fixture tests cannot substantiate a generation claim. Obtain the team's original export and generation evidence, review columns, run the [verified import](ADAPTION_AI_INTEGRATION.md), then inspect rejects, method relevance, coverage and before/after results. No paid operation was started.
+2. **Self-supervised learning is missing.** There is no demonstrated self-supervised training objective or verified self-supervised visual representation pipeline. YAMNet feature extraction, outlier detection and TF-IDF alone do not satisfy this objective. Demonstrate an appropriate offline representation and evaluate on unseen sites, devices and taxa.
+3. **Recognition and field validity are limited.** Expand independent known-species testing, add acoustic species holdouts, synchronized camera/audio pairs and background controls. Freeze development thresholds before evaluation. Arrange expert assessment of retrieval and suspected losses. Include a private asset restoration plan for judges.
+4. **Dashboard gaps** include a time-frequency spectrogram and an unfamiliar visual cluster explorer. The waveform and aggregate mel profile cannot show the same detail as a spectrogram.
+
+## Evidence by requirement
+
+| Area | Finding | Remaining evidence |
+|---|---|---|
+| Preprocessing and dataset quality | Working mixed catalogue, split and duplicate checks. Recorded pilot has 69 eligible records, 43 reference, 13 calibration and 13 test. No shared session or hash across splits. | Limited species audio, missing habitat metadata and no synchronized test pairs. Validate mixed noise, blur, overlap, decoys and unequal coverage. |
+| Species recognition and open set | Live CPU runs used YOLO11n, MegaDetector, SpeciesNet, YAMNet and BirdNET on reference media. BioNovel returns four decisions including abstention. | **Partial**. Prior frozen test scored 0/3 known, 1/2 noise and 6/6 visual reference holdouts. Four-way accuracy was 8/12, macro F1 0.50. One unlabelled clip excluded. Thresholds remain provisional. |
+| Unknown biology and artefacts | Acoustic nearest neighbors, DBSCAN and anomaly inspection exist. The 19-record reference run produced three clusters and five outliers. | **Partial**. No biological cluster benchmark, cross-recorder control or visual embedding index. The withheld zebra is recognized by a pretrained model. Reference novelty proves neither taxonomic novelty nor biological similarity. |
+| Multimodal fusion and ecological plausibility | Independent reference audio and image stayed separate in the live fusion call. Tests cover conflicts and missing inputs. | **Partial**. A shared site and time, independent weather and habitat covariates, paired ablation and calibrated uncertainty still need measurements. Conflicting evidence can be deferred for review. |
+| Investigation and explainability | Operational saved observation, acoustic, image, discovery, fusion and Ghost guidance, reasons and provenance. 34 independent scenarios produced structurally valid rule outputs and correct abstention behavior. Expected method appeared in 23/32 eligible outputs. Nine missing-evidence cases passed. No unsupported discovery or extinction assertions flagged. | **Partial**. These automated checks assume the supplied upstream evidence. No assisted relevance at K or latency measurement on an authentic export, expert accuracy study or validated cross-mission ranking. |
+| Dashboard and offline operation | TypeScript and Vite passed. Chrome visited 12 routes and all seven Ghost tabs, exercised live media and saved record review, plus five Ghost review contexts. Research fit a 390 px screen. | Offline after dependencies, local models and restricted assets are restored. Ten original media-dependent tests skipped. No independent laptop installation or zero-network operating-system audit. Vite warned about the roughly 981 kB minified main bundle. |
+
+The local suite passed 102 tests with 10 skips. An isolated source export without private data or weights passed 95 with 17 skips using the installed interpreter and dependencies. The additional skips include real Ghost artifact checks, which ran against the full installation.
+
+## Ghost Population verification
+
+**Implemented and reproduced locally.** The real processed grid was run again in an isolated output directory. All five resulting CSVs matched the local originals byte for byte. Tests verified unique keys, valid probabilities, prediction sources, score ranges and plan constraints. The app reads the official plan without retraining.
+
+- The 120 sites comprise 60 CAL and 60 BLIND. There are 4,800 occupancy and uncertainty rows across 10 species and four waves, including 2,400 BLIND estimates. CAL uses five folds grouped by site. BLIND predictions come from fitting on CAL. The model input excludes the target and site ID.
+- CAL out-of-fold Brier scores were 0.254999 naive, 0.094854 logistic, 0.098327 random forest and 0.095457 histogram gradient boosting. Selected logistic ROC AUC was 0.941997, accuracy 0.866667. The selected model uses no additional sigmoid calibration.
+- W0–W3 produced 1,200 local-change rows including 276 potential losses across both partitions. CAL loss precision was 0.608333, recall 0.722772 and F1 0.660633 at the selected threshold 0.25. Southern raw richness rose 1.325 while corrected richness fell 0.3087. Northern and Central effort declined. These are associations. No causal attribution or confirmed disappearance follows.
+- Thirty site bootstrap replicates gave mean 90% interval width 0.120173. The exact optimizer selected 20 distinct BLIND sites for 30/30 units, Central 6, North 9, South 5. All regions meet the minimum two. The model is a supervised proxy for occupancy. Interval coverage, the effect of calibration/model selection and local-loss threshold selection on the same CAL predictions, and hidden BLIND outcomes remain unverified.
+
+See [frozen open-set outcomes](../evaluation/results/open_set_evaluation.json), [pilot validation](../evaluation/results/dataset_validation.json), [CAL model comparison](../evaluation/results/ghost_model_comparison.json), [Ghost evaluation](../evaluation/results/ghost_evaluation.json), [bias report](../evaluation/results/ghost_sampling_bias.json), [official plan](../evaluation/results/ghost_verification_plan.json) and [independent guidance checks](../evaluation/results/adaption_retrieval_evaluation.json).

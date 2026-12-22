@@ -13,16 +13,16 @@
 5. Naive CAL-only detection baseline (positive reported detection in any valid visit where `0 < active_minutes <= scheduled_minutes` and `reported_detection` is valid).
 6. FastAPI endpoints under `/api/v1/ghost/*` and React dashboard page at `/ghost`.
 
-## Pending Later Phases
+## Follow-up verification
 
-- **Phase 4B:** Sampling-bias-corrected occupancy modeling across all waves and BLIND sites (with uncertainty quantification).
-- Field-verification site selection optimizer (budget `30`, minimum `2` sites per region).
+Phases 4B through 4D now produce site-grouped CAL results, BLIND occupancy estimates, local change, uncertainty and an optimized field plan. The [Phase 5 audit](PHASE_5_GAP_AUDIT.md) records reproduction results and limits. Use the [research assistant](RESEARCH_RECOMMENDATION_ENGINE.md) for read-only follow-up.
 
 ## Reproduction (Windows PowerShell)
 
 ```powershell
 Set-Location E:\WildlifeAI\WildSenseAI
 .\.venv\Scripts\python.exe scripts\prepare_ghost_dataset.py
+.\.venv\Scripts\python.exe scripts\train_ghost_models.py
 ```
 
 Outputs generated (gitignored processed data + tracked evaluation summaries):
