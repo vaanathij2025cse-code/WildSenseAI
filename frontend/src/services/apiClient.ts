@@ -21,6 +21,12 @@ import type {
   DiscoveryStatusResponse,
   EmbeddingRecord,
   FusionResponse,
+  GhostBaselineResponse,
+  GhostDataQualityResponse,
+  GhostFeaturesPageResponse,
+  GhostOverviewResponse,
+  GhostSpeciesListResponse,
+  GhostStatusResponse,
   HealthResponse,
   ImageAnalysisResponse,
   ObservationContext,
@@ -607,6 +613,41 @@ export const apiClient = {
       }),
       signal,
     }),
+
+  // Ghost Population bonus mission (Phase 4A)
+  fetchGhostStatus: (signal?: AbortSignal) =>
+    request<GhostStatusResponse>("/api/v1/ghost/status", { signal }),
+  fetchGhostOverview: (signal?: AbortSignal) =>
+    request<GhostOverviewResponse>("/api/v1/ghost/overview", { signal }),
+  fetchGhostDataQuality: (signal?: AbortSignal) =>
+    request<GhostDataQualityResponse>("/api/v1/ghost/data-quality", { signal }),
+  fetchGhostBaseline: (signal?: AbortSignal) =>
+    request<GhostBaselineResponse>("/api/v1/ghost/baseline", { signal }),
+  fetchGhostSpecies: (signal?: AbortSignal) =>
+    request<GhostSpeciesListResponse>("/api/v1/ghost/species", { signal }),
+  fetchGhostFeatures: (
+    params: {
+      wave?: string;
+      region?: string;
+      species_id?: string;
+      split?: string;
+      limit?: number;
+      offset?: number;
+    } = {},
+    signal?: AbortSignal
+  ) => {
+    const qs = new URLSearchParams();
+    if (params.wave) qs.set("wave", params.wave);
+    if (params.region) qs.set("region", params.region);
+    if (params.species_id) qs.set("species_id", params.species_id);
+    if (params.split) qs.set("split", params.split);
+    if (params.limit != null) qs.set("limit", String(params.limit));
+    if (params.offset != null) qs.set("offset", String(params.offset));
+    const qstr = qs.toString();
+    return request<GhostFeaturesPageResponse>(`/api/v1/ghost/features${qstr ? `?${qstr}` : ""}`, {
+      signal,
+    });
+  },
 };
 
 export interface OrchestratedAnalysisResult {

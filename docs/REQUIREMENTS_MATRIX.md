@@ -84,3 +84,17 @@ Use independent labelled references and disjoint recording sessions for evaluati
 | 6.5 Biological clustering quality | tests/test_analytics.py | Unmeasured | Independent expert groups | Compare assignments with expert labels using adjusted Rand index and report outlier rate | +clusters.csv |
 | 6.6 Explainability and scientific reasoning | backend/engines/decision_engine.py, backend/services/scientific_reasoning_service.py | Partial | Execute real Adaption comparison & independent reviewer assessment | Measure schema validity, grounding, contradiction & uncertainty coverage | test_scientific_reasoning.py, evaluation/results/adaption_evaluation.json |
 | 6.7 Functionality and innovation | backend/main.py, frontend/src/App.tsx | Unmeasured | Reproducible integrated comparison | Replay a complete discovery case and document improvements over known-only classification | +demo.md |
+
+
+## Bonus Mission — The Ghost Population (Sampling-Bias Correction & Ecological Intelligence)
+
+| ID and requirement | Existing source | Status | Missing work | Acceptance test | Evidence artifact |
+|---|---|---|---|---|---|
+| GP-1 Safe ingestion & SHA-256 checksums | backend/engines/ghost_engine.py, scripts/prepare_ghost_dataset.py | Present | None for Phase 4A | Reject traversal, unexpected files, corrupt archives and size limits | tests/test_ghost_population.py, evaluation/results/ghost_data_quality.json |
+| GP-2 Deterministic cleaning & duplicate handling | backend/engines/ghost_engine.py | Present | None for Phase 4A | Collapse equivalent dups, quarantine conflicts, never coerce missing to 0 | tests/test_ghost_population.py, docs/GHOST_CLEANING_REPORT.md |
+| GP-3 Strict CAL/BLIND isolation | backend/engines/ghost_engine.py | Present | Maintain isolation in Phase 4B modeling | Verify 60 CAL / 60 BLIND mutually exclusive and no `occupied` in features | tests/test_ghost_population.py |
+| GP-4 Reproducible feature grid (site, species, wave) | backend/engines/ghost_engine.py | Present | Fit any scaling/imputation strictly on CAL in Phase 4B | 4,800 rows covering 120×10×4 without target or future-wave leakage | tests/test_ghost_population.py, docs/GHOST_DATA_DICTIONARY.md |
+| GP-5 Naive CAL-only baseline & W0→W3 loss audit | backend/engines/ghost_engine.py | Present | None for Phase 4A | Reproduce W0–W3 detected/occupied counts and 101/120/47 local losses | evaluation/results/ghost_naive_baseline.json |
+| GP-6 Backend API & offline dashboard | backend/api/routes/ghost.py, frontend/src/pages/GhostPopulationPage.tsx | Present | Add corrected occupancy layer in Phase 4B | Verify `/api/v1/ghost/*` endpoints and frontend build | tests/test_ghost_population.py |
+| GP-7 Bias-corrected occupancy modeling across all waves | — | Gap | Phase 4B modeling & uncertainty quantification | Calibrated probabilities & BLIND predictions independent of hidden labels | +ghost_occupancy_predictions.json |
+| GP-8 Field-verification optimizer (budget 30, min 2/region) | — | Gap | Post-Phase 4B constrained optimization | Select sites within cost budget 30 and ≥2 per region | +ghost_audit_plan.json |

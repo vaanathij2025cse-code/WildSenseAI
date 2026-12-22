@@ -213,6 +213,29 @@ class Settings(BaseModel):
     )
     adaption_timeout_sec: float = Field(default=60.0, gt=0.0, le=600.0)
 
+    # Ghost Population bonus mission defaults (Phase 4A)
+    ghost_population_dir: Path = Field(
+        default_factory=lambda: _resolve_path("datasets/ghost_population")
+    )
+    ghost_population_zip_path: Path = Field(
+        default_factory=lambda: _resolve_path(
+            "datasets/ghost_population/raw/PS2_THE_GHOST_POPULATION_Datasets_Final.zip"
+        )
+    )
+    ghost_population_processed_dir: Path = Field(
+        default_factory=lambda: _resolve_path("datasets/ghost_population/processed")
+    )
+    ghost_population_data_quality_path: Path = Field(
+        default_factory=lambda: _resolve_path("evaluation/results/ghost_data_quality.json")
+    )
+    ghost_population_baseline_path: Path = Field(
+        default_factory=lambda: _resolve_path("evaluation/results/ghost_naive_baseline.json")
+    )
+    ghost_max_zip_bytes: int = Field(default=52428800, ge=1024, le=536870912)
+    ghost_max_uncompressed_bytes: int = Field(default=104857600, ge=1024, le=1073741824)
+    ghost_max_files: int = Field(default=20, ge=1, le=100)
+    ghost_max_csv_rows: int = Field(default=250000, ge=1, le=2000000)
+
     @field_validator("audio_analysis_mode")
     @classmethod
     def validate_audio_analysis_mode(cls, value: str) -> str:
@@ -409,6 +432,36 @@ class Settings(BaseModel):
                 os.getenv("ADAPTION_EVALUATION_PATH", "evaluation/results/adaption_evaluation.json")
             ),
             "adaption_timeout_sec": float(os.getenv("ADAPTION_TIMEOUT_SEC", "60.0")),
+            "ghost_population_dir": _resolve_path(
+                os.getenv("GHOST_POPULATION_DIR", "datasets/ghost_population")
+            ),
+            "ghost_population_zip_path": _resolve_path(
+                os.getenv(
+                    "GHOST_POPULATION_ZIP_PATH",
+                    "datasets/ghost_population/raw/PS2_THE_GHOST_POPULATION_Datasets_Final.zip",
+                )
+            ),
+            "ghost_population_processed_dir": _resolve_path(
+                os.getenv("GHOST_POPULATION_PROCESSED_DIR", "datasets/ghost_population/processed")
+            ),
+            "ghost_population_data_quality_path": _resolve_path(
+                os.getenv(
+                    "GHOST_POPULATION_DATA_QUALITY_PATH",
+                    "evaluation/results/ghost_data_quality.json",
+                )
+            ),
+            "ghost_population_baseline_path": _resolve_path(
+                os.getenv(
+                    "GHOST_POPULATION_BASELINE_PATH",
+                    "evaluation/results/ghost_naive_baseline.json",
+                )
+            ),
+            "ghost_max_zip_bytes": int(os.getenv("GHOST_MAX_ZIP_BYTES", "52428800")),
+            "ghost_max_uncompressed_bytes": int(
+                os.getenv("GHOST_MAX_UNCOMPRESSED_BYTES", "104857600")
+            ),
+            "ghost_max_files": int(os.getenv("GHOST_MAX_FILES", "20")),
+            "ghost_max_csv_rows": int(os.getenv("GHOST_MAX_CSV_ROWS", "250000")),
         }
         return cls(**kwargs)
 

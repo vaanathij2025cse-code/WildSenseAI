@@ -13,6 +13,7 @@ import { AnomaliesPage } from "./pages/AnomaliesPage";
 import { ObservationsPage } from "./pages/ObservationsPage";
 import { AlertsPage } from "./pages/AlertsPage";
 import { ResearchLabPage } from "./pages/ResearchLabPage";
+import { GhostPopulationPage } from "./pages/GhostPopulationPage";
 import { SettingsPage } from "./pages/SettingsPage";
 
 const PAGE_ELEMENTS = {
@@ -26,6 +27,7 @@ const PAGE_ELEMENTS = {
   observations: <ObservationsPage />,
   alerts: <AlertsPage />,
   research: <ResearchLabPage />,
+  ghost: <GhostPopulationPage />,
   settings: <SettingsPage />,
 };
 

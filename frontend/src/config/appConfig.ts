@@ -11,6 +11,7 @@ export type PageKey =
   | "observations"
   | "alerts"
   | "research"
+  | "ghost"
   | "settings";
 
 export interface NavItemConfig {
@@ -166,6 +167,14 @@ export const appConfig: AppConfig = {
       label: "Research Lab",
       shortLabel: "Research",
       description: "Adaption AI optimization status, reasoning corpus & copilot evaluation",
+      enabled: true,
+    },
+    {
+      key: "ghost",
+      path: "/ghost",
+      label: "Ghost Population",
+      shortLabel: "Ghost",
+      description: "Bonus mission data quality, CAL/BLIND split & naive baseline",
       enabled: true,
     },
     {

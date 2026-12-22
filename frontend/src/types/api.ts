@@ -999,3 +999,180 @@ export interface AdaptionEvaluationResponse {
   scientific_limitations: string[];
   report_path?: string | null;
 }
+
+export interface GhostStatusResponse {
+  namespace: string;
+  phase: string;
+  status: "ready" | "raw_only" | "missing";
+  zip_present: boolean;
+  zip_sha256?: string | null;
+  processed_artifacts_present: boolean;
+  data_quality_report_present: boolean;
+  baseline_report_present: boolean;
+  corrected_occupancy_status: string;
+  offline_only: boolean;
+  message: string;
+}
+
+export interface GhostStructureCheck {
+  table: string;
+  raw_rows: number;
+  unique_rows: number;
+  duplicate_rows_collapsed: number;
+  conflicting_duplicate_keys: number;
+  quarantined_rows: number;
+  expected_unique_rows?: number | null;
+  matches_expectation?: boolean | null;
+}
+
+export interface GhostRegionSummary {
+  region: string;
+  total_sites: number;
+  cal_sites: number;
+  blind_sites: number;
+}
+
+export interface GhostOverviewResponse {
+  namespace: string;
+  zip_sha256: string;
+  total_sites: number;
+  total_species: number;
+  total_regions: number;
+  waves: string[];
+  cal_sites: number;
+  blind_sites: number;
+  cal_blind_mutually_exclusive: boolean;
+  unique_surveys: number;
+  valid_operational_surveys: number;
+  failed_surveys: number;
+  unique_detector_outputs: number;
+  unique_habitat_records: number;
+  reference_occupancy_labels: number;
+  feature_grid_rows: number;
+  regions: GhostRegionSummary[];
+  corrected_occupancy_status: string;
+}
+
+export interface GhostCleaningRuleCount {
+  table: string;
+  rule: string;
+  affected_records: number;
+  description: string;
+}
+
+export interface GhostDataQualityResponse {
+  namespace: string;
+  generated_at: string;
+  zip_filename: string;
+  zip_sha256: string;
+  file_checksums: Record<string, string>;
+  tables: GhostStructureCheck[];
+  cleaning_rules: GhostCleaningRuleCount[];
+  missing_value_counts: Record<string, Record<string, number>>;
+  invalid_foreign_keys: Record<string, number>;
+  quarantined_counts: Record<string, number>;
+  cal_blind_isolation: {
+    cal_sites: number;
+    blind_sites: number;
+    mutually_exclusive: boolean;
+    derivation: string;
+    labels_stored_separately: boolean;
+  };
+  warnings: string[];
+}
+
+export interface GhostSpeciesRecord {
+  species_id: string;
+  guild: string;
+  audio_suitability?: number | null;
+  camera_suitability?: number | null;
+  conservation_weight?: number | null;
+}
+
+export interface GhostSpeciesListResponse {
+  total: number;
+  items: GhostSpeciesRecord[];
+}
+
+export interface GhostClassificationMetrics {
+  evaluated_pairs: number;
+  excluded_no_valid_visit: number;
+  total_pairs: number;
+  coverage: number;
+  tp: number;
+  tn: number;
+  fp: number;
+  fn: number;
+  detected_pairs: number;
+  occupied_pairs: number;
+  accuracy?: number | null;
+  precision?: number | null;
+  recall?: number | null;
+  f1_score?: number | null;
+  balanced_accuracy?: number | null;
+  false_positive_rate?: number | null;
+  false_negative_rate?: number | null;
+}
+
+export interface GhostLocalLossMetrics {
+  wave_start: string;
+  wave_end: string;
+  evaluated_site_species_pairs: number;
+  excluded_pairs: number;
+  actual_local_losses: number;
+  apparent_local_losses: number;
+  correctly_identified_losses: number;
+  false_apparent_losses: number;
+  missed_actual_losses: number;
+  local_loss_precision?: number | null;
+  local_loss_recall?: number | null;
+}
+
+export interface GhostBaselineResponse {
+  namespace: string;
+  generated_at: string;
+  split_evaluated: string;
+  method: string;
+  note: string;
+  overall: GhostClassificationMetrics;
+  local_loss_w0_w3: GhostLocalLossMetrics;
+  by_wave: Record<string, GhostClassificationMetrics>;
+  by_region: Record<string, GhostClassificationMetrics>;
+  by_species: Record<string, GhostClassificationMetrics>;
+  monitoring_effort_by_wave: Record<
+    string,
+    {
+      total_surveys: number;
+      valid_operational_surveys: number;
+      failed_zero_effort_surveys: number;
+      total_scheduled_minutes: number;
+      total_active_minutes: number;
+      effort_ratio?: number | null;
+    }
+  >;
+}
+
+export interface GhostFeatureRecord {
+  site_id: string;
+  region: string;
+  split: "CAL" | "BLIND";
+  species_id: string;
+  guild: string;
+  wave: string;
+  valid_operational_surveys: number;
+  failed_surveys: number;
+  operational_effort_ratio?: number | null;
+  valid_detection_count: number;
+  positive_detection_count: number;
+  detection_rate?: number | null;
+  mean_valid_model_score?: number | null;
+  canopy_fraction?: number | null;
+  quality_issue_count: number;
+}
+
+export interface GhostFeaturesPageResponse {
+  total: number;
+  limit: number;
+  offset: number;
+  items: GhostFeatureRecord[];
+}
