@@ -1,8 +1,102 @@
 # WildSense AI
 
-**Multimodal Biodiversity Discovery & Ecological Intelligence**
+**Multimodal Biodiversity Discovery & Ecological Intelligence**  
+**Ooty Hacks 2026 · Team RudhraX · Team ID: `OTY228`**
 
-Start with the [local product demonstration](docs/PRODUCT_DEMO.md) for live uploads, interactive reference comparisons, scientific reports and the browser verification command. The [demo picker](http://127.0.0.1:8000/analyze#demo) runs local inference on selected pilot media.
+Start with the [Final Submission Summary](docs/FINAL_SUBMISSION.md), [5-minute evaluator guide](docs/EVALUATOR_GUIDE.md), [local product demonstration](docs/PRODUCT_DEMO.md), and [installation guide](docs/INSTALLATION.md). The [demo picker](http://127.0.0.1:8000/analyze#demo) runs local inference on selected pilot media once assets are restored.
+
+## Source-only clone vs. full local inference
+
+| Capability | Fresh clone (source-only) | After restoring local assets |
+|---|---|---|
+| FastAPI server, SQLite init, 12-page React dashboard | Ready | Ready |
+| Offline unit/regression suite (`pytest tests -q -rs`) | Ready (asset tests skip) | Ready |
+| Rule-based research recommendations & challenge evaluator | Ready | Ready |
+| Live YOLO11n / MegaDetector / SpeciesNet / YAMNet / BirdNET inference | Requires [asset restoration](docs/ASSET_RESTORATION.md) | Ready |
+| Masked acoustic encoder & visual similarity pilot demos | Requires restored pilot media & weights | Ready |
+| Ghost Population occupancy, local-loss & 30-unit MILP plan | Requires organizer ZIP + local prep | Ready |
+| Combined Adaption AI TF-IDF retrieval (`1,064` indexed rows) | Requires both genuine local JSONL exports | Ready |
+
+> **Redistribution notice:** Pretrained model weights, pilot media, organizer datasets, raw Adaption exports, local SQLite databases, and `.env` credentials are excluded from Git. Two organizer mission PDFs are currently tracked in `docs/` (`docs/PS2_1.pdf`, `docs/PS2_THE_GHOST_POPULATION_Participant_Mission.pdf`); verify organizer redistribution permissions before making the repository public.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph Media["Multimodal Inputs"]
+    IMG["Camera-trap Images / Video"]
+    AUD["Acoustic Recordings"]
+    TAB["Survey Effort & Habitat Tables"]
+  end
+  subgraph Models["Offline Recognition & Representation"]
+    VIS["YOLO11n · MegaDetector v5a · SpeciesNet v4"]
+    ACU["YAMNet (1024-D) · BirdNET v2.4 · Masked Mel Encoder (128-D)"]
+    FUS["Spatio-temporal Fusion & Open-set BioNovel Engine"]
+  end
+  subgraph Ghost["Bonus Mission: Ghost Population"]
+    OCC["Effort-adjusted Occupancy & Uncertainty"]
+    LOSS["W0–W3 Local-loss & Bias Analysis"]
+    OPT["Exact MILP Optimizer (30 units, >=2/region)"]
+  end
+  subgraph Research["AI Research Assistant (Adaption AI)"]
+    IMP["Multi-export Validator & SHA-256 Provenance"]
+    IDX["Offline TF-IDF Index (1,064 / 1,500 rows)"]
+  end
+  UI["FastAPI + SQLite + 12-page React Dashboard"]
+  IMG --> VIS --> FUS
+  AUD --> ACU --> FUS
+  TAB --> OCC --> LOSS --> OPT
+  FUS --> UI
+  OPT --> UI
+  IMP --> IDX --> UI
+```
+
+## Screenshots
+
+| Home | Live Demo (`/analyze#demo`) | Research Lab (`/research`) |
+|---|---|---|
+| ![Home dashboard](docs/images/home.png) | ![Live demo](docs/images/demo.png) | ![Research Lab](docs/images/research.png) |
+
+| Image Discovery | Audio Spectrogram | Ghost Population | Mobile |
+|---|---|---|---|
+| ![Image analysis](docs/images/image.png) | ![Audio analysis](docs/images/audio.png) | ![Ghost Population](docs/images/ghost.png) | ![Mobile view](docs/images/mobile.png) |
+
+## Quick Start (5-minute demo)
+
+1. Run the [Windows setup](#windows-development-setup) below and start `python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000` (use `--port 8010` if `8000` is busy).
+2. Open `http://127.0.0.1:8000/api/health` to confirm API and SQLite initialization.
+3. Follow the timed walkthrough in [docs/EVALUATOR_GUIDE.md](docs/EVALUATOR_GUIDE.md): `/analyze#demo` (0–1 min) → spectrogram & acoustic neighbors (1–2 min) → unfamiliar zebra & frozen groups (2–3 min) → `/ghost` `SOUTH` trend & `CENTRAL SITE-113 SP07` (3–4 min) → `/ghost?tab=verification` & `/research` (4–5 min).
+
+## Key Scientific & Evaluation Results
+
+All figures below are read directly from tracked reports under [evaluation/results/](evaluation/results/final_summary.json):
+
+- **Pilot biodiversity dataset:** 69 eligible records (`32` audio, `28` image, `9` tabular; `43` reference / `13` calibration / `13` test). Open-set 4-way test subset (`n=12`): `8/12` previous vs. `6/12` predicted (known species was `0/3` previously, `1/3` predicted; exploratory visual retrieval `n=3`: R@1 `66.7%`, R@3 `100%`).
+- **Ghost Population (`CAL`, 60 sites, `n=2,400` site-species-wave rows):** Site-grouped 5-fold logistic occupancy achieved **AUC `0.942`**, accuracy **`86.7%`**, Brier **`0.095`** (vs. naive Brier `0.255`). W0–W3 local-loss F1: `0.661` (nested `0.657`, `n=600`). Official `BLIND` MILP verification plan: **20 unique sites**, cost **`30.0 / 30.0`**, regional counts `CENTRAL 6`, `NORTH 9`, `SOUTH 5` (`≥ 2` per region).
+- **Combined Adaption AI retrieval (34 independent scenarios, 32 retrieval cases, `K=3`, threshold `0.12`):**
+
+| Configuration | Total rows | Accepted / Indexed | Rejected | Recall@1 | Recall@3 | Retrieval coverage | Expected method | Abstention | Unsupported claims |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Rule-based baseline | 0 | 0 | 0 | n/a | n/a | n/a | 71.88% (23/32) | 100% (34/34) | 0 |
+| First export only | 1,000 | 626 | 374 | 25.00% (8/32) | 28.12% (9/32) | 46.88% (15/32) | 84.38% (27/32) | 100% (34/34) | 0 |
+| Second export only | 500 | 438 | 62 | 12.50% (4/32) | 15.62% (5/32) | 25.00% (8/32) | 75.00% (24/32) | 100% (34/34) | 0 |
+| **Combined (retained)** | **1,500** | **1,064** | **436** | **31.25% (10/32)** | **31.25% (10/32)** | **43.75% (14/32)** | **81.25% (26/32)** | **100% (34/34)** | **0** |
+
+Rare-category strict Recall@3 (`n=16`) improved from **`2/16` → `5/16`**. See [adaption_dataset_comparison.json](evaluation/results/adaption_dataset_comparison.json) for per-case diffs and honest IDF-shift trade-offs (1-case borderline drop on cases 8 and 17).
+
+## Known Scientific Limitations
+
+- Pilot open-set evaluation is small (`n=12` labelled test rows; no acoustic species holdout) and cannot establish field discovery accuracy.
+- Masked acoustic encoder trained on `16` recordings (`4` validation) with no species supervision; visual retrieval is exploratory (`n=3`).
+- `BLIND` Ghost outcomes are unavailable; occupancy probabilities and MILP utility reflect modeled estimates, not confirmed local extinctions.
+- Synthetic Adaption examples supply controlled investigation methods only — never biological evidence, discovery claims, or extinction claims. Automated workflow checks are not independent expert review.
+
+## Team
+
+- **Team:** RudhraX (`OTY228`) · Ooty Hacks 2026
+- **Repository:** https://github.com/vaanathij2025cse-code/WildSenseAI
+
+---
 
 [Phase 6 discovery laboratory and reproduction commands](docs/DISCOVERY_INTELLIGENCE.md) cover masked acoustic training, noise experiments, visual similarity, candidate groups and the [Adaption comparison](docs/ADAPTION_AI_INTEGRATION.md). The original recognition workflow remains active.
 

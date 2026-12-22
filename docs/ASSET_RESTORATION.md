@@ -17,7 +17,7 @@ uv pip install --python .venv_speciesnet/Scripts/python.exe speciesnet==5.0.6 to
 & $py scripts/prepare_discovery_intelligence.py --threads 2 --epochs 12
 ```
 
-3. Supply the organizer ZIP unchanged at `datasets/ghost_population/raw/PS2_THE_GHOST_POPULATION_Datasets_Final.zip`. Place the authorized, original Adaption export at `datasets/adaption_reasoning/wildlife_eco_intelligence.jsonl`. Create parent directories as needed. Only confirm origin when independently known. Neither file is available through Git. Run each corresponding block only with that input.
+3. Supply the organizer ZIP unchanged at `datasets/ghost_population/raw/PS2_THE_GHOST_POPULATION_Datasets_Final.zip`. Place the authorized, original Adaption exports (`wildlife_eco_intelligence.jsonl` and `wildsense_rare_ecological_scenarios.jsonl`) at `datasets/adaption_reasoning/`. Create parent directories as needed. Only confirm origin when independently known. Neither dataset is available through Git. Run each corresponding block only with that input.
 
 ```powershell
 & $py scripts/prepare_ghost_dataset.py
@@ -26,7 +26,10 @@ uv pip install --python .venv_speciesnet/Scripts/python.exe speciesnet==5.0.6 to
 ```
 
 ```powershell
-& $py scripts/prepare_adaption_dataset.py --input datasets/adaption_reasoning/wildlife_eco_intelligence.jsonl --confirm-adaption
+& $py scripts/prepare_adaption_dataset.py `
+  --input datasets/adaption_reasoning/wildlife_eco_intelligence.jsonl `
+  --input datasets/adaption_reasoning/wildsense_rare_ecological_scenarios.jsonl `
+  --confirm-adaption
 & $py scripts/demo_adaption.py --ghost SITE-113 SP07
 & $py scripts/check_readiness.py --require-full
 & $py -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
