@@ -1,5 +1,39 @@
 # Restore a local WildSense installation
 
+## Release sequence
+
+Complete [installation](INSTALLATION.md) first. Use a separate reproduction checkout. Preparation and training commands write local artifacts and can replace reports. Skip rebuilding an already restored installation.
+
+1. Review the [model inventory](MODEL_INVENTORY.md) and follow the complete [pinned download block](DATASET_ACQUISITION.md) through `scripts/restore_models.py`. This installer only verifies and installs staged files. The preceding download block needs network access or an authorized cache.
+2. Create the isolated SpeciesNet worker and import the permitted pilot from the pinned manifest. Review [source terms](DATASET_SOURCES.md) before downloading. Skip environment creation if the worker already exists.
+
+```powershell
+$py = '.\.venv\Scripts\python.exe'
+uv venv --python 3.11 .venv_speciesnet
+uv pip install --python .venv_speciesnet/Scripts/python.exe speciesnet==5.0.6 torch==2.16.0 torchvision==0.29.2 setuptools==81.0.0
+& $py scripts/acquire_dataset.py --dry-run
+& $py scripts/acquire_dataset.py --download --import-data --stage-demo
+& $py scripts/validate_dataset.py
+& $py scripts/prepare_discovery_intelligence.py --threads 2 --epochs 12
+```
+
+3. Supply the organizer ZIP unchanged at `datasets/ghost_population/raw/PS2_THE_GHOST_POPULATION_Datasets_Final.zip`. Place the authorized, original Adaption export at `datasets/adaption_reasoning/wildlife_eco_intelligence.jsonl`. Create parent directories as needed. Only confirm origin when independently known. Neither file is available through Git. Run each corresponding block only with that input.
+
+```powershell
+& $py scripts/prepare_ghost_dataset.py
+& $py scripts/train_ghost_models.py
+& $py scripts/audit_ghost_validation.py
+```
+
+```powershell
+& $py scripts/prepare_adaption_dataset.py --input datasets/adaption_reasoning/wildlife_eco_intelligence.jsonl --confirm-adaption
+& $py scripts/demo_adaption.py --ghost SITE-113 SP07
+& $py scripts/check_readiness.py --require-full
+& $py -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+Check exit codes after each step. Stop on a failed checksum or failed import. Restart the application after restoration. See [reproduction checks](REPRODUCIBILITY.md) for expected outcomes. The inventory checks asset presence and plan constraints. Run actual media to verify inference.
+
 Only placeholders ship in `models/`, `sample_inputs/` and `datasets/`. Work from the repository root with an authorized offline backup or a separately acquired, trusted copy of the exact release. Preserve filenames, attribution files and release metadata. Keep weights, private coordinates and third-party media outside Git. A clone is enough for the unit suite after installing dependencies.
 
 ## Verify before loading

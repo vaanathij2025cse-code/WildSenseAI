@@ -12,9 +12,15 @@ from typing import Iterator
 from backend.engines.research_methods import (
     DISCOVERY_CLAIM, EXTINCTION_CLAIM, category_for, extract_methods, normalize, tags_for,
 )
-from backend.schemas.research import DatasetQuality, Example
+from backend.schemas.research import DatasetQuality, Example, SourceDatasetQuality
 
 NAME = "wildlife_eco_intelligence"
+KNOWN_EXPORTS = (NAME, "wildsense_rare_ecological_scenarios")
+EXCLUDED_PREFIXES = (
+    "reasoning_", "adapted_", "ghost_", "dataset_manifest", "challenge", "adaption_state",
+    "adaption_import", "adaption_tfidf", "adaption_evaluation", "adaption_dataset_quality",
+    "adaption_integration_status", "adaption_retrieval_evaluation", "adaption_multi_",
+)
 FORMATS = {".jsonl", ".csv", ".json"}
 MAX_BYTES = 32 * 1024 * 1024
 MAX_ROWS = 25000
@@ -31,25 +37,59 @@ CATEGORIES = ("scenario_category", "category", "decision_category", "scenario_ty
 PRIORITIES = ("verification_priority", "priority", "investigation_priority")
 
 
+def _validate_explicit(explicit: Path) -> Path:
+    path = explicit.resolve()
+    if path.suffix.lower() not in FORMATS or path.name.lower().startswith(EXCLUDED_PREFIXES) or any(
+        p.lower() in {"pilot", "ghost_population", "evaluation"} for p in path.parts
+    ):
+        raise ValueError("Choose the original synthetic JSON, JSONL or CSV export")
+    if not path.is_file():
+        raise FileNotFoundError("Input file does not exist")
+    return path
+
+
+def locate_all(directory: Path, explicit: list[Path] | None = None) -> list[Path]:
+    if explicit:
+        resolved = []
+        seen = set()
+        for item in explicit:
+            p = _validate_explicit(item)
+            if p not in seen:
+                seen.add(p)
+                resolved.append(p)
+        return resolved
+    if not directory.is_dir():
+        return []
+    paths = [
+        p.resolve() for p in directory.rglob("*")
+        if p.is_file() and not p.is_symlink() and not p.name.startswith(".")
+        and p.suffix.lower() in FORMATS
+        and not p.name.lower().startswith(EXCLUDED_PREFIXES)
+        and not any(part.lower() in {"pilot", "ghost_population", "evaluation"} for part in p.parts)
+        and any(
+            name in p.stem.lower() or (
+                name in p.parent.name.lower() and p.stem.lower() in {"data", "records", "export"}
+            )
+            for name in KNOWN_EXPORTS
+        )
+    ]
+    return sorted(set(paths), key=lambda p: (p.name.lower(), str(p)))
+
+
 def locate(directory: Path, explicit: Path | None) -> Path | None:
     if explicit:
-        path = explicit.resolve()
-        if path.suffix.lower() not in FORMATS or path.name.lower().startswith(
-            ("reasoning_", "adapted_", "ghost_", "dataset_manifest", "challenge", "adaption_state",
-             "adaption_import", "adaption_tfidf", "adaption_evaluation", "adaption_dataset_quality",
-             "adaption_integration_status", "adaption_retrieval_evaluation")
-        ) or any(p.lower() in {"pilot", "ghost_population", "evaluation"} for p in path.parts):
-            raise ValueError("Choose the original synthetic JSON, JSONL or CSV export")
-        if not path.is_file():
-            raise FileNotFoundError("Input file does not exist")
-        return path
-    paths = [p for p in directory.rglob("*") if p.is_file() and p.suffix.lower() in FORMATS
-             and (NAME in p.stem.lower() or (
-                 NAME in p.parent.name.lower() and p.stem.lower() in {"data", "records", "export"}
-             )) and not p.is_symlink()]
+        return _validate_explicit(explicit)
+    paths = locate_all(directory, None)
     if len(paths) > 1:
         raise ValueError("Multiple exports found. Specify one with --input")
-    return paths[0].resolve() if paths else None
+    return paths[0] if paths else None
+
+
+def combined_sha256(items: list[tuple[str, str]]) -> str:
+    if len(items) == 1:
+        return items[0][1]
+    payload = "\n".join(f"{name}:{digest}" for name, digest in sorted(items))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
 def _pairs(items):
@@ -160,11 +200,14 @@ def has_unsupported_claim(content: str) -> bool:
     return bool(DISCOVERY_CLAIM.search(remaining) or EXTINCTION_CLAIM.search(remaining))
 
 
-def validate(path: Path, holdout: list[str]) -> tuple[DatasetQuality, list[tuple[Example, str]]]:
+def _validate_with_flags(
+    path: Path, holdout: list[str]
+) -> tuple[DatasetQuality, list[tuple[Example, str, bool]]]:
     if path.stat().st_size > MAX_BYTES:
         raise ValueError("Export exceeds 32 MiB")
     raw = path.read_bytes()
-    quality = DatasetQuality(source_filename=path.name, sha256=hashlib.sha256(raw).hexdigest())
+    file_sha = hashlib.sha256(raw).hexdigest()
+    quality = DatasetQuality(source_filename=path.name, source_filenames=[path.name], sha256=file_sha)
     missing = Counter(dict(instruction=0, completion=0, category=0, priority=0, actions=0))
     categories, priorities, reasons = Counter(), Counter(), Counter()
     seen = set()
@@ -239,14 +282,17 @@ def validate(path: Path, holdout: list[str]) -> tuple[DatasetQuality, list[tuple
         priority = {"critical": "high", "urgent": "high", "moderate": "medium"}.get(priority, priority)
         if priority not in {"high", "medium", "low"}:
             priority = "unspecified"
+        is_structured = bool(data)
         example = Example(
             record_id="eco-" + hashlib.sha256(key.encode()).hexdigest()[:16],
             category=category, priority=priority, tags=sorted(tags_for(prompt)), actions=methods,
+            source_filename=path.name, source_sha256=file_sha,
         )
-        accepted.append((example, key))
-        structured += bool(data)
+        accepted.append((example, key, is_structured))
+        structured += is_structured
         categories[category] += 1
         priorities[priority] += 1
+    quality.within_file_duplicate_rows = quality.duplicate_rows
     quality.accepted_rows = len(accepted)
     quality.rejected_rows = sum(reasons.values())
     quality.structured_completion_percentage = round(100 * structured / len(accepted), 2) if accepted else None
@@ -254,4 +300,106 @@ def validate(path: Path, holdout: list[str]) -> tuple[DatasetQuality, list[tuple
     quality.rejection_reasons = dict(reasons)
     quality.category_distribution = dict(categories)
     quality.priority_distribution = dict(priorities)
+    quality.sources = [SourceDatasetQuality(
+        source_filename=path.name,
+        sha256=file_sha,
+        total_rows=quality.total_rows,
+        accepted_rows=quality.accepted_rows,
+        rejected_rows=quality.rejected_rows,
+        duplicate_rows=quality.duplicate_rows,
+        within_file_duplicate_rows=quality.within_file_duplicate_rows,
+        cross_dataset_duplicate_rows=0,
+        structured_completion_percentage=quality.structured_completion_percentage,
+        category_distribution=dict(categories),
+        priority_distribution=dict(priorities),
+        missing_fields=dict(missing),
+        rejection_reasons=dict(reasons),
+    )]
     return quality, accepted
+
+
+def validate(path: Path, holdout: list[str]) -> tuple[DatasetQuality, list[tuple[Example, str]]]:
+    quality, flagged = _validate_with_flags(path, holdout)
+    return quality, [(ex, key) for ex, key, _ in flagged]
+
+
+def validate_many(paths: list[Path], holdout: list[str]) -> tuple[DatasetQuality, list[tuple[Example, str]]]:
+    if not paths:
+        return DatasetQuality(), []
+    if len(paths) == 1:
+        return validate(paths[0], holdout)
+    seen_keys: set[str] = set()
+    seen_ids: set[str] = set()
+    combined_rows: list[tuple[Example, str]] = []
+    combined_structured = 0
+    total_rows = 0
+    rejected_rows = 0
+    within_dups = 0
+    cross_dups = 0
+    categories, priorities, missing, reasons = Counter(), Counter(), Counter(), Counter()
+    sources: list[SourceDatasetQuality] = []
+    sha_items: list[tuple[str, str]] = []
+
+    for path in paths:
+        sq, flagged = _validate_with_flags(path, holdout)
+        src_cats, src_prios = Counter(), Counter()
+        src_kept = 0
+        src_structured = 0
+        src_cross = 0
+        for ex, key, is_struct in flagged:
+            if key in seen_keys or ex.record_id in seen_ids:
+                src_cross += 1
+                cross_dups += 1
+                continue
+            seen_keys.add(key)
+            seen_ids.add(ex.record_id)
+            combined_rows.append((ex, key))
+            src_kept += 1
+            src_structured += is_struct
+            combined_structured += is_struct
+            src_cats[ex.category] += 1
+            src_prios[ex.priority] += 1
+            categories[ex.category] += 1
+            priorities[ex.priority] += 1
+        total_rows += sq.total_rows
+        rejected_rows += sq.rejected_rows
+        within_dups += sq.within_file_duplicate_rows
+        missing.update(sq.missing_fields)
+        reasons.update(sq.rejection_reasons)
+        sha_items.append((sq.source_filename or path.name, sq.sha256 or ""))
+        sources.append(SourceDatasetQuality(
+            source_filename=sq.source_filename or path.name,
+            sha256=sq.sha256 or "",
+            total_rows=sq.total_rows,
+            accepted_rows=src_kept,
+            rejected_rows=sq.rejected_rows,
+            duplicate_rows=sq.within_file_duplicate_rows + src_cross,
+            within_file_duplicate_rows=sq.within_file_duplicate_rows,
+            cross_dataset_duplicate_rows=src_cross,
+            structured_completion_percentage=round(100 * src_structured / src_kept, 2) if src_kept else None,
+            category_distribution=dict(src_cats),
+            priority_distribution=dict(src_prios),
+            missing_fields=dict(sq.missing_fields),
+            rejection_reasons=dict(sq.rejection_reasons),
+        ))
+
+    accepted_count = len(combined_rows)
+    names = [s.source_filename for s in sources]
+    quality = DatasetQuality(
+        source_filename=", ".join(names),
+        source_filenames=names,
+        sha256=combined_sha256(sha_items),
+        total_rows=total_rows,
+        accepted_rows=accepted_count,
+        rejected_rows=rejected_rows,
+        duplicate_rows=within_dups + cross_dups,
+        within_file_duplicate_rows=within_dups,
+        cross_dataset_duplicate_rows=cross_dups,
+        structured_completion_percentage=round(100 * combined_structured / accepted_count, 2) if accepted_count else None,
+        category_distribution=dict(categories),
+        priority_distribution=dict(priorities),
+        missing_fields=dict(missing),
+        rejection_reasons=dict(reasons),
+        sources=sources,
+    )
+    return quality, combined_rows

@@ -1,0 +1,688 @@
+{
+  "challenge_sha256": "de11953fdf79f8f360942993ba1eb23c64a37399086a35156eea5ca2928f6cee",
+  "threshold": 0.12,
+  "k": 3,
+  "challenge_size": 34,
+  "retrieval_cases": 32,
+  "selected_production_configuration": "combined",
+  "selection_rationale": "Combined index improves Recall@1 (25.00% -> 31.25%), Recall@3 (28.12% -> 31.25%), and rare-category Recall@3 (2/16 -> 5/16), adds known_species image retrieval (0 -> 1 hit), boosts unfamiliar biology/low-effort/apparent-loss/SITE-113 SP07 retrieval, and retains 100% abstention with 0 unsupported claims. Minor 1-case borderline IDF-shift regression on coverage (15/32 -> 14/32) and expected method (27/32 -> 26/32) is documented transparently.",
+  "configurations": {
+    "rules": {
+      "indexed_rows": 0,
+      "metrics": {
+        "status": "evaluated",
+        "denominator": 34,
+        "reason": null,
+        "relevant_at_k": null,
+        "relevant_at_one": null,
+        "retrieval_coverage": null,
+        "valid_output": 1.0,
+        "recommendation_coverage": 1.0,
+        "expected_method_coverage": 0.71875,
+        "required_fields_complete": 1.0,
+        "appropriate_abstention": 1.0,
+        "missing_evidence_handling": 1.0,
+        "unsupported_discovery_claims": 0,
+        "unsupported_extinction_claims": 0,
+        "mean_latency_ms": 0.01398,
+        "mean_retrieval_ms": null,
+        "p95_latency_ms": 0.02722
+      }
+    },
+    "first_only": {
+      "source_filenames": [
+        "wildlife_eco_intelligence.jsonl"
+      ],
+      "dataset_sha256": "10258b0a347fb3593c2df59cd878f78e8bf795f063531fc0383e7da80a7b0a23",
+      "indexed_rows": 626,
+      "category_distribution": {
+        "habitat_disturbance": 238,
+        "occupancy": 63,
+        "conflict": 109,
+        "sampling_bias": 77,
+        "low_effort": 5,
+        "environmental_noise": 49,
+        "sensor_failure": 44,
+        "ambiguous": 4,
+        "apparent_loss": 7,
+        "known_species": 14,
+        "uncertainty": 3,
+        "low_quality": 10,
+        "potentially_unfamiliar_biology": 3
+      },
+      "metrics": {
+        "status": "evaluated",
+        "denominator": 34,
+        "reason": null,
+        "relevant_at_k": 0.28125,
+        "relevant_at_one": 0.25,
+        "retrieval_coverage": 0.46875,
+        "valid_output": 1.0,
+        "recommendation_coverage": 1.0,
+        "expected_method_coverage": 0.84375,
+        "required_fields_complete": 1.0,
+        "appropriate_abstention": 1.0,
+        "missing_evidence_handling": 1.0,
+        "unsupported_discovery_claims": 0,
+        "unsupported_extinction_claims": 0,
+        "mean_latency_ms": 5.70247,
+        "mean_retrieval_ms": 5.63299,
+        "p95_latency_ms": 6.97378
+      },
+      "hit_source_counts": {
+        "wildlife_eco_intelligence.jsonl": 22
+      }
+    },
+    "second_only": {
+      "source_filenames": [
+        "wildsense_rare_ecological_scenarios.jsonl"
+      ],
+      "dataset_sha256": "8da87a6c299a07cd826239aa6643996f30b44cbe5b21cb93418d49db5673c2c2",
+      "indexed_rows": 438,
+      "category_distribution": {
+        "uncertainty": 278,
+        "low_effort": 20,
+        "potentially_unfamiliar_biology": 85,
+        "apparent_loss": 39,
+        "sampling_bias": 2,
+        "known_species": 14
+      },
+      "metrics": {
+        "status": "evaluated",
+        "denominator": 34,
+        "reason": null,
+        "relevant_at_k": 0.15625,
+        "relevant_at_one": 0.125,
+        "retrieval_coverage": 0.25,
+        "valid_output": 1.0,
+        "recommendation_coverage": 1.0,
+        "expected_method_coverage": 0.75,
+        "required_fields_complete": 1.0,
+        "appropriate_abstention": 1.0,
+        "missing_evidence_handling": 1.0,
+        "unsupported_discovery_claims": 0,
+        "unsupported_extinction_claims": 0,
+        "mean_latency_ms": 4.57839,
+        "mean_retrieval_ms": 4.51822,
+        "p95_latency_ms": 7.68674
+      },
+      "hit_source_counts": {
+        "wildsense_rare_ecological_scenarios.jsonl": 16
+      }
+    },
+    "combined": {
+      "source_filenames": [
+        "wildlife_eco_intelligence.jsonl",
+        "wildsense_rare_ecological_scenarios.jsonl"
+      ],
+      "dataset_sha256": "c2ab9c16353ec4e4df48b61cc1c3268db8d912fccf07ad70e522a1a8c84eb655",
+      "indexed_rows": 1064,
+      "category_distribution": {
+        "habitat_disturbance": 238,
+        "occupancy": 63,
+        "conflict": 109,
+        "sampling_bias": 79,
+        "low_effort": 25,
+        "environmental_noise": 49,
+        "sensor_failure": 44,
+        "ambiguous": 4,
+        "apparent_loss": 46,
+        "known_species": 28,
+        "uncertainty": 281,
+        "low_quality": 10,
+        "potentially_unfamiliar_biology": 88
+      },
+      "metrics": {
+        "status": "evaluated",
+        "denominator": 34,
+        "reason": null,
+        "relevant_at_k": 0.3125,
+        "relevant_at_one": 0.3125,
+        "retrieval_coverage": 0.4375,
+        "valid_output": 1.0,
+        "recommendation_coverage": 1.0,
+        "expected_method_coverage": 0.8125,
+        "required_fields_complete": 1.0,
+        "appropriate_abstention": 1.0,
+        "missing_evidence_handling": 1.0,
+        "unsupported_discovery_claims": 0,
+        "unsupported_extinction_claims": 0,
+        "mean_latency_ms": 2.19377,
+        "mean_retrieval_ms": 2.16572,
+        "p95_latency_ms": 3.32974
+      },
+      "hit_source_counts": {
+        "wildlife_eco_intelligence.jsonl": 13,
+        "wildsense_rare_ecological_scenarios.jsonl": 10
+      }
+    }
+  },
+  "image_and_rare_category_analysis": {
+    "image_retrieval_cases": 8,
+    "first_only_image_retrieved": 3,
+    "first_only_image_r3": 2,
+    "combined_image_retrieved": 3,
+    "combined_image_r3": 2,
+    "rare_category_cases": 16,
+    "first_only_rare_retrieved": 8,
+    "first_only_rare_r3": 2,
+    "first_only_rare_expected_method": 14,
+    "combined_rare_retrieved": 8,
+    "combined_rare_r3": 5,
+    "combined_rare_expected_method": 14
+  },
+  "scenario_verification": {
+    "SITE-113 SP07": {
+      "first_only": {
+        "category": "potential_local_loss",
+        "priority": "high",
+        "abstained": false,
+        "fallback": null,
+        "hits": [
+          {
+            "record_id": "eco-7fa7d0e9ae096338",
+            "category": "occupancy",
+            "similarity": 0.222731,
+            "methods": [
+              "Verify on a repeat survey under comparable conditions within the approved field plan."
+            ],
+            "synthetic": true,
+            "source_filename": "wildlife_eco_intelligence.jsonl",
+            "source_sha256": "10258b0a347fb3593c2df59cd878f78e8bf795f063531fc0383e7da80a7b0a23"
+          },
+          {
+            "record_id": "eco-d53458bf211afede",
+            "category": "occupancy",
+            "similarity": 0.209362,
+            "methods": [
+              "Review uncertainty drivers and compare results across replicate samples.",
+              "Verify on a repeat survey under comparable conditions within the approved field plan."
+            ],
+            "synthetic": true,
+            "source_filename": "wildlife_eco_intelligence.jsonl",
+            "source_sha256": "10258b0a347fb3593c2df59cd878f78e8bf795f063531fc0383e7da80a7b0a23"
+          },
+          {
+            "record_id": "eco-5bd9afc804879c2a",
+            "category": "sampling_bias",
+            "similarity": 0.173814,
+            "methods": [
+              "Compare raw detections with effort-adjusted occupancy and document changes in detectability.",
+              "Compare equal operational hours and replicate visits across survey periods."
+            ],
+            "synthetic": true,
+            "source_filename": "wildlife_eco_intelligence.jsonl",
+            "source_sha256": "10258b0a347fb3593c2df59cd878f78e8bf795f063531fc0383e7da80a7b0a23"
+          }
+        ],
+        "actions": [
+          "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+          "Compare equal operational hours and replicate visits across survey periods.",
+          "Priority field verification (acoustic + camera check) to confirm suspected local disappearance.",
+          "Verify on a repeat survey under comparable conditions within the approved field plan.",
+          "Review uncertainty drivers and compare results across replicate samples.",
+          "Compare raw detections with effort-adjusted occupancy and document changes in detectability."
+        ]
+      },
+      "combined": {
+        "category": "potential_local_loss",
+        "priority": "high",
+        "abstained": false,
+        "fallback": null,
+        "hits": [
+          {
+            "record_id": "eco-bef18335fa648fcc",
+            "category": "low_effort",
+            "similarity": 0.308464,
+            "methods": [
+              "Compare equal operational hours and replicate visits across survey periods.",
+              "Compare raw detections with effort-adjusted occupancy and document changes in detectability.",
+              "Verify on a repeat survey under comparable conditions within the approved field plan."
+            ],
+            "synthetic": true,
+            "source_filename": "wildsense_rare_ecological_scenarios.jsonl",
+            "source_sha256": "8da87a6c299a07cd826239aa6643996f30b44cbe5b21cb93418d49db5673c2c2"
+          },
+          {
+            "record_id": "eco-d53458bf211afede",
+            "category": "occupancy",
+            "similarity": 0.248429,
+            "methods": [
+              "Review uncertainty drivers and compare results across replicate samples.",
+              "Verify on a repeat survey under comparable conditions within the approved field plan."
+            ],
+            "synthetic": true,
+            "source_filename": "wildlife_eco_intelligence.jsonl",
+            "source_sha256": "10258b0a347fb3593c2df59cd878f78e8bf795f063531fc0383e7da80a7b0a23"
+          }
+        ],
+        "actions": [
+          "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+          "Compare equal operational hours and replicate visits across survey periods.",
+          "Priority field verification (acoustic + camera check) to confirm suspected local disappearance.",
+          "Compare raw detections with effort-adjusted occupancy and document changes in detectability.",
+          "Verify on a repeat survey under comparable conditions within the approved field plan.",
+          "Review uncertainty drivers and compare results across replicate samples."
+        ]
+      }
+    },
+    "known_wildlife_image": {
+      "first_only": {
+        "category": "known_species",
+        "priority": "low",
+        "abstained": false,
+        "fallback": "No sufficiently similar compatible example",
+        "hits": [],
+        "actions": [
+          "Confirm candidate species record in Observation History.",
+          "Compare diagnostic traits with curated regional references and check coverage gaps.",
+          "Seek additional evidence where possible (audio, Ecological context)."
+        ]
+      },
+      "combined": {
+        "category": "known_species",
+        "priority": "low",
+        "abstained": false,
+        "fallback": null,
+        "hits": [
+          {
+            "record_id": "eco-a09da31fe06bc561",
+            "category": "known_species",
+            "similarity": 0.191072,
+            "methods": [
+              "Compare diagnostic traits with curated regional references and check coverage gaps.",
+              "Request independent expert review of the original evidence before reporting.",
+              "Inspect adjacent full-resolution frames for occlusion, motion blur and repeated individuals.",
+              "Inspect the original record and document the evidence needed for verification."
+            ],
+            "synthetic": true,
+            "source_filename": "wildsense_rare_ecological_scenarios.jsonl",
+            "source_sha256": "8da87a6c299a07cd826239aa6643996f30b44cbe5b21cb93418d49db5673c2c2"
+          }
+        ],
+        "actions": [
+          "Confirm candidate species record in Observation History.",
+          "Compare diagnostic traits with curated regional references and check coverage gaps.",
+          "Seek additional evidence where possible (audio, Ecological context).",
+          "Request independent expert review of the original evidence before reporting.",
+          "Inspect adjacent full-resolution frames for occlusion, motion blur and repeated individuals.",
+          "Inspect the original record and document the evidence needed for verification."
+        ]
+      }
+    },
+    "unfamiliar_bio_obs": {
+      "first_only": {
+        "category": "potentially_unfamiliar_biology",
+        "priority": "high",
+        "abstained": false,
+        "fallback": null,
+        "hits": [
+          {
+            "record_id": "eco-4b3af851a393d4f1",
+            "category": "potentially_unfamiliar_biology",
+            "similarity": 0.139684,
+            "methods": [
+              "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+              "Align clocks and confirm the same place and time before combining audio and imagery.",
+              "Inspect the original record and document the evidence needed for verification."
+            ],
+            "synthetic": true,
+            "source_filename": "wildlife_eco_intelligence.jsonl",
+            "source_sha256": "10258b0a347fb3593c2df59cd878f78e8bf795f063531fc0383e7da80a7b0a23"
+          },
+          {
+            "record_id": "eco-e86df1a8b61aff68",
+            "category": "ambiguous",
+            "similarity": 0.172682,
+            "methods": [
+              "Check for environmental interference using a nearby control capture under similar conditions.",
+              "Collect independent repeat observations across times of day with capture metadata.",
+              "Request independent expert review of the original evidence before reporting.",
+              "Review the original spectrogram against background-only segments for masking and overlapping calls."
+            ],
+            "synthetic": true,
+            "source_filename": "wildlife_eco_intelligence.jsonl",
+            "source_sha256": "10258b0a347fb3593c2df59cd878f78e8bf795f063531fc0383e7da80a7b0a23"
+          }
+        ],
+        "actions": [
+          "Prioritize expert bioacoustic/taxonomic review, inspect spectrogram and nearest reference matches, and collect synchronized visual/ecological context.",
+          "Request independent expert review of the original evidence before reporting.",
+          "Check for environmental interference using a nearby control capture under similar conditions.",
+          "Collect synchronized audio and camera recordings in independent sessions.",
+          "Seek additional evidence where possible (image, Ecological context).",
+          "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+          "Align clocks and confirm the same place and time before combining audio and imagery.",
+          "Inspect the original record and document the evidence needed for verification.",
+          "Collect independent repeat observations across times of day with capture metadata."
+        ]
+      },
+      "combined": {
+        "category": "potentially_unfamiliar_biology",
+        "priority": "high",
+        "abstained": false,
+        "fallback": null,
+        "hits": [
+          {
+            "record_id": "eco-e8af61ef69784afd",
+            "category": "potentially_unfamiliar_biology",
+            "similarity": 0.302056,
+            "methods": [
+              "Request independent expert review of the original evidence before reporting.",
+              "Compare diagnostic traits with curated regional references and check coverage gaps.",
+              "Collect independent repeat observations across times of day with capture metadata.",
+              "Check for environmental interference using a nearby control capture under similar conditions.",
+              "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+              "Inspect the original record and document the evidence needed for verification."
+            ],
+            "synthetic": true,
+            "source_filename": "wildsense_rare_ecological_scenarios.jsonl",
+            "source_sha256": "8da87a6c299a07cd826239aa6643996f30b44cbe5b21cb93418d49db5673c2c2"
+          },
+          {
+            "record_id": "eco-ad8bb1328eecee9f",
+            "category": "potentially_unfamiliar_biology",
+            "similarity": 0.162825,
+            "methods": [
+              "Request independent expert review of the original evidence before reporting.",
+              "Compare diagnostic traits with curated regional references and check coverage gaps.",
+              "Collect independent repeat observations across times of day with capture metadata.",
+              "Check for environmental interference using a nearby control capture under similar conditions.",
+              "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+              "Align clocks and confirm the same place and time before combining audio and imagery.",
+              "Inspect the original record and document the evidence needed for verification."
+            ],
+            "synthetic": true,
+            "source_filename": "wildsense_rare_ecological_scenarios.jsonl",
+            "source_sha256": "8da87a6c299a07cd826239aa6643996f30b44cbe5b21cb93418d49db5673c2c2"
+          }
+        ],
+        "actions": [
+          "Prioritize expert bioacoustic/taxonomic review, inspect spectrogram and nearest reference matches, and collect synchronized visual/ecological context.",
+          "Request independent expert review of the original evidence before reporting.",
+          "Check for environmental interference using a nearby control capture under similar conditions.",
+          "Collect synchronized audio and camera recordings in independent sessions.",
+          "Seek additional evidence where possible (image, Ecological context).",
+          "Compare diagnostic traits with curated regional references and check coverage gaps.",
+          "Collect independent repeat observations across times of day with capture metadata.",
+          "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+          "Inspect the original record and document the evidence needed for verification.",
+          "Align clocks and confirm the same place and time before combining audio and imagery."
+        ]
+      }
+    },
+    "environmental_noise": {
+      "first_only": {
+        "category": "environmental_noise",
+        "priority": "low",
+        "abstained": false,
+        "fallback": null,
+        "hits": [
+          {
+            "record_id": "eco-7536373869451f2c",
+            "category": "environmental_noise",
+            "similarity": 0.156693,
+            "methods": [
+              "Check for environmental interference using a nearby control capture under similar conditions.",
+              "Inspect the original record and document the evidence needed for verification."
+            ],
+            "synthetic": true,
+            "source_filename": "wildlife_eco_intelligence.jsonl",
+            "source_sha256": "10258b0a347fb3593c2df59cd878f78e8bf795f063531fc0383e7da80a7b0a23"
+          },
+          {
+            "record_id": "eco-ec1a4ae24b28232d",
+            "category": "environmental_noise",
+            "similarity": 0.156561,
+            "methods": [
+              "Check for environmental interference using a nearby control capture under similar conditions.",
+              "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+              "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+              "Inspect the original record and document the evidence needed for verification."
+            ],
+            "synthetic": true,
+            "source_filename": "wildlife_eco_intelligence.jsonl",
+            "source_sha256": "10258b0a347fb3593c2df59cd878f78e8bf795f063531fc0383e7da80a7b0a23"
+          },
+          {
+            "record_id": "eco-c467e6b96f063bd4",
+            "category": "environmental_noise",
+            "similarity": 0.14349,
+            "methods": [
+              "Check for environmental interference using a nearby control capture under similar conditions.",
+              "Collect independent repeat observations across times of day with capture metadata.",
+              "Inspect the original record and document the evidence needed for verification."
+            ],
+            "synthetic": true,
+            "source_filename": "wildlife_eco_intelligence.jsonl",
+            "source_sha256": "10258b0a347fb3593c2df59cd878f78e8bf795f063531fc0383e7da80a7b0a23"
+          }
+        ],
+        "actions": [
+          "Log as non-biological environmental/background event; spot-check only if background trends shift.",
+          "Check for environmental interference using a nearby control capture under similar conditions.",
+          "Seek additional evidence where possible (image).",
+          "Inspect the original record and document the evidence needed for verification.",
+          "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+          "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+          "Collect independent repeat observations across times of day with capture metadata."
+        ]
+      },
+      "combined": {
+        "category": "environmental_noise",
+        "priority": "low",
+        "abstained": false,
+        "fallback": null,
+        "hits": [
+          {
+            "record_id": "eco-7536373869451f2c",
+            "category": "environmental_noise",
+            "similarity": 0.190478,
+            "methods": [
+              "Check for environmental interference using a nearby control capture under similar conditions.",
+              "Inspect the original record and document the evidence needed for verification."
+            ],
+            "synthetic": true,
+            "source_filename": "wildlife_eco_intelligence.jsonl",
+            "source_sha256": "10258b0a347fb3593c2df59cd878f78e8bf795f063531fc0383e7da80a7b0a23"
+          },
+          {
+            "record_id": "eco-ec1a4ae24b28232d",
+            "category": "environmental_noise",
+            "similarity": 0.187584,
+            "methods": [
+              "Check for environmental interference using a nearby control capture under similar conditions.",
+              "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+              "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+              "Inspect the original record and document the evidence needed for verification."
+            ],
+            "synthetic": true,
+            "source_filename": "wildlife_eco_intelligence.jsonl",
+            "source_sha256": "10258b0a347fb3593c2df59cd878f78e8bf795f063531fc0383e7da80a7b0a23"
+          },
+          {
+            "record_id": "eco-c467e6b96f063bd4",
+            "category": "environmental_noise",
+            "similarity": 0.140133,
+            "methods": [
+              "Check for environmental interference using a nearby control capture under similar conditions.",
+              "Collect independent repeat observations across times of day with capture metadata.",
+              "Inspect the original record and document the evidence needed for verification."
+            ],
+            "synthetic": true,
+            "source_filename": "wildlife_eco_intelligence.jsonl",
+            "source_sha256": "10258b0a347fb3593c2df59cd878f78e8bf795f063531fc0383e7da80a7b0a23"
+          }
+        ],
+        "actions": [
+          "Log as non-biological environmental/background event; spot-check only if background trends shift.",
+          "Check for environmental interference using a nearby control capture under similar conditions.",
+          "Seek additional evidence where possible (image).",
+          "Inspect the original record and document the evidence needed for verification.",
+          "Review the original spectrogram against background-only segments for masking and overlapping calls.",
+          "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+          "Collect independent repeat observations across times of day with capture metadata."
+        ]
+      }
+    },
+    "low_effort_monitoring": {
+      "first_only": {
+        "category": "low_effort",
+        "priority": "high",
+        "abstained": false,
+        "fallback": null,
+        "hits": [
+          {
+            "record_id": "eco-2f7065a6e97bce84",
+            "category": "low_effort",
+            "similarity": 0.18366,
+            "methods": [
+              "Verify on a repeat survey under comparable conditions within the approved field plan.",
+              "Inspect the original record and document the evidence needed for verification."
+            ],
+            "synthetic": true,
+            "source_filename": "wildlife_eco_intelligence.jsonl",
+            "source_sha256": "10258b0a347fb3593c2df59cd878f78e8bf795f063531fc0383e7da80a7b0a23"
+          }
+        ],
+        "actions": [
+          "Compare equal operational hours and replicate visits across survey periods.",
+          "Verify on a repeat survey under comparable conditions within the approved field plan.",
+          "Inspect the original record and document the evidence needed for verification."
+        ]
+      },
+      "combined": {
+        "category": "low_effort",
+        "priority": "high",
+        "abstained": false,
+        "fallback": null,
+        "hits": [
+          {
+            "record_id": "eco-7afbf7b71c8527a9",
+            "category": "low_effort",
+            "similarity": 0.241056,
+            "methods": [
+              "Compare equal operational hours and replicate visits across survey periods.",
+              "Compare raw detections with effort-adjusted occupancy and document changes in detectability.",
+              "Verify on a repeat survey under comparable conditions within the approved field plan.",
+              "Inspect the original record and document the evidence needed for verification."
+            ],
+            "synthetic": true,
+            "source_filename": "wildsense_rare_ecological_scenarios.jsonl",
+            "source_sha256": "8da87a6c299a07cd826239aa6643996f30b44cbe5b21cb93418d49db5673c2c2"
+          },
+          {
+            "record_id": "eco-dc91f5722edd5e21",
+            "category": "low_effort",
+            "similarity": 0.184968,
+            "methods": [
+              "Compare equal operational hours and replicate visits across survey periods.",
+              "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+              "Verify on a repeat survey under comparable conditions within the approved field plan.",
+              "Inspect the original record and document the evidence needed for verification."
+            ],
+            "synthetic": true,
+            "source_filename": "wildsense_rare_ecological_scenarios.jsonl",
+            "source_sha256": "8da87a6c299a07cd826239aa6643996f30b44cbe5b21cb93418d49db5673c2c2"
+          }
+        ],
+        "actions": [
+          "Compare equal operational hours and replicate visits across survey periods.",
+          "Compare raw detections with effort-adjusted occupancy and document changes in detectability.",
+          "Verify on a repeat survey under comparable conditions within the approved field plan.",
+          "Inspect the original record and document the evidence needed for verification.",
+          "Check device power, clocks, firmware and uptime logs before interpreting gaps."
+        ]
+      }
+    },
+    "apparent_local_loss": {
+      "first_only": {
+        "category": "apparent_loss",
+        "priority": "medium",
+        "abstained": false,
+        "fallback": null,
+        "hits": [
+          {
+            "record_id": "eco-aba65a0fab2d0405",
+            "category": "apparent_loss",
+            "similarity": 0.150224,
+            "methods": [
+              "Verify on a repeat survey under comparable conditions within the approved field plan.",
+              "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+              "Compare raw detections with effort-adjusted occupancy and document changes in detectability.",
+              "Inspect the original record and document the evidence needed for verification."
+            ],
+            "synthetic": true,
+            "source_filename": "wildlife_eco_intelligence.jsonl",
+            "source_sha256": "10258b0a347fb3593c2df59cd878f78e8bf795f063531fc0383e7da80a7b0a23"
+          },
+          {
+            "record_id": "eco-5c26a7248ada7c8b",
+            "category": "sampling_bias",
+            "similarity": 0.215651,
+            "methods": [
+              "Compare raw detections with effort-adjusted occupancy and document changes in detectability.",
+              "Compare equal operational hours and replicate visits across survey periods.",
+              "Check device power, clocks, firmware and uptime logs before interpreting gaps."
+            ],
+            "synthetic": true,
+            "source_filename": "wildlife_eco_intelligence.jsonl",
+            "source_sha256": "10258b0a347fb3593c2df59cd878f78e8bf795f063531fc0383e7da80a7b0a23"
+          }
+        ],
+        "actions": [
+          "Restore monitoring effort before interpreting non-detection as ecological decline.",
+          "Compare equal operational hours and replicate visits across survey periods.",
+          "Verify on a repeat survey under comparable conditions within the approved field plan.",
+          "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+          "Compare raw detections with effort-adjusted occupancy and document changes in detectability.",
+          "Inspect the original record and document the evidence needed for verification."
+        ]
+      },
+      "combined": {
+        "category": "apparent_loss",
+        "priority": "medium",
+        "abstained": false,
+        "fallback": null,
+        "hits": [
+          {
+            "record_id": "eco-f8e0e0382415fd31",
+            "category": "apparent_loss",
+            "similarity": 0.196466,
+            "methods": [
+              "Verify on a repeat survey under comparable conditions within the approved field plan.",
+              "Compare raw detections with effort-adjusted occupancy and document changes in detectability.",
+              "Inspect the original record and document the evidence needed for verification."
+            ],
+            "synthetic": true,
+            "source_filename": "wildsense_rare_ecological_scenarios.jsonl",
+            "source_sha256": "8da87a6c299a07cd826239aa6643996f30b44cbe5b21cb93418d49db5673c2c2"
+          },
+          {
+            "record_id": "eco-90a7123faf0609ba",
+            "category": "apparent_loss",
+            "similarity": 0.15471,
+            "methods": [
+              "Compare equal operational hours and replicate visits across survey periods.",
+              "Verify on a repeat survey under comparable conditions within the approved field plan.",
+              "Check device power, clocks, firmware and uptime logs before interpreting gaps.",
+              "Inspect the original record and document the evidence needed for verification."
+            ],
+            "synthetic": true,
+            "source_filename": "wildsense_rare_ecological_scenarios.jsonl",
+            "source_sha256": "8da87a6c299a07cd826239aa6643996f30b44cbe5b21cb93418d49db5673c2c2"
+          }
+        ],
+        "actions": [
+          "Restore monitoring effort before interpreting non-detection as ecological decline.",
+          "Compare equal operational hours and replicate visits across survey periods.",
+          "Verify on a repeat survey under comparable conditions within the approved field plan.",
+          "Compare raw detections with effort-adjusted occupancy and document changes in detectability.",
+          "Inspect the original record and document the evidence needed for verification.",
+          "Check device power, clocks, firmware and uptime logs before interpreting gaps."
+        ]
+      }
+    }
+  },
+  "expert_reviewed": false
+}

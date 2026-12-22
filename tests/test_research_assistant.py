@@ -250,3 +250,66 @@ def test_no_field_expansion_and_repair_precedes_ecology(settings):
     answer = recommend(case, corpus)
     assert answer.category == "potential_local_loss"
     assert "priority field verification" not in " ".join(answer.recommended_actions).lower()
+
+
+def test_multi_export_dedup_provenance_and_index_preservation(settings):
+    first = fixture_record()
+    second_unique = {
+        "enhanced_prompt": "Unfamiliar vocalization recorded on two autonomous microphones at dusk",
+        "enhanced_completion": {
+            "scenario_category": "potentially_unfamiliar_biology",
+            "verification_priority": "high",
+            "recommended_actions": [
+                "Request independent expert review of the original audio.",
+                "Collect additional recordings.",
+            ],
+        },
+    }
+    second_dup = {
+        **first,
+        "enhanced_prompt": first["enhanced_prompt"].upper() + "!",
+    }
+    folder = settings.adaption_dataset_dir
+    folder.mkdir(exist_ok=True)
+    p1 = folder / "wildlife_eco_intelligence.jsonl"
+    p2 = folder / "wildsense_rare_ecological_scenarios.jsonl"
+    p1.write_text(json.dumps(first) + "\n", encoding="utf-8")
+    p2.write_text(
+        json.dumps(second_dup) + "\n" + json.dumps(second_unique) + "\n",
+        encoding="utf-8",
+    )
+    b1, b2 = p1.read_bytes(), p2.read_bytes()
+
+    # Single-export locate() stays strict when multiple exports exist
+    with pytest.raises(ValueError):
+        locate(folder, None)
+
+    corpus = prepare(settings, confirm_adaption=True)
+    assert p1.read_bytes() == b1 and p2.read_bytes() == b2
+    q = corpus.quality
+    assert q.total_rows == 3
+    assert q.accepted_rows == 2
+    assert q.rejected_rows == 0
+    assert q.within_file_duplicate_rows == 0
+    assert q.cross_dataset_duplicate_rows == 1
+    assert q.duplicate_rows == 1
+    assert q.total_rows == q.accepted_rows + q.rejected_rows + q.duplicate_rows
+    assert len(q.sources) == 2
+    by_name = {s.source_filename: s for s in q.sources}
+    assert by_name[p1.name].accepted_rows == 1
+    assert by_name[p2.name].accepted_rows == 1
+    assert by_name[p2.name].cross_dataset_duplicate_rows == 1
+    assert corpus.provenance.verified and len(corpus.provenance.sources) == 2
+
+    # Individual match source attribution is preserved
+    hits = corpus.index.search("Unfamiliar vocalization microphones", "potentially_unfamiliar_biology", 3, 0.05)
+    assert hits and hits[0].source_filename == p2.name
+    assert hits[0].source_sha256 == by_name[p2.name].sha256
+    noise_hits = corpus.index.search("Rain noise weather station", "environmental_noise", 3, 0.05)
+    assert noise_hits and noise_hits[0].source_filename == p1.name
+
+    # Modifying either source invalidates the cached verified index
+    p2.write_text(json.dumps(second_unique) + "\n", encoding="utf-8")
+    assert current(settings).index is None
+    assert not current(settings).provenance.verified
+    assert read_evaluation(settings) is None

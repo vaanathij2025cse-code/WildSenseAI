@@ -163,16 +163,44 @@ export function ResearchExplorer({ provenance: p, quality, report, refresh, busy
           <button type="button" onClick={refresh} className={button} disabled={busy}><RefreshCw size={14} className="mr-2 inline" />Refresh</button>
         </div>
         <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-[#284034] pt-3 sm:grid-cols-4">
-          {Object.entries({"Source rows":quality.total_rows, "Validated":quality.accepted_rows,"Rejected":quality.rejected_rows, "Duplicates":quality.duplicate_rows}).map(([label,n]) =>
-            <div key={label}><dt className="text-xs text-slate-400">{label}</dt><dd className="text-xl font-semibold tabular-nums">{n}</dd></div>)}
+          {Object.entries({
+            "Source rows": quality.total_rows,
+            "Validated": quality.accepted_rows,
+            "Rejected": quality.rejected_rows,
+            "Duplicates": quality.duplicate_rows,
+          }).map(([label, n]) =>
+            <div key={label}><dt className="text-xs text-slate-400">{label}</dt><dd className="text-xl font-semibold tabular-nums">{n.toLocaleString()}</dd></div>)}
         </dl>
-        {p.verified && p.sha256 === "10258b0a347fb3593c2df59cd878f78e8bf795f063531fc0383e7da80a7b0a23" &&
-          <div className="mt-4 rounded-lg bg-emerald-950/40 p-3 text-sm text-emerald-100">
-            <strong>Adaption AI · wildlife_eco_intelligence</strong>
-            <p>1,000 generated rows · Quality 9.5 · Grade A · Diversity 0.12</p>
-            <p className="text-xs text-slate-400">User-supplied platform metrics for synthetic data. Scientific accuracy is evaluated separately.</p>
-            <p>Indexed priorities · {Object.entries(quality.priority_distribution).map(([k,v]) => k+" "+v).join(" · ")}</p>
-          </div>}
+        {quality.sources && quality.sources.length > 0 && (
+          <div className="mt-4 space-y-2">
+            <div className="text-xs font-medium text-emerald-200">
+              Source exports ({quality.sources.length}) ·
+              {quality.cross_dataset_duplicate_rows != null && ` Cross-dataset duplicates: ${quality.cross_dataset_duplicate_rows} ·`}
+              {" "}Priorities: {Object.entries(quality.priority_distribution).map(([k, v]) => `${k} ${v}`).join(" · ") || "none"}
+            </div>
+            <div className="grid gap-3 md:grid-cols-2">
+              {quality.sources.map(src => (
+                <div key={src.sha256} className="rounded-lg border border-[#284034] bg-emerald-950/30 p-3 text-xs text-emerald-100 [overflow-wrap:anywhere]">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <strong className="font-mono">{src.source_filename}</strong>
+                    <span className="tabular-nums text-emerald-300">
+                      {src.accepted_rows.toLocaleString()} / {src.total_rows.toLocaleString()} accepted
+                    </span>
+                  </div>
+                  <p className="mt-1 text-slate-300">
+                    Rejected {src.rejected_rows.toLocaleString()} · Duplicates {src.duplicate_rows.toLocaleString()}
+                    {src.cross_dataset_duplicate_rows > 0 ? ` (${src.cross_dataset_duplicate_rows} cross-dataset)` : ""}
+                    {src.structured_completion_percentage != null ? ` · ${src.structured_completion_percentage}% structured` : ""}
+                  </p>
+                  {src.sha256 === "10258b0a347fb3593c2df59cd878f78e8bf795f063531fc0383e7da80a7b0a23" && (
+                    <p className="mt-1 text-slate-400">User-supplied platform metrics: Quality 9.5 · Grade A · Diversity 0.12 (synthetic data only).</p>
+                  )}
+                  <p className="mt-1 font-mono text-[10px] text-slate-400">SHA-256 {src.sha256}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </Card>
       <div className="grid items-start gap-5 xl:grid-cols-[1.55fr_1fr]">
         <ObservationExplorer />

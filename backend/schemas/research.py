@@ -55,18 +55,50 @@ class RecommendationRequest(BaseModel):
         return self
 
 
-class DatasetQuality(BaseModel):
-    source_filename: str | None = None
-    sha256: str | None = None
+class SourceDatasetQuality(BaseModel):
+    source_filename: str
+    sha256: str
     total_rows: int = 0
     accepted_rows: int = 0
     rejected_rows: int = 0
     duplicate_rows: int = 0
+    within_file_duplicate_rows: int = 0
+    cross_dataset_duplicate_rows: int = 0
     structured_completion_percentage: float | None = None
     category_distribution: dict[str, int] = Field(default_factory=dict)
     priority_distribution: dict[str, int] = Field(default_factory=dict)
     missing_fields: dict[str, int] = Field(default_factory=dict)
     rejection_reasons: dict[str, int] = Field(default_factory=dict)
+
+
+class DatasetQuality(BaseModel):
+    source_filename: str | None = None
+    source_filenames: list[str] = Field(default_factory=list)
+    sha256: str | None = None
+    total_rows: int = 0
+    accepted_rows: int = 0
+    rejected_rows: int = 0
+    duplicate_rows: int = 0
+    within_file_duplicate_rows: int = 0
+    cross_dataset_duplicate_rows: int = 0
+    structured_completion_percentage: float | None = None
+    category_distribution: dict[str, int] = Field(default_factory=dict)
+    priority_distribution: dict[str, int] = Field(default_factory=dict)
+    missing_fields: dict[str, int] = Field(default_factory=dict)
+    rejection_reasons: dict[str, int] = Field(default_factory=dict)
+    sources: list[SourceDatasetQuality] = Field(default_factory=list)
+
+
+class SourceProvenance(BaseModel):
+    source_filename: str
+    sha256: str
+    total_rows: int = 0
+    accepted_rows: int = 0
+    rejected_rows: int = 0
+    duplicate_rows: int = 0
+    indexed_rows: int = 0
+    origin: Literal["operator_confirmed_adaption", "unverified", "unavailable"] = "unavailable"
+    verified: bool = False
 
 
 class Provenance(BaseModel):
@@ -79,6 +111,7 @@ class Provenance(BaseModel):
     index_version: str = "tfidf-eco-2"
     challenge_sha256: str | None = None
     threshold: float = Field(default=0.12, ge=0, le=1)
+    sources: list[SourceProvenance] = Field(default_factory=list)
 
 
 class Example(BaseModel):
@@ -87,6 +120,8 @@ class Example(BaseModel):
     priority: Literal["low", "medium", "high", "unspecified"]
     tags: list[str]
     actions: list[str] = Field(min_length=1)
+    source_filename: str | None = None
+    source_sha256: str | None = None
 
 
 class Match(BaseModel):
@@ -95,6 +130,8 @@ class Match(BaseModel):
     similarity: float = Field(ge=0, le=1)
     methods: list[str]
     synthetic: bool = True
+    source_filename: str | None = None
+    source_sha256: str | None = None
 
 
 class Recommendation(BaseModel):

@@ -1,6 +1,6 @@
 {
   "namespace": "ghost_population",
-  "generated_at": "2026-12-22T13:58:44.683180+00:00",
+  "generated_at": "2026-12-22T14:03:19.729412+00:00",
   "note": "Expected species richness = sum of predicted occupancy probabilities over all 10 species. Trend associations describe observed co-movements and are not claims of proven causality.",
   "region_wave_summary": [
     {

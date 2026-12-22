@@ -10,21 +10,32 @@ WildSense AI is a local FastAPI and SQLite application with a twelve-page React 
 
 YOLO11n detects broad object classes. MegaDetector and SpeciesNet handle camera-trap images. YAMNet provides sound categories and acoustic embeddings, and BirdNET v2.4 produces species candidates. Similarity search, DBSCAN and Isolation Forest help inspect recordings. An outlier or cluster alone does not establish an unfamiliar species.
 
-## AI Research Assistant · Phase 5
+## AI Research Assistant · Phase 5–8
 
-Open [Research](http://127.0.0.1:8000/research) for evidence-based guidance from SQLite observations and the Ghost field plan. The same review is available in media, discovery and ecological result panels. Without a genuine ecological export the assistant shows **Awaiting Adaption AI dataset** and uses offline rules. The earlier development corpus is separate.
+Open [Research](http://127.0.0.1:8000/research) for evidence-based guidance from SQLite observations and the Ghost field plan. The same review is available in media, discovery and ecological result panels. Without genuine ecological exports the assistant shows **Awaiting Adaption AI dataset** and uses offline rules. The earlier development corpus is separate.
+
+The importer supports multiple genuine Adaption AI exports simultaneously with independent provenance, SHA-256 verification, within-file and cross-dataset deduplication, staged atomic index replacement, and per-record source attribution:
+
+- `wildlife_eco_intelligence.jsonl`: 1,000 rows → 626 accepted, 374 rejected, 0 duplicates
+- `wildsense_rare_ecological_scenarios.jsonl`: 500 rows → 438 accepted, 62 rejected, 0 duplicates
+- Combined offline TF-IDF index: 1,500 rows → **1,064 accepted**, 436 rejected, 0 duplicates (0 cross-dataset)
 
 ```powershell
-# Validate the local export if present and write the independent challenge reports
+# Validate all local exports in datasets/adaption_reasoning/ and write challenge reports
 .\.venv\Scripts\python.exe scripts\prepare_adaption_dataset.py
-# After checking that the team's original export is genuine and synthetic
+# After checking that the team's original exports are genuine and synthetic
 .\.venv\Scripts\python.exe scripts\prepare_adaption_dataset.py --confirm-adaption
+# Or explicitly select specific exports (repeatable --input)
+.\.venv\Scripts\python.exe scripts\prepare_adaption_dataset.py `
+  --input datasets\adaption_reasoning\wildlife_eco_intelligence.jsonl `
+  --input datasets\adaption_reasoning\wildsense_rare_ecological_scenarios.jsonl `
+  --confirm-adaption
 .\.venv\Scripts\python.exe scripts\demo_adaption.py
 # With the official Ghost data prepared
 .\.venv\Scripts\python.exe scripts\demo_adaption.py --ghost SITE-113 SP07
 ```
 
-Place a single `wildlife_eco_intelligence` JSONL, JSON or CSV under `datasets/adaption_reasoning/` or pass `--input`. The command makes no network calls. See [verified import and installation](docs/ADAPTION_AI_INTEGRATION.md), [API and challenge protocol](docs/RESEARCH_RECOMMENDATION_ENGINE.md) and [submission gaps](docs/PHASE_5_GAP_AUDIT.md).
+Place verified `wildlife_eco_intelligence` / `wildsense_rare_ecological_scenarios` JSONL, JSON or CSV exports under `datasets/adaption_reasoning/` or pass `--input` (repeatable). The command makes no network calls. See [verified import and installation](docs/ADAPTION_AI_INTEGRATION.md), [API and challenge protocol](docs/RESEARCH_RECOMMENDATION_ENGINE.md) and [submission gaps](docs/PHASE_5_GAP_AUDIT.md).
 
 ## Start here
 

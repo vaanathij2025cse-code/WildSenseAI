@@ -912,6 +912,18 @@ export interface AdaptionStatusResponse {
   notes: string[];
 }
 
+export interface SourceProvenance {
+  source_filename: string;
+  sha256: string;
+  total_rows: number;
+  accepted_rows: number;
+  rejected_rows: number;
+  duplicate_rows: number;
+  indexed_rows: number;
+  origin: string;
+  verified: boolean;
+}
+
 export interface ResearchProvenance {
   status: string;
   source_filename: string | null;
@@ -921,13 +933,18 @@ export interface ResearchProvenance {
   indexed_rows: number;
   index_version: string;
   threshold: number;
+  sources?: SourceProvenance[];
 }
 
-export interface ResearchQuality {
+export interface SourceDatasetQuality {
+  source_filename: string;
+  sha256: string;
   total_rows: number;
   accepted_rows: number;
   rejected_rows: number;
   duplicate_rows: number;
+  within_file_duplicate_rows: number;
+  cross_dataset_duplicate_rows: number;
   structured_completion_percentage: number | null;
   category_distribution: Record<string, number>;
   priority_distribution: Record<string, number>;
@@ -935,11 +952,31 @@ export interface ResearchQuality {
   missing_fields: Record<string, number>;
 }
 
+export interface ResearchQuality {
+  source_filename?: string | null;
+  source_filenames?: string[];
+  sha256?: string | null;
+  total_rows: number;
+  accepted_rows: number;
+  rejected_rows: number;
+  duplicate_rows: number;
+  within_file_duplicate_rows?: number;
+  cross_dataset_duplicate_rows?: number;
+  structured_completion_percentage: number | null;
+  category_distribution: Record<string, number>;
+  priority_distribution: Record<string, number>;
+  rejection_reasons: Record<string, number>;
+  missing_fields: Record<string, number>;
+  sources?: SourceDatasetQuality[];
+}
+
 export interface ResearchMatch {
   record_id: string;
   category: string;
   similarity: number;
   methods: string[];
+  source_filename?: string | null;
+  source_sha256?: string | null;
 }
 
 export interface GhostCase {

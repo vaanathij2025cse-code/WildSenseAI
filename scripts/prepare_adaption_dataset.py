@@ -659,24 +659,25 @@ def validate_and_export(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Validate, index and evaluate an offline ecological export.")
-    parser.add_argument("--input", type=Path, help="Original JSONL, JSON or CSV export")
+    parser = argparse.ArgumentParser(description="Validate, index and evaluate one or more offline ecological exports.")
+    parser.add_argument("--input", type=Path, action="append", dest="inputs",
+                        help="Original JSONL, JSON or CSV export (repeat for multiple exports)")
     parser.add_argument("--confirm-adaption", action="store_true",
-                        help="Attest that this is the team's genuine synthetic Adaption AI export")
+                        help="Attest that these are the team's genuine synthetic Adaption AI exports")
     parser.add_argument("--legacy-dev", action="store_true", help="Build the Phase 4 development upload instead")
     parser.add_argument("--output-dir", type=Path, default=None)
     args = parser.parse_args()
     if not args.legacy_dev and not args.output_dir:
         from backend.services.research_import import prepare
         try:
-            corpus = prepare(Settings.from_env(), args.input, args.confirm_adaption)
+            corpus = prepare(Settings.from_env(), sources=args.inputs, confirm_adaption=args.confirm_adaption)
         except (OSError, ValueError) as exc:
             parser.error(str(exc))
         print(corpus.provenance.status)
         print(corpus.quality.model_dump_json(indent=2))
         return 1 if (args.confirm_adaption and not corpus.provenance.verified) or (
             corpus.quality.sha256 and not corpus.quality.accepted_rows) else 0
-    if args.input or args.confirm_adaption:
+    if args.inputs or args.confirm_adaption:
         parser.error("Legacy development options cannot be combined with export import")
 
     os.environ.setdefault("HF_HUB_OFFLINE", "1")

@@ -36,15 +36,18 @@ Open [Research](http://127.0.0.1:8000/research). Without data the baseline runs 
 
 1. The team generates synthetic ecological investigation instructions in Adaption AI. Use scenarios spanning both missions, with observation context in the prompt and a category, uncertainty, priority and investigation actions in the completion. Keep test recordings, real field records, BLIND data and the independent challenge set out of the generation input. Follow the team's authorization for any chargeable operation.
 2. Download the original JSONL, JSON or CSV. Keep the vendor receipt or dashboard evidence privately. Check the source, dataset name, actual mapping and a sample of records against the download before confirming origin. The current download uses enhanced_prompt and enhanced_completion.
-3. Put one export with `wildlife_eco_intelligence` in its filename under `datasets\adaption_reasoning`. An explicit `--input` selects an alternative filename or location. Multiple matching files require explicit selection. The importer reads the original in place. Keep it available locally.
-4. Running without confirmation validates, indexes and reports an unattributed file while keeping recommendations on rules. After verifying origin, the team can validate and activate in one command. The flag is an operator attestation tied to a locally checked SHA-256. It does not authenticate a provider signature. Repeat confirmation for changed content. The importer reuses a valid attestation for unchanged bytes.
+3. Put verified exports (`wildlife_eco_intelligence` and/or `wildsense_rare_ecological_scenarios`) under `datasets\adaption_reasoning`. Repeatable `--input` flags select alternative filenames or locations. The importer reads each original file in place without modifying it and keeps every file's provenance independent.
+4. Running without confirmation validates, indexes and reports unattributed files while keeping recommendations on rules. After verifying origin, the team can validate and activate in one command. The flag is an operator attestation tied to each locally checked SHA-256 (and the combined SHA-256). It does not authenticate a provider signature. Repeat confirmation for changed content. The importer reuses valid attestations for unchanged bytes.
 
 ```powershell
 Set-Location E:\WildlifeAI\WildSenseAI
 $py = '.\.venv\Scripts\python.exe'
 & $py scripts\prepare_adaption_dataset.py --confirm-adaption
-# Or select a specific verified export
-& $py scripts\prepare_adaption_dataset.py --input .\datasets\adaption_reasoning\wildlife_eco_intelligence.jsonl --confirm-adaption
+# Or explicitly select one or more verified exports
+& $py scripts\prepare_adaption_dataset.py `
+  --input .\datasets\adaption_reasoning\wildlife_eco_intelligence.jsonl `
+  --input .\datasets\adaption_reasoning\wildsense_rare_ecological_scenarios.jsonl `
+  --confirm-adaption
 & $py scripts\demo_adaption.py
 & $py scripts\demo_adaption.py --ghost SITE-113 SP07
 ```
@@ -63,9 +66,10 @@ The demo searches the first validated instruction to prove index readback. A sel
 
 | Report in `evaluation/results` | Contents |
 |---|---|
-| `adaption_dataset_quality.json` | Filename, SHA-256, row accounting, distributions, missing fields and reject reasons |
-| `adaption_integration_status.json` | Local verification state, origin, checksums, index version and threshold |
+| `adaption_dataset_quality.json` | Combined and per-source filenames, SHA-256 checksums, row accounting, cross-dataset deduplication, distributions, missing fields and reject reasons |
+| `adaption_integration_status.json` | Local verification state, combined and per-source origin/checksums, index version and threshold |
 | `adaption_retrieval_evaluation.json` | Independent comparison, denominators, latencies and failed checks |
+| `adaption_dataset_comparison.json` | Rules vs. first export only vs. second export only vs. combined comparison and scenario verification |
 
 See [retrieval and evaluation](RESEARCH_RECOMMENDATION_ENGINE.md) and the [submission audit](PHASE_5_GAP_AUDIT.md). Never claim competition credit from fixture tests or from a prepared upload alone.
 
@@ -98,3 +102,47 @@ The [project replay](../evaluation/results/adaption_project_examples.json) lists
 | SITE-041 SP04 | Added repeat survey within plan |
 
 The demo leaves predictions intact. Retrieval provides controlled methods only. Image retrieval for guidance and manual review of rejected prose remain open. Reproduce using the [laboratory commands](DISCOVERY_INTELLIGENCE.md).
+
+## Phase 8 multi-export integration (two genuine Adaption AI exports)
+
+A second genuine export (`wildsense_rare_ecological_scenarios.jsonl`) targeting unfamiliar biological observations, apparent species loss, low monitoring effort, scientific uncertainty, and known species recognition was inspected, preserved unchanged, validated independently, deduplicated within-file and cross-dataset, and indexed alongside `wildlife_eco_intelligence.jsonl`. No additional AI credits were used, no validation rules were weakened, and no frozen recognition benchmark or Ghost Population prediction was altered.
+
+### Per-export and combined accounting
+
+| Export | Bytes | SHA-256 | Total | Accepted | Rejected | Within-file dup | Cross-dataset dup | Structured % |
+|---|---:|---|---:|---:|---:|---:|---:|---:|
+| `wildlife_eco_intelligence.jsonl` | 3,950,361 | `10258b0a347fb3593c2df59cd878f78e8bf795f063531fc0383e7da80a7b0a23` | 1,000 | 626 | 374 | 0 | 0 | 100.0% |
+| `wildsense_rare_ecological_scenarios.jsonl` | 1,524,298 | `8da87a6c299a07cd826239aa6643996f30b44cbe5b21cb93418d49db5673c2c2` | 500 | 438 | 62 | 0 | 0 | 100.0% |
+| **Combined** | — | `c2ab9c16353ec4e4df48b61cc1c3268db8d912fccf07ad70e522a1a8c84eb655` | **1,500** | **1,064** | **436** | **0** | **0** | **100.0%** |
+
+Both exports use `enhanced_prompt` and `enhanced_completion` on every row. Rejection reasons across the second export were `unsafe_content` 32, `protected_split` 17, `no_safe_method` 12, and `invalid_completion` 1 (combined totals: `unsafe_content` 351, `protected_split` 62, `no_safe_method` 17, `invalid_completion` 6; zero missing inspectable fields). No platform quality/grade/diversity score was reported for the second export, so none is attributed to it.
+
+Combined category distribution (1,064 accepted): `uncertainty` 281 (+278), `habitat_disturbance` 238, `conflict` 109, `potentially_unfamiliar_biology` 88 (+85), `sampling_bias` 79 (+2), `occupancy` 63, `environmental_noise` 49, `apparent_loss` 46 (+39), `sensor_failure` 44, `known_species` 28 (+14), `low_effort` 25 (+20), `low_quality` 10, `ambiguous` 4. Priorities: high 951, medium 107, low 6.
+
+### Independent 34-scenario evaluation comparison
+
+Challenge set SHA-256 `de11953fdf79f8f360942993ba1eb23c64a37399086a35156eea5ca2928f6cee` (unchanged, 32 retrieval cases, 9 missing-evidence cases, K=3, threshold 0.12).
+
+| Configuration | Indexed | Recall@1 | Recall@3 | Coverage | Expected method | Abstention | Unsupported claims | Mean retrieval |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Rule-based | 0 | n/a | n/a | n/a | 23/32 (71.88%) | 34/34 (100%) | 0 | n/a |
+| First dataset only | 626 | 8/32 (25.00%) | 9/32 (28.12%) | 15/32 (46.88%) | 27/32 (84.38%) | 34/34 (100%) | 0 | 5.63 ms |
+| Second dataset only | 438 | 4/32 (12.50%) | 5/32 (15.62%) | 8/32 (25.00%) | 24/32 (75.00%) | 34/34 (100%) | 0 | 4.52 ms |
+| **Combined (retained)** | **1,064** | **10/32 (31.25%)** | **10/32 (31.25%)** | **14/32 (43.75%)** | **26/32 (81.25%)** | **34/34 (100%)** | **0** | **2.17 ms** |
+
+First-only and second-only latencies are from the isolated staging comparison; combined production latency (`2.17 ms` mean retrieval, `3.33 ms` p95) is from `evaluation/results/adaption_retrieval_evaluation.json`. Hit source attribution across the 34 challenge cases for the combined run: 13 hits from `wildlife_eco_intelligence.jsonl` and 10 hits from `wildsense_rare_ecological_scenarios.jsonl`.
+
+### Image-specific, rare-category, and targeted scenario findings
+
+- **Rare-category retrieval (16 challenge cases):** strict Recall@3 improved from **2/16 → 5/16** (gaining case 4 `potentially_unfamiliar_biology`, case 21 `apparent_loss`, and case 22 `apparent_loss`), while retrieved count held at 8/16 and expected-method match held at 14/16.
+- **Image-specific challenge retrieval (8 challenge cases):** stayed flat at 3/8 retrieved and 2/8 strict Recall@3. However, the standalone **known wildlife image** probe moved from fallback (`0 hits`) to `eco-a09da31fe06bc561` (`known_species`, cosine `0.191072`, `wildsense_rare_ecological_scenarios.jsonl`).
+- **Borderline IDF-shift regressions:** adding 438 documents shifted TF-IDF weights slightly below the fixed 0.12 floor on case 8 (`environmental_noise`, wind gusts — expected method dropped 27/32 → 26/32) and case 17 (`low_effort`, shortened monitoring hours — coverage dropped 15/32 → 14/32). Case 25 (`sampling_bias`) retained one hit (`eco-b6faee655d074a06`, `0.12681`) and still satisfied `expected_method` via rules.
+- **Targeted scenario checks:**
+  - `SITE-113 SP07` (`potential_local_loss`): retrieved from **both** exports — `eco-bef18335fa648fcc` (`low_effort`, `0.308464`, `wildsense_rare_ecological_scenarios.jsonl`) and `eco-d53458bf211afede` (`occupancy`, `0.248429`, `wildlife_eco_intelligence.jsonl`).
+  - Known wildlife image: `0 hits` → `eco-a09da31fe06bc561` (`known_species`, `0.191072`, `wildsense_rare_ecological_scenarios.jsonl`).
+  - Unfamiliar biological observation: cosine `0.139684` → `0.302056` (`eco-e8af61ef69784afd`, `potentially_unfamiliar_biology`, `wildsense_rare_ecological_scenarios.jsonl`).
+  - Environmental noise: retained top 3 `environmental_noise` hits from `wildlife_eco_intelligence.jsonl` (`0.190478`, `0.187584`, `0.140133`).
+  - Low-effort monitoring: cosine `0.18366` → `0.241056` (`eco-7afbf7b71c8527a9` and `eco-dc91f5722edd5e21`, `wildsense_rare_ecological_scenarios.jsonl`).
+  - Apparent local species loss: cosine `0.150224` → `0.196466` (`eco-f8e0e0382415fd31` and `eco-90a7123faf0609ba`, `wildsense_rare_ecological_scenarios.jsonl`).
+
+**Production decision:** Retain the **combined 1,064-example index**. The substantive gains in Recall@1 (+6.25 pp), Recall@3 (+3.13 pp), rare-category Recall@3 (2/16 → 5/16), known wildlife image retrieval, and targeted scenario relevance outweigh the 1-case borderline IDF-shift regression on expected-method coverage and retrieval coverage, while preserving 100% abstention and 0 unsupported claims. See [adaption_dataset_comparison.json](../evaluation/results/adaption_dataset_comparison.json).

@@ -15,7 +15,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 from backend.core.config import Settings
-from backend.engines.adaption_dataset import MAX_BYTES
+from backend.engines.adaption_dataset import MAX_BYTES, combined_sha256
 from backend.engines.research_methods import ALLOWED, METHODS, normalize, tags_for
 from backend.schemas.research import Category, DatasetQuality, Example, Match, Provenance
 
@@ -89,6 +89,7 @@ class ResearchIndex:
     def save(self, path: Path, provenance: Provenance):
         save_json(path, {
             "version": provenance.index_version, "sha256": provenance.sha256,
+            "sources": [s.model_dump() for s in provenance.sources],
             "examples": [ex.model_dump() for ex in self.examples],
             "vocabulary": {k: int(v) for k, v in self.vectorizer.vocabulary_.items()},
             "idf": self.vectorizer.idf_.tolist(),
@@ -156,8 +157,11 @@ class ResearchIndex:
             if not methods or not set(methods) - seen:
                 continue
             seen.update(methods)
-            hits.append(Match(record_id=row.record_id, category=row.category,
-                              similarity=round(min(score, 1), 6), methods=[METHODS[m][1] for m in methods]))
+            hits.append(Match(
+                record_id=row.record_id, category=row.category,
+                similarity=round(min(score, 1), 6), methods=[METHODS[m][1] for m in methods],
+                source_filename=row.source_filename, source_sha256=row.source_sha256,
+            ))
             if len(hits) == k:
                 break
         return hits
@@ -180,6 +184,18 @@ def _receipt(path: Path, stamp: tuple):
     return json.loads(path.read_bytes())
 
 
+def _receipt_sources(receipt: dict) -> list[tuple[Path, str | None, str | None]]:
+    items = receipt.get("sources")
+    if isinstance(items, list) and items:
+        return [
+            (Path(entry["path"]), entry.get("source_filename"), entry.get("sha256"))
+            for entry in items if isinstance(entry, dict) and entry.get("path")
+        ]
+    if receipt.get("source"):
+        return [(Path(receipt["source"]), None, None)]
+    return []
+
+
 @lru_cache(maxsize=3)
 def _load(directory: Path, threshold: float, stamps: tuple) -> Corpus:
     receipt = _receipt(directory / RECEIPT, stamps[0])
@@ -190,10 +206,19 @@ def _load(directory: Path, threshold: float, stamps: tuple) -> Corpus:
         raise ValueError("Challenge changed")
     if not provenance.sha256:
         return Corpus(provenance, quality)
-    source = Path(receipt["source"])
-    if source.stat().st_size > MAX_BYTES or not (
-        checksum(source) == provenance.sha256 == quality.sha256
-    ):
+    source_entries = _receipt_sources(receipt)
+    if not source_entries:
+        raise ValueError("Missing source entries")
+    verified_digests = []
+    for source, expected_name, expected_sha in source_entries:
+        if source.stat().st_size > MAX_BYTES:
+            raise ValueError("Export exceeds limit")
+        digest = checksum(source)
+        if expected_sha and digest != expected_sha:
+            raise ValueError("Changed export")
+        verified_digests.append((expected_name or source.name, digest))
+    expected_combined = combined_sha256(verified_digests)
+    if not (expected_combined == provenance.sha256 == quality.sha256):
         raise ValueError("Changed export")
     if provenance.indexed_rows:
         if checksum(directory / INDEX) != receipt["index_sha256"]:
@@ -214,8 +239,8 @@ def current(settings: Settings) -> Corpus:
         stamp = _stamp(path)
         receipt = _receipt(path, stamp)
         paths = [CHALLENGE]
-        if receipt["source"]:
-            paths.append(Path(receipt["source"]))
+        for source, _, _ in _receipt_sources(receipt):
+            paths.append(source)
         if receipt["index_sha256"]:
             paths.append(directory / INDEX)
         return _load(directory, threshold, (stamp, *map(_stamp, paths)))

@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from backend.core.config import get_settings
-from backend.engines.adaption_dataset import validate
+from backend.engines.adaption_dataset import validate_many
 from backend.engines.research_engine import recommend
 from backend.engines.research_index import RECEIPT, current
 from backend.schemas.research import RecommendationRequest
@@ -27,9 +27,12 @@ def main():
     print(corpus.provenance.status)
     if corpus.index:
         receipt = json.loads((settings.adaption_dataset_dir / RECEIPT).read_bytes())
-        _, rows = validate(Path(receipt["source"]), [case["query"] for case in challenges()])
+        sources = [Path(s["path"]) for s in receipt.get("sources", []) if s.get("path")]
+        if not sources and receipt.get("source"):
+            sources = [Path(receipt["source"])]
+        _, rows = validate_many(sources, [case["query"] for case in challenges()])
         example, query = rows[0]
-        print("Synthetic example self-search (diagnostic only)")
+        print(f"Synthetic example self-search (diagnostic only; source: {example.source_filename})")
         for hit in corpus.index.search(query, example.category, 3, corpus.provenance.threshold):
             print(hit.model_dump_json(indent=2))
     if args.observation_id or args.ghost:

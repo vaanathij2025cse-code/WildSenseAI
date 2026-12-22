@@ -10,7 +10,10 @@ export function Matches({ rows }: { rows: ResearchMatch[] }) {
       {rows.map(row => (
         <div key={row.record_id} className="rounded-lg border border-[#284034] bg-[#0e1713] p-3">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <span className="font-medium text-emerald-200">Synthetic · {row.category.replaceAll("_", " ")}</span>
+            <span className="font-medium text-emerald-200">
+              Synthetic · {row.category.replaceAll("_", " ")}
+              {row.source_filename ? ` · ${row.source_filename}` : ""}
+            </span>
             <span className="font-mono text-slate-400">{row.record_id} · cosine {row.similarity.toFixed(3)}</span>
           </div>
           {row.methods.map(item => <p key={item}>{item}</p>)}
@@ -87,7 +90,7 @@ function Review({ payload }: { payload: ResearchRequest }) {
             : "Rule guidance · " + (advice.fallback_reason ?? advice.provenance.status)}</p>
           {advice.retrieved_examples.length>0 && <div className="flex flex-wrap gap-2">
             {advice.retrieved_examples.map(h=><span className="rounded bg-[#20382f] px-2 py-1 font-mono text-xs text-emerald-100" key={h.record_id}>
-              {h.record_id} · cosine {h.similarity.toFixed(3)}
+              {h.record_id}{h.source_filename ? ` · ${h.source_filename}` : ""} · cosine {h.similarity.toFixed(3)}
             </span>)}
           </div>}
           <details className="group border-t border-[#254435] pt-3 text-xs text-slate-300">

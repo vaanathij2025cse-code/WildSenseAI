@@ -15,6 +15,22 @@ env/
 .env
 .env.*
 !.env.example
+*.pem
+*.pfx
+*.key
+credentials*.json
+secrets*.json
+token.json
+uploads/
+*.pt
+*.pth
+*.tflite
+*.joblib
+*.npz
+*.onnx
+PS2_THE_GHOST_POPULATION_Datasets*.zip
+*.sqlite*-wal
+*.sqlite*-shm
 
 # SQLite databases and runtime data
 data/
