@@ -20,6 +20,18 @@ from backend.integrations.adaption_client import (
 from backend.schemas.scientific_reasoning import ReasoningCompletion
 
 
+def test_explicit_negation_does_not_hide_other_claims():
+    from backend.engines.adaption_dataset import has_unsupported_claim
+
+    caution = "Non-detection cannot be equated with confirmed absence."
+    assert not has_unsupported_claim(caution)
+    assert not has_unsupported_claim("A new species cannot be confirmed from this clip.")
+    assert not has_unsupported_claim("Low coverage does not imply local extinction.")
+    for claim in ("Local extinction.", "Confirmed absence.", "A new species was discovered."):
+        assert has_unsupported_claim(caution + " " + claim)
+        assert has_unsupported_claim(claim + " " + caution)
+
+
 def test_adaption_missing_and_invalid_credentials_and_network_errors() -> None:
     unconfigured = AdaptionClient(api_key=None)
     assert unconfigured.is_configured is False

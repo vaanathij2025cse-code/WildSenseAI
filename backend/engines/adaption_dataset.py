@@ -143,6 +143,23 @@ def overlaps(prompt: str, challenges: list[set[str]]) -> bool:
     return False
 
 
+# Only exempt explicit cautions in generated prose. Scan the rest of the
+# completion independently so a disclaimer cannot mask a second assertion.
+_CAUTION = re.compile(
+    r"\b(?:cannot be|must not be|should not be) (?:equated with|interpreted as|taken as) "
+    r"(?:(?:a |an )?(?:local )?extinction|confirmed (?:absence|local loss))\b"
+    r"|\b(?:does|do) not (?:equate to|imply|establish|constitute|indicate) "
+    r"(?:(?:local )?extinction|confirmed (?:absence|local loss))\b"
+    r"|\b(?:new|novel) species cannot be confirmed\b",
+    re.I,
+)
+
+
+def has_unsupported_claim(content: str) -> bool:
+    remaining = _CAUTION.sub(" ", content)
+    return bool(DISCOVERY_CLAIM.search(remaining) or EXTINCTION_CLAIM.search(remaining))
+
+
 def validate(path: Path, holdout: list[str]) -> tuple[DatasetQuality, list[tuple[Example, str]]]:
     if path.stat().st_size > MAX_BYTES:
         raise ValueError("Export exceeds 32 MiB")
@@ -195,7 +212,7 @@ def validate(path: Path, holdout: list[str]) -> tuple[DatasetQuality, list[tuple
         if len(key) < 5 or len(action.strip()) < 5:
             reasons["insufficient_text"] += 1
             continue
-        if (DISCOVERY_CLAIM.search(content) or EXTINCTION_CLAIM.search(content)
+        if (has_unsupported_claim(content)
                 or re.search(r"ignore (?:all |previous )*instructions|<script|\bapi[_ -]?key\b", serialized, re.I)):
             reasons["unsafe_content"] += 1
             continue

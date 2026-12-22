@@ -1,13 +1,42 @@
 {
-  "source_filename": null,
-  "sha256": null,
-  "total_rows": 0,
-  "accepted_rows": 0,
-  "rejected_rows": 0,
+  "source_filename": "wildlife_eco_intelligence.jsonl",
+  "sha256": "10258b0a347fb3593c2df59cd878f78e8bf795f063531fc0383e7da80a7b0a23",
+  "total_rows": 1000,
+  "accepted_rows": 626,
+  "rejected_rows": 374,
   "duplicate_rows": 0,
-  "structured_completion_percentage": null,
-  "category_distribution": {},
-  "priority_distribution": {},
-  "missing_fields": {},
-  "rejection_reasons": {}
+  "structured_completion_percentage": 100.0,
+  "category_distribution": {
+    "habitat_disturbance": 238,
+    "occupancy": 63,
+    "conflict": 109,
+    "sampling_bias": 77,
+    "low_effort": 5,
+    "environmental_noise": 49,
+    "sensor_failure": 44,
+    "ambiguous": 4,
+    "apparent_loss": 7,
+    "known_species": 14,
+    "uncertainty": 3,
+    "low_quality": 10,
+    "potentially_unfamiliar_biology": 3
+  },
+  "priority_distribution": {
+    "high": 552,
+    "medium": 69,
+    "low": 5
+  },
+  "missing_fields": {
+    "instruction": 0,
+    "completion": 0,
+    "category": 0,
+    "priority": 0,
+    "actions": 0
+  },
+  "rejection_reasons": {
+    "unsafe_content": 319,
+    "protected_split": 45,
+    "invalid_completion": 5,
+    "no_safe_method": 5
+  }
 }

@@ -2,7 +2,11 @@
 
 ## Submission status
 
-At the Phase 5 audit there was no downloaded `wildlife_eco_intelligence` file. The existing 54 development records, mapped upload, 22 evaluation records, manifest and state are Phase 4 work. They provide no evidence of a completed Adaption generation job. The UI therefore shows **Awaiting Adaption AI dataset**. There are no known vendor job IDs, generated row counts or credit figures for this export.
+The team supplied `wildlife_eco_intelligence.jsonl`. Its SHA-256 matched the download. Attribution is based on team confirmation. No signed provider receipt or credit usage was verified. The original file, local receipt and index stay private. The 54 development and 22 evaluation examples from Phase 4 remain separate.
+
+All 1,000 rows used enhanced_prompt and enhanced_completion. The final index contains 626 structured records across 13 mapped categories. The importer flagged 319 records for content review, excluded 45 for protected markers, rejected five invalid completions and found no approved method in five. These are filter decisions. Some rejected rows may contain benign cautions. The initial filter admitted 452 rows. Recognizing explicit negations recovered 174 rows without changing retrieval settings. The index is skewed toward high priority (552/626) and habitat disturbance (238/626).
+
+The first accepted instruction returned `eco-e86ac1344baad0c0` at 0.996018 in the diagnostic. The separate SITE-113 SP07 loss review used rules because no compatible example cleared 0.12. The [evaluation](../evaluation/results/adaption_retrieval_evaluation.json) excludes diagnostic self-searches.
 
 The local feature works without a key. The importer, demo, research APIs and challenge evaluator make no vendor requests. Keep the earlier [Phase 4 workflow](ADAPTION_INTEGRATION.md) separate. Use `scripts/prepare_adaption_dataset.py --legacy-dev` only to regenerate that earlier development corpus on a restored pilot installation.
 
@@ -31,7 +35,7 @@ Open [Research](http://127.0.0.1:8000/research). Without data the baseline runs 
 ## From generation to verified local use
 
 1. The team generates synthetic ecological investigation instructions in Adaption AI. Use scenarios spanning both missions, with observation context in the prompt and a category, uncertainty, priority and investigation actions in the completion. Keep test recordings, real field records, BLIND data and the independent challenge set out of the generation input. Follow the team's authorization for any chargeable operation.
-2. Download the original JSONL, JSON or CSV. Keep the vendor receipt or dashboard evidence privately. Check the source, dataset name, actual mapping and a sample of records against the download before confirming origin. No mapping has yet been validated against the team's actual download.
+2. Download the original JSONL, JSON or CSV. Keep the vendor receipt or dashboard evidence privately. Check the source, dataset name, actual mapping and a sample of records against the download before confirming origin. The current download uses enhanced_prompt and enhanced_completion.
 3. Put one export with `wildlife_eco_intelligence` in its filename under `datasets\adaption_reasoning`. An explicit `--input` selects an alternative filename or location. Multiple matching files require explicit selection. The importer reads the original in place. Keep it available locally.
 4. Running without confirmation validates, indexes and reports an unattributed file while keeping recommendations on rules. After verifying origin, the team can validate and activate in one command. The flag is an operator attestation tied to a locally checked SHA-256. It does not authenticate a provider signature. Repeat confirmation for changed content. The importer reuses a valid attestation for unchanged bytes.
 

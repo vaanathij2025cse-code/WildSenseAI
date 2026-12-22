@@ -1,10 +1,10 @@
 {
-  "status": "Awaiting Adaption AI dataset",
-  "source_filename": null,
-  "sha256": null,
-  "origin": "unavailable",
-  "verified": false,
-  "indexed_rows": 0,
+  "status": "Adaption AI export verified locally",
+  "source_filename": "wildlife_eco_intelligence.jsonl",
+  "sha256": "10258b0a347fb3593c2df59cd878f78e8bf795f063531fc0383e7da80a7b0a23",
+  "origin": "operator_confirmed_adaption",
+  "verified": true,
+  "indexed_rows": 626,
   "index_version": "tfidf-1",
   "challenge_sha256": "de11953fdf79f8f360942993ba1eb23c64a37399086a35156eea5ca2928f6cee",
   "threshold": 0.12
