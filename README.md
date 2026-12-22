@@ -1,5 +1,7 @@
 # WildSense AI
 
+[Phase 6 discovery laboratory and reproduction commands](docs/DISCOVERY_INTELLIGENCE.md) cover masked acoustic training, noise experiments, visual similarity, candidate groups and the [Adaption comparison](docs/ADAPTION_AI_INTEGRATION.md). The original recognition workflow remains active.
+
 WildSense AI is a local FastAPI and SQLite application with a twelve-page React and TypeScript dashboard. It processes images, sampled video frames and audio, correlates evidence by time and place, and stores observations for review. Saved records support verification, exports, configurable alerts and biodiversity summaries.
 
 YOLO11n detects broad object classes. MegaDetector and SpeciesNet handle camera-trap images. YAMNet provides sound categories and acoustic embeddings, and BirdNET v2.4 produces species candidates. Similarity search, DBSCAN and Isolation Forest help inspect recordings. An outlier or cluster alone does not establish an unfamiliar species.

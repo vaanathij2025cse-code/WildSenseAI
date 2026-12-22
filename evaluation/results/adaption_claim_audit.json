@@ -1,0 +1,60 @@
+{
+  "original": {
+    "source_filename": "wildlife_eco_intelligence.jsonl",
+    "sha256": "10258b0a347fb3593c2df59cd878f78e8bf795f063531fc0383e7da80a7b0a23",
+    "total_rows": 1000,
+    "accepted_rows": 452,
+    "rejected_rows": 548,
+    "duplicate_rows": 0,
+    "structured_completion_percentage": 100.0,
+    "category_distribution": {
+      "habitat_disturbance": 172,
+      "occupancy": 31,
+      "conflict": 93,
+      "sampling_bias": 54,
+      "low_effort": 4,
+      "environmental_noise": 39,
+      "sensor_failure": 31,
+      "ambiguous": 3,
+      "known_species": 9,
+      "potentially_unfamiliar_biology": 2,
+      "low_quality": 8,
+      "apparent_loss": 4,
+      "uncertainty": 2
+    },
+    "priority_distribution": {
+      "high": 394,
+      "medium": 53,
+      "low": 5
+    },
+    "missing_fields": {
+      "instruction": 0,
+      "completion": 0,
+      "category": 0,
+      "priority": 0,
+      "actions": 0
+    },
+    "rejection_reasons": {
+      "unsafe_content": 494,
+      "protected_split": 45,
+      "invalid_completion": 5,
+      "no_safe_method": 4
+    }
+  },
+  "original_claim_screen": {
+    "caution_language_needs_review": 319,
+    "explicit_caution": 175
+  },
+  "term_occurrences": {
+    "confirmed absence": 433,
+    "extinction": 108,
+    "declare a new species": 24,
+    "new species discover": 16,
+    "confirm a new species": 15,
+    "extinct": 6,
+    "novel species discover": 4,
+    "confirm a novel species": 4,
+    "confirmation. do not classify as a new species": 3,
+    "is as a new species": 3
+  }
+}

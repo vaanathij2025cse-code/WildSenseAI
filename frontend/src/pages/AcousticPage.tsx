@@ -1,4 +1,5 @@
 import { ResearchPanel } from "../components/ResearchPanel";
+import { DiscoveryLab } from "../components/DiscoveryLab";
 import React, { useState } from "react";
 import { AudioLines, Play, Search } from "lucide-react";
 import {
@@ -138,6 +139,7 @@ export function AcousticPage() {
 
   return (
     <div className="space-y-6">
+      <DiscoveryLab kind="audio" />
       <Card>
         <SectionHeader
           title="Acoustic Intelligence Laboratory"

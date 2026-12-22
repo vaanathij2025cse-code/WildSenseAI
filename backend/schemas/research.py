@@ -76,7 +76,7 @@ class Provenance(BaseModel):
     origin: Literal["operator_confirmed_adaption", "unverified", "unavailable"] = "unavailable"
     verified: bool = False
     indexed_rows: int = 0
-    index_version: str = "tfidf-1"
+    index_version: str = "tfidf-eco-2"
     challenge_sha256: str | None = None
     threshold: float = Field(default=0.12, ge=0, le=1)
 
@@ -122,6 +122,7 @@ class EvaluationMetrics(BaseModel):
     denominator: int = 0
     reason: str | None = None
     relevant_at_k: float | None = None
+    relevant_at_one: float | None = None
     retrieval_coverage: float | None = None
     valid_output: float | None = None
     recommendation_coverage: float | None = None

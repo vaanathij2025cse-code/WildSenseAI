@@ -15,6 +15,7 @@ import {
   TaxonomicRankBadge,
 } from "../components/ui";
 
+import { DiscoveryLab } from "../components/DiscoveryLab";
 export function WildlifePage() {
   const { pushToast } = useToast();
   const [file, setFile] = useState<File | null>(null);
@@ -75,6 +76,7 @@ export function WildlifePage() {
 
   return (
     <div className="space-y-6">
+      <DiscoveryLab kind="image" />
       <Card>
         <SectionHeader
           title="SpeciesNet v4 + MegaDetector v5a Wildlife Discovery"

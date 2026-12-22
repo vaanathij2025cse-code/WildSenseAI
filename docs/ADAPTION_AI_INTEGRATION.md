@@ -6,7 +6,7 @@ The team supplied `wildlife_eco_intelligence.jsonl`. Its SHA-256 matched the dow
 
 All 1,000 rows used enhanced_prompt and enhanced_completion. The final index contains 626 structured records across 13 mapped categories. The importer flagged 319 records for content review, excluded 45 for protected markers, rejected five invalid completions and found no approved method in five. These are filter decisions. Some rejected rows may contain benign cautions. The initial filter admitted 452 rows. Recognizing explicit negations recovered 174 rows without changing retrieval settings. The index is skewed toward high priority (552/626) and habitat disturbance (238/626).
 
-The first accepted instruction returned `eco-e86ac1344baad0c0` at 0.996018 in the diagnostic. The separate SITE-113 SP07 loss review used rules because no compatible example cleared 0.12. The [evaluation](../evaluation/results/adaption_retrieval_evaluation.json) excludes diagnostic self-searches.
+Before the ecological index update, the first accepted instruction returned `eco-e86ac1344baad0c0` at 0.996018 in the diagnostic. The separate SITE-113 SP07 loss review used rules because no compatible example cleared 0.12. The [evaluation](../evaluation/results/adaption_retrieval_evaluation.json) excludes diagnostic self-searches.
 
 The local feature works without a key. The importer, demo, research APIs and challenge evaluator make no vendor requests. Keep the earlier [Phase 4 workflow](ADAPTION_INTEGRATION.md) separate. Use `scripts/prepare_adaption_dataset.py --legacy-dev` only to regenerate that earlier development corpus on a restored pilot installation.
 
@@ -68,3 +68,33 @@ The demo searches the first validated instruction to prove index readback. A sel
 | `adaption_retrieval_evaluation.json` | Independent comparison, denominators, latencies and failed checks |
 
 See [retrieval and evaluation](RESEARCH_RECOMMENDATION_ENGINE.md) and the [submission audit](PHASE_5_GAP_AUDIT.md). Never claim competition credit from fixture tests or from a prepared upload alone.
+
+## Phase 6 before and after
+
+The user reported platform metrics for wildlife_eco_intelligence of 1,000 generated rows, quality 9.5, grade A and diversity 0.12. These describe the synthetic dataset. They do not measure scientific accuracy. The UI ties these values to the matching export digest.
+
+The [original screen replay](../evaluation/results/adaption_claim_audit.json) recovered 452 accepted and 548 rejected. Of 494 flagged rows, 175 contained only explicit cautions under the revised claim rule. One of these lacked an approved method, leaving 174 recovered rows. All 319 remaining flags contain some caution language somewhere. Scope is uncertain, so these remain excluded for review. Across flagged records the original rule matched confirmed absence 433 times and extinction 108 times. Occurrences can overlap. Disappearance, habitat destruction, animal conflict, unknown species and uncertainty alone do not trigger that rule. Explicit unsupported declarations still fail even alongside a disclaimer. The protected split screen is unchanged and all 45 exclusions remain in force.
+
+The active 626 rows include 552 high, 69 medium and 5 low priority. [Category counts](../evaluation/results/adaption_dataset_quality.json) include habitat disturbance 238, conflict 109, sampling bias 77, occupancy 63, environmental noise 49, sensor failure 44, known species 14, low quality 10, apparent loss 7, low effort 5, ambiguous 4, unfamiliar biology 3 and uncertainty 3. No direct potential-local-loss example survived. Synthetic priority cannot change official allocations.
+
+| Run | First relevant | Relevant in top three | Any hit | Expected method | Mean retrieval |
+|---|---:|---:|---:|---:|---:|
+| Rules | n/a | n/a | n/a | 23/32 | n/a |
+| Original 452 | 5/32 | 6/32 | 9/32 | 26/32 | 6.34 ms |
+| Revised filter 626 | 5/32 | 6/32 | 9/32 | 26/32 | 2.21 ms |
+| Ecological index 626 | 8/32 | 9/32 | 15/32 | 27/32 | 36.92 ms |
+
+See the [replays](../evaluation/results/adaption_before_v2.json) and [current report](../evaluation/results/adaption_retrieval_evaluation.json). Query-level Recall@1 and @3 use exact category plus expected method. The benchmark lacks exhaustive row relevance labels. Related categories receive no strict relevance credit. All arms met the abstention rubric on 34/34 cases with zero flagged discovery or extinction claims. Measurements on this machine include varying CPU load. The same authored cases were reused, excluded from fitting and never added to the index. Reserve new cases for independent confirmation.
+
+The [project replay](../evaluation/results/adaption_project_examples.json) lists evidence, rule actions, synthetic IDs, methods added and fallback reasons. Nine of 32 pilot audio cases retrieved additional methods. All 28 camera images and 23 audio cases fell back. Five organizer-synthetic Ghost cases retrieved compatible methods. Examples include the following.
+
+| Record | Outcome |
+|---|---|
+| Audio 17947b54 and 72a2680e | Repeat observations with capture metadata |
+| Audio dafa4606 and 529705b5 | Independent repeats for noise assessment |
+| Audio fb01aeba | No compatible example, retained rules |
+| SITE-113 SP07 | Two occupancy and one sampling-bias hits. Added comparable repeat survey, uncertainty review and effort-adjusted comparison |
+| SITE-001 SP01 | Added comparison of raw detections and adjusted occupancy |
+| SITE-041 SP04 | Added repeat survey within plan |
+
+The demo leaves predictions intact. Retrieval provides controlled methods only. Image retrieval for guidance and manual review of rejected prose remain open. Reproduce using the [laboratory commands](DISCOVERY_INTELLIGENCE.md).

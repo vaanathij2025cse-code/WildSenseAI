@@ -115,6 +115,7 @@ function SearchExamples({ categories }: { categories: string[] }) {
 
 function Evaluation({ report }: { report: NonNullable<AdaptionEvaluationResponse["research_challenge"]> }) {
   const fields: [keyof ChallengeMetrics, string, string][] = [
+    ["relevant_at_one", "Relevant method at 1", "%"],
     ["relevant_at_k", "Relevant method at " + report.k, "%"], ["retrieval_coverage", "Retrieval coverage", "%"],
     ["valid_output", "Valid structure", "%"], ["recommendation_coverage", "Category and actions", "%"],
     ["expected_method_coverage", "Expected method in guidance", "%"],
@@ -165,6 +166,13 @@ export function ResearchExplorer({ provenance: p, quality, report, refresh, busy
           {Object.entries({"Source rows":quality.total_rows, "Validated":quality.accepted_rows,"Rejected":quality.rejected_rows, "Duplicates":quality.duplicate_rows}).map(([label,n]) =>
             <div key={label}><dt className="text-xs text-slate-400">{label}</dt><dd className="text-xl font-semibold tabular-nums">{n}</dd></div>)}
         </dl>
+        {p.verified && p.sha256 === "10258b0a347fb3593c2df59cd878f78e8bf795f063531fc0383e7da80a7b0a23" &&
+          <div className="mt-4 rounded-lg bg-emerald-950/40 p-3 text-sm text-emerald-100">
+            <strong>Adaption AI · wildlife_eco_intelligence</strong>
+            <p>1,000 generated rows · Quality 9.5 · Grade A · Diversity 0.12</p>
+            <p className="text-xs text-slate-400">User-supplied platform metrics for synthetic data. Scientific accuracy is evaluated separately.</p>
+            <p>Indexed priorities · {Object.entries(quality.priority_distribution).map(([k,v]) => k+" "+v).join(" · ")}</p>
+          </div>}
       </Card>
       <div className="grid items-start gap-5 xl:grid-cols-[1.55fr_1fr]">
         <ObservationExplorer />

@@ -31,10 +31,12 @@ from backend.schemas.discovery import (
 )
 from backend.schemas.fusion import ObservationContext
 from backend.services.discovery_service import DiscoveryService
+from backend.api.routes.pilot import router as pilot_router
 
 logger = logging.getLogger("wildsense.api.discovery")
 
 router = APIRouter(prefix="/v1/discovery", tags=["BioNovel Discovery"])
+router.include_router(pilot_router)
 
 
 def get_discovery_service(request: Request) -> DiscoveryService:

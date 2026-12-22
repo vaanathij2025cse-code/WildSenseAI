@@ -5,7 +5,7 @@
   "origin": "operator_confirmed_adaption",
   "verified": true,
   "indexed_rows": 626,
-  "index_version": "tfidf-1",
+  "index_version": "tfidf-eco-2",
   "challenge_sha256": "de11953fdf79f8f360942993ba1eb23c64a37399086a35156eea5ca2928f6cee",
   "threshold": 0.12
 }

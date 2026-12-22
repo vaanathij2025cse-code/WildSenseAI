@@ -92,6 +92,8 @@ def evaluate(corpus: Corpus) -> ChallengeReport:
                 checks["relevant"] = any(hit.category == case["expected"] and
                                          METHODS[case["method"]][1] in hit.methods for hit in hits)
                 totals["retrieved"] += bool(hits)
+                totals["first"] += bool(hits and hits[0].category == case["expected"]
+                                        and METHODS[case["method"]][1] in hits[0].methods)
             totals.update(key for key, passed in checks.items() if passed)
             if not all(checks.values()):
                 failures[f"{'assisted' if assisted else 'baseline'}-{n}"] = [
@@ -101,6 +103,7 @@ def evaluate(corpus: Corpus) -> ChallengeReport:
         return EvaluationMetrics(
             status="evaluated", denominator=size, valid_output=totals["valid"]/size,
             relevant_at_k=totals["relevant"]/eligible if assisted else None,
+            relevant_at_one=totals["first"]/eligible if assisted else None,
             retrieval_coverage=totals["retrieved"]/eligible if assisted else None,
             expected_method_coverage=totals["expected_method"]/eligible,
             recommendation_coverage=totals["coverage"]/size, required_fields_complete=totals["complete"]/size,

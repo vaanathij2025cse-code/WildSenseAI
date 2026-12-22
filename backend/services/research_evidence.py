@@ -152,7 +152,18 @@ def ghost_evidence(service: GhostPopulationService, q: GhostQuery) -> Evidence:
             if q.focus == "bias":
                 flags.add("trend")
     key = f"{q.site_id} · {q.species_id} · {q.wave}"
-    return Evidence(key, f"{key} · {q.focus}", facts, tags, change=change, flags=flags,
+    terms = ["survey occupancy monitoring effort", normalize(change or ""), normalize(q.focus)]
+    if "low_monitoring_effort" in flags:
+        terms.append("reduced coverage limited visits sampling bias")
+    if "interrupted" in flags:
+        terms.append("failed surveys sensor interruption")
+    if "disturbed" in flags:
+        terms.append("habitat disturbance")
+    if "noise" in tags:
+        terms.append("environmental interference")
+    if "entropy" in flags:
+        terms.append("uncertainty confidence interval")
+    return Evidence(key, f"{key} · {q.focus}", facts, tags, query=" ".join(terms), change=change, flags=flags,
                     missing=missing, uncertainty=uncertainty, bias=bias)
 
 

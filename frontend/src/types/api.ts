@@ -978,6 +978,7 @@ export interface ChallengeMetrics {
   denominator: number;
   reason: string | null;
   relevant_at_k: number | null;
+  relevant_at_one: number | null;
   retrieval_coverage: number | null;
   valid_output: number | null;
   recommendation_coverage: number | null;

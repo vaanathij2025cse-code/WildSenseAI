@@ -1,6 +1,7 @@
 """Offline TF-IDF index. Persist only JSON data, never executable Python objects."""
 
 import hashlib
+import re
 import json
 import os
 import tempfile
@@ -15,10 +16,43 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 from backend.core.config import Settings
 from backend.engines.adaption_dataset import MAX_BYTES
-from backend.engines.research_methods import METHODS, normalize, tags_for
+from backend.engines.research_methods import ALLOWED, METHODS, normalize, tags_for
 from backend.schemas.research import Category, DatasetQuality, Example, Match, Provenance
 
 INDEX = "adaption_tfidf.json"
+RELATED = {
+    "potential_local_loss": {"apparent_loss", "occupancy", "sampling_bias", "low_effort"},
+    "apparent_loss": {"low_effort", "sampling_bias", "occupancy"},
+    "sampling_bias": {"low_effort", "occupancy"},
+    "low_effort": {"sampling_bias", "sensor_failure"},
+    "sensor_failure": {"low_effort"},
+    "occupancy": {"sampling_bias", "uncertainty"},
+    "uncertainty": {"occupancy"},
+    "verification": {"occupancy", "low_effort"},
+    "habitat_disturbance": {"sampling_bias"},
+    "environmental_noise": {"low_quality"},
+    "potentially_unfamiliar_biology": {"ambiguous"},
+}
+CONCEPTS = {
+    "survey": r"survey|monitoring|sampling",
+    "effort": r"effort|coverage|operational hours|limited visits",
+    "decline": r"declin|disappear|local loss|non detection|absence|missing detection",
+    "presence": r"occupancy|presence|detectability",
+    "sensor": r"sensor|camera trap|recorder|firmware|equipment|device",
+    "failure": r"outage|failure|failed|malfunction|offline|battery",
+    "habitat": r"habitat|disturbance|canopy|fragmentation",
+    "noise": r"noise|wind|rain|masking|interference|artifact",
+    "uncertain": r"uncertain|entropy|confidence interval|variance",
+    "unfamiliar": r"unknown|unfamiliar|novel|unidentified|reference gap",
+    "image": r"image|visual|photo|camera",
+    "audio": r"acoustic|audio|recording|vocal|sound",
+}
+
+
+def ecological(text):
+    words = re.sub(r"\b\w*\d\w*\b", " ", normalize(text))
+    keys = ["concept"+k for k, pattern in CONCEPTS.items() if re.search(pattern, words)]
+    return words + " " + " ".join(keys * 3), set(keys)
 RECEIPT = "adaption_import.json"
 CHALLENGE = Path(__file__).resolve().parents[2] / "evaluation" / "research_challenge.json"
 
@@ -48,7 +82,7 @@ class ResearchIndex:
         tfidf = TfidfVectorizer(stop_words="english", max_features=40000, sublinear_tf=True)
         # No answer text or evaluation prompts in the vectorizer.
         matrix = tfidf.fit_transform(
-            f"{doc} {' '.join(ex.tags)} {normalize(ex.category)}" for ex, doc in rows
+            ecological(doc)[0] for ex, doc in rows
         )
         return cls(examples, tfidf, matrix.tocsr())
 
@@ -85,17 +119,31 @@ class ResearchIndex:
         evidence = tags if tags is not None else tags_for(text)
         if not text:
             return []
-        vector = self.vectorizer.transform([text])
+        expanded, keys = ecological(text)
+        vector = self.vectorizer.transform([expanded])
         scores = cosine_similarity(vector, self.matrix)[0]
         hits = []
         seen = set()
-        for i in np.argsort(-scores, kind="stable"):
+        order = np.argsort(-scores, kind="stable")
+        if category:
+            order = sorted(order, key=lambda i: self.examples[i].category != category)
+        for i in order:
             score = float(scores[i])
             if score < threshold or score <= 0:
-                break
-            row = self.examples[i]
-            if category and row.category != category:
                 continue
+            row = self.examples[i]
+            related = category and row.category != category
+            if related:
+                if row.category not in RELATED.get(category, set()):
+                    continue
+                shared = [k for k in keys if k in self.vectorizer.vocabulary_
+                          and self.matrix[i, self.vectorizer.vocabulary_[k]] > 0]
+                if len(shared) < 2 or not set(shared) - {"conceptaudio", "conceptimage", "conceptsurvey"}:
+                    continue
+                if category == "potentially_unfamiliar_biology" and "conceptunfamiliar" not in shared:
+                    continue
+                if category == "environmental_noise" and "conceptnoise" not in shared:
+                    continue
             row_media = set(row.tags) & {"audio", "image"}
             media = evidence & {"audio", "image"}
             if media and row_media and not media.intersection(row_media):
@@ -103,6 +151,7 @@ class ResearchIndex:
             if tags is not None and evidence and row.tags and not evidence.intersection(row.tags):
                 continue
             methods = [m for m in row.actions if (m != "field" or allow_field)
+                       and (not related or m in ALLOWED[category].split())
                        and (m not in {"audio", "image"} or m in media or tags is None)]
             if not methods or not set(methods) - seen:
                 continue
