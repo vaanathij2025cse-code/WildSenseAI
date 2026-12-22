@@ -1176,3 +1176,227 @@ export interface GhostFeaturesPageResponse {
   offset: number;
   items: GhostFeatureRecord[];
 }
+
+export interface GhostPredictionRecord {
+  site_id: string;
+  species_id: string;
+  wave: string;
+  region: string;
+  partition: "CAL" | "BLIND";
+  occupancy_probability: number;
+  predicted_presence: number;
+  uncertainty: number;
+  ci_lower_90: number;
+  ci_upper_90: number;
+  raw_detected_flag?: number | null;
+  prediction_source: string;
+  model_name: string;
+  quality_flags: string[];
+  evidence_summary: string;
+}
+
+export interface GhostLocalLossRecord {
+  site_id: string;
+  species_id: string;
+  region: string;
+  partition: "CAL" | "BLIND";
+  guild: string;
+  conservation_weight?: number | null;
+  occ_prob_start: number;
+  occ_prob_w1?: number | null;
+  occ_prob_w2?: number | null;
+  occ_prob_end: number;
+  delta_occupancy: number;
+  decline_score: number;
+  loss_probability: number;
+  raw_det_w0?: number | null;
+  raw_det_w3?: number | null;
+  effort_change?: number | null;
+  change_category: string;
+  evidence_explanation: string;
+  recommended_verification_action: string;
+}
+
+export interface GhostUncertaintyRecord {
+  site_id: string;
+  species_id: string;
+  wave: string;
+  region: string;
+  partition: "CAL" | "BLIND";
+  occupancy_probability: number;
+  predictive_entropy: number;
+  bootstrap_std: number;
+  ci_lower_90: number;
+  ci_upper_90: number;
+  ci_width_90: number;
+  bootstrap_n_samples: number;
+  model_disagreement_std: number;
+  uncertainty_drivers: string[];
+}
+
+export interface GhostSamplingBiasResponse {
+  namespace: string;
+  generated_at: string;
+  note: string;
+  region_wave_summary: Array<{
+    region: string;
+    wave: string;
+    sites_count: number;
+    observed_richness_mean: number;
+    corrected_richness_mean: number;
+    difference_obs_minus_corr: number;
+    cal_observed_richness_mean?: number | null;
+    cal_corrected_richness_mean?: number | null;
+    cal_actual_richness_mean?: number | null;
+    mean_effort_ratio?: number | null;
+    mean_noise_index?: number | null;
+    mean_rain_index?: number | null;
+    mean_obstruction_index?: number | null;
+    firmware_f2_fraction: number;
+    low_effort_sites: number;
+    reliability_indicator: string;
+  }>;
+  regional_trend_classifications: Array<{
+    region: string;
+    wave_start: string;
+    wave_end: string;
+    observed_richness_delta: number;
+    corrected_richness_delta: number;
+    effort_ratio_delta: number;
+    firmware_f2_delta: number;
+    trend_classification: string;
+    supporting_evidence: string;
+  }>;
+}
+
+export interface GhostPrioritySite {
+  rank: number;
+  site_id: string;
+  region: string;
+  split: string;
+  audit_cost: number;
+  priority_score: number;
+  utility_per_cost: number;
+  priority_components: Record<string, number>;
+  main_species_of_concern: string[];
+  scientific_reasoning: string;
+}
+
+export interface GhostVerificationPlanResponse {
+  solver: string;
+  status: "optimal" | "infeasible";
+  message: string;
+  budget: number;
+  min_sites_per_region: number;
+  candidate_scope: string;
+  candidate_count: number;
+  total_cost?: number;
+  remaining_budget?: number;
+  total_utility?: number;
+  region_counts?: Record<string, number>;
+  selected_site_ids?: string[];
+  selected_sites: GhostPrioritySite[];
+  all_candidate_priorities?: GhostPrioritySite[];
+  validation: {
+    feasible: boolean;
+    no_duplicate_sites: boolean;
+    all_sites_exist: boolean;
+    budget_satisfied: boolean;
+    regions_satisfied: boolean;
+    total_cost: number;
+    remaining_budget: number;
+    total_utility: number;
+    selected_count: number;
+    region_counts: Record<string, number>;
+  };
+  greedy_comparison?: {
+    greedy_total_utility: number;
+    greedy_total_cost: number;
+    greedy_selected_count: number;
+    greedy_feasible: boolean;
+    exact_utility_gain_over_greedy: number;
+    greedy_site_ids: string[];
+  } | null;
+}
+
+export interface GhostModelMetrics {
+  n: number;
+  positives?: number;
+  negatives?: number;
+  single_class?: boolean;
+  brier_score?: number | null;
+  log_loss?: number | null;
+  roc_auc?: number | null;
+  pr_auc?: number | null;
+  accuracy?: number | null;
+  balanced_accuracy?: number | null;
+  precision?: number | null;
+  recall?: number | null;
+  f1_score?: number | null;
+  false_positive_rate?: number | null;
+  false_negative_rate?: number | null;
+  confusion_matrix?: { tp: number; tn: number; fp: number; fn: number };
+}
+
+export interface GhostModelComparisonResponse {
+  namespace: string;
+  generated_at: string;
+  selected_model: string;
+  cv_scheme: string;
+  selection_metric: string;
+  estimator_note: string;
+  staleness?: { is_stale: boolean; reason: string };
+  models: Record<
+    string,
+    {
+      model_name: string;
+      calibration_applied: boolean;
+      brier_raw?: number | null;
+      brier_sigmoid_calibrated?: number | null;
+      cal_oof_metrics: GhostModelMetrics;
+      reliability_curve?: Array<{
+        bin: string;
+        count: number;
+        mean_predicted: number | null;
+        empirical_rate: number | null;
+      }>;
+    }
+  >;
+}
+
+export interface GhostEvaluationResponse {
+  selected_model: string;
+  calibration_applied: boolean;
+  prediction_counts: {
+    total_predictions: number;
+    cal_oof_predictions: number;
+    blind_predictions: number;
+  };
+  naive_baseline_cal: GhostModelMetrics;
+  selected_model_cal_oof: GhostModelMetrics;
+  brier_improvement_vs_naive: number | null;
+  accuracy_improvement_vs_naive: number | null;
+  local_loss_evaluation: {
+    transition_model: string;
+    selected_threshold: number;
+    supervised_loss_cal_oof: GhostModelMetrics;
+    marginal_decline_score_cal: GhostModelMetrics;
+    phase_4a_naive_baseline_reference: {
+      precision: number;
+      recall: number;
+      actual_local_losses: number;
+      apparent_local_losses: number;
+      correctly_identified_losses: number;
+    };
+    note: string;
+  };
+  uncertainty_summary: {
+    n_bootstrap: number;
+    mean_predictive_entropy: number | null;
+    p90_predictive_entropy: number | null;
+    mean_bootstrap_ci_width_90: number | null;
+    driver_counts: Record<string, number>;
+    note: string;
+  };
+  field_verification_summary: Record<string, unknown>;
+}

@@ -1,0 +1,227 @@
+{
+  "namespace": "ghost_population",
+  "generated_at": "2026-12-22T13:58:44.789963+00:00",
+  "model_version": "ghost-occ-v1",
+  "dataset_zip_sha256": "cc5dfdde8e29bfee61c97bd6eaff807b1d61e50f390a42802ff867a7c0db2fe6",
+  "selected_model": "logistic_regression",
+  "calibration_applied": false,
+  "prediction_counts": {
+    "total_predictions": 4800,
+    "cal_oof_predictions": 2400,
+    "blind_predictions": 2400
+  },
+  "naive_baseline_cal": {
+    "n": 2400,
+    "positives": 1193,
+    "negatives": 1207,
+    "single_class": false,
+    "threshold": 0.5,
+    "brier_score": 0.254999,
+    "log_loss": 3.522956,
+    "roc_auc": 0.746036,
+    "pr_auc": 0.665114,
+    "accuracy": 0.745,
+    "balanced_accuracy": 0.746036,
+    "precision": 0.67899,
+    "recall": 0.923722,
+    "f1_score": 0.78267,
+    "false_positive_rate": 0.431649,
+    "false_negative_rate": 0.076278,
+    "confusion_matrix": {
+      "tp": 1102,
+      "tn": 686,
+      "fp": 521,
+      "fn": 91
+    },
+    "excluded_no_valid_visit": 0
+  },
+  "selected_model_cal_oof": {
+    "n": 2400,
+    "positives": 1193,
+    "negatives": 1207,
+    "single_class": false,
+    "threshold": 0.5,
+    "brier_score": 0.094854,
+    "log_loss": 0.302039,
+    "roc_auc": 0.941997,
+    "pr_auc": 0.949822,
+    "accuracy": 0.866667,
+    "balanced_accuracy": 0.866536,
+    "precision": 0.882559,
+    "recall": 0.844091,
+    "f1_score": 0.862896,
+    "false_positive_rate": 0.111019,
+    "false_negative_rate": 0.155909,
+    "confusion_matrix": {
+      "tp": 1007,
+      "tn": 1073,
+      "fp": 134,
+      "fn": 186
+    }
+  },
+  "brier_improvement_vs_naive": 0.160145,
+  "accuracy_improvement_vs_naive": 0.121667,
+  "local_loss_evaluation": {
+    "transition_model": "logistic_regression_oof_groupkfold5",
+    "selected_threshold": 0.25,
+    "supervised_loss_cal_oof": {
+      "n": 600,
+      "positives": 101,
+      "negatives": 499,
+      "single_class": false,
+      "threshold": 0.25,
+      "brier_score": 0.080072,
+      "log_loss": 0.272449,
+      "roc_auc": 0.909205,
+      "pr_auc": 0.718012,
+      "accuracy": 0.875,
+      "balanced_accuracy": 0.814292,
+      "precision": 0.608333,
+      "recall": 0.722772,
+      "f1_score": 0.660633,
+      "false_positive_rate": 0.094188,
+      "false_negative_rate": 0.277228,
+      "confusion_matrix": {
+        "tp": 73,
+        "tn": 452,
+        "fp": 47,
+        "fn": 28
+      }
+    },
+    "supervised_loss_cal_oof_thr_0_5": {
+      "n": 600,
+      "positives": 101,
+      "negatives": 499,
+      "single_class": false,
+      "threshold": 0.5,
+      "brier_score": 0.080072,
+      "log_loss": 0.272449,
+      "roc_auc": 0.909205,
+      "pr_auc": 0.718012,
+      "accuracy": 0.895,
+      "balanced_accuracy": 0.76314,
+      "precision": 0.75,
+      "recall": 0.564356,
+      "f1_score": 0.644068,
+      "false_positive_rate": 0.038076,
+      "false_negative_rate": 0.435644,
+      "confusion_matrix": {
+        "tp": 57,
+        "tn": 480,
+        "fp": 19,
+        "fn": 44
+      }
+    },
+    "marginal_decline_score_cal": {
+      "n": 600,
+      "positives": 101,
+      "negatives": 499,
+      "single_class": false,
+      "threshold": 0.5,
+      "brier_score": 0.086605,
+      "log_loss": 0.280421,
+      "roc_auc": 0.909363,
+      "pr_auc": 0.724807,
+      "accuracy": 0.876667,
+      "balanced_accuracy": 0.795551,
+      "precision": 0.623853,
+      "recall": 0.673267,
+      "f1_score": 0.647619,
+      "false_positive_rate": 0.082164,
+      "false_negative_rate": 0.326733,
+      "confusion_matrix": {
+        "tp": 68,
+        "tn": 458,
+        "fp": 41,
+        "fn": 33
+      }
+    },
+    "phase_4a_naive_baseline_reference": {
+      "precision": 0.391667,
+      "recall": 0.465347,
+      "actual_local_losses": 101,
+      "apparent_local_losses": 120,
+      "correctly_identified_losses": 47
+    },
+    "consecutive_transitions_all_sites": {
+      "W0_to_W1": {
+        "potential_local_loss": 116,
+        "potential_colonization": 115,
+        "persistent_presence": 450
+      },
+      "W1_to_W2": {
+        "potential_local_loss": 158,
+        "potential_colonization": 104,
+        "persistent_presence": 399
+      },
+      "W2_to_W3": {
+        "potential_local_loss": 130,
+        "potential_colonization": 101,
+        "persistent_presence": 357
+      }
+    },
+    "note": "decline_score = p(W0)*(1-p(W3)) is labeled as a marginal decline score (not an exact joint probability without assuming temporal independence). loss_probability is estimated by a separate site-grouped supervised transition classifier. Species are never classified as extinct."
+  },
+  "uncertainty_summary": {
+    "n_bootstrap": 30,
+    "mean_predictive_entropy": 0.393461,
+    "p90_predictive_entropy": 0.929693,
+    "mean_bootstrap_ci_width_90": 0.120173,
+    "driver_counts": {
+      "low_monitoring_effort": 2780,
+      "conflicting_detector_evidence": 1845,
+      "high_model_disagreement": 302,
+      "high_environmental_interference": 20
+    },
+    "note": "Bootstrap 90% percentile intervals reflect site-level resampling variability across CAL sites and are not guaranteed finite-sample frequentist coverage intervals."
+  },
+  "field_verification_summary": {
+    "solver": "scipy.optimize.milp",
+    "status": "optimal",
+    "budget": 30.0,
+    "total_cost": 30.0,
+    "remaining_budget": 0.0,
+    "total_utility": 9.518975,
+    "selected_count": 20,
+    "region_counts": {
+      "CENTRAL": 6,
+      "NORTH": 9,
+      "SOUTH": 5
+    },
+    "constraints_satisfied": true,
+    "greedy_comparison": {
+      "greedy_total_utility": 9.501161,
+      "greedy_total_cost": 30.0,
+      "greedy_selected_count": 21,
+      "greedy_feasible": true,
+      "exact_utility_gain_over_greedy": 0.017814,
+      "greedy_site_ids": [
+        "SITE-113",
+        "SITE-114",
+        "SITE-047",
+        "SITE-015",
+        "SITE-004",
+        "SITE-039",
+        "SITE-062",
+        "SITE-026",
+        "SITE-031",
+        "SITE-041",
+        "SITE-009",
+        "SITE-001",
+        "SITE-040",
+        "SITE-044",
+        "SITE-077",
+        "SITE-074",
+        "SITE-028",
+        "SITE-096",
+        "SITE-099",
+        "SITE-088",
+        "SITE-083"
+      ]
+    }
+  },
+  "stale_check": {
+    "feature_schema_hash": "c23950579949414f",
+    "dataset_zip_sha256": "cc5dfdde8e29bfee61c97bd6eaff807b1d61e50f390a42802ff867a7c0db2fe6"
+  }
+}

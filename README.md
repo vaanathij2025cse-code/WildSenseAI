@@ -134,3 +134,22 @@ Review the acquisition guide before downloading or replacing a catalogue. Histor
 After restoring assets and building the frontend, run `.\start_wildsense.bat --no-browser`. Omit the flag to open the dashboard automatically. The launcher checks a subset of assets and port 8000 before starting Uvicorn, then polls health. See `logs/` for output. Use `.\stop_wildsense.bat` after checking that the PID in `data/wildsense_pids.json` still belongs to this server.
 
 Review [the backup script](scripts/backup_project.ps1) before use. Its snapshots can contain sensitive observation data, local assets and compiled frontend settings. Keep them private and store datasets separately.
+
+
+## Bonus Mission: The Ghost Population (Phases 4A–4D)
+
+Independent offline ecological intelligence namespace (`ghost_population`) for sampling-bias correction, local species loss detection, uncertainty quantification, and exact MILP field-verification optimization.
+
+**Windows PowerShell Reproduction:**
+```powershell
+Set-Location E:\WildlifeAI\WildSenseAI
+.\.venv\Scripts\python.exe scripts\prepare_ghost_dataset.py
+.\.venv\Scripts\python.exe scripts\train_ghost_models.py
+```
+
+Documentation:
+- [docs/GHOST_POPULATION.md](docs/GHOST_POPULATION.md)
+- [docs/GHOST_CLEANING_REPORT.md](docs/GHOST_CLEANING_REPORT.md)
+- [docs/GHOST_METHODOLOGY.md](docs/GHOST_METHODOLOGY.md)
+- [docs/GHOST_MODEL_EVALUATION.md](docs/GHOST_MODEL_EVALUATION.md)
+- [docs/GHOST_FIELD_OPTIMIZATION.md](docs/GHOST_FIELD_OPTIMIZATION.md)

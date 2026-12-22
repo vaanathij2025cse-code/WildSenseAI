@@ -23,10 +23,17 @@ import type {
   FusionResponse,
   GhostBaselineResponse,
   GhostDataQualityResponse,
+  GhostEvaluationResponse,
   GhostFeaturesPageResponse,
+  GhostLocalLossRecord,
+  GhostModelComparisonResponse,
   GhostOverviewResponse,
+  GhostPredictionRecord,
+  GhostSamplingBiasResponse,
   GhostSpeciesListResponse,
   GhostStatusResponse,
+  GhostUncertaintyRecord,
+  GhostVerificationPlanResponse,
   HealthResponse,
   ImageAnalysisResponse,
   ObservationContext,
@@ -647,6 +654,79 @@ export const apiClient = {
     return request<GhostFeaturesPageResponse>(`/api/v1/ghost/features${qstr ? `?${qstr}` : ""}`, {
       signal,
     });
+  },
+  fetchGhostModelComparison: (signal?: AbortSignal) =>
+    request<GhostModelComparisonResponse>("/api/v1/ghost/model-comparison", { signal }),
+  fetchGhostEvaluation: (signal?: AbortSignal) =>
+    request<GhostEvaluationResponse>("/api/v1/ghost/evaluation", { signal }),
+  fetchGhostTrends: (signal?: AbortSignal) =>
+    request<GhostSamplingBiasResponse>("/api/v1/ghost/trends", { signal }),
+  fetchGhostVerificationPlan: (budget?: number, scope?: string, signal?: AbortSignal) => {
+    const qs = new URLSearchParams();
+    if (budget != null) qs.set("budget", String(budget));
+    if (scope) qs.set("scope", scope);
+    const qstr = qs.toString();
+    return request<GhostVerificationPlanResponse>(
+      `/api/v1/ghost/verification-plan${qstr ? `?${qstr}` : ""}`,
+      { signal }
+    );
+  },
+  fetchGhostPredictions: (
+    params: {
+      site_id?: string;
+      species_id?: string;
+      wave?: string;
+      region?: string;
+      partition?: string;
+      limit?: number;
+      offset?: number;
+    } = {},
+    signal?: AbortSignal
+  ) => {
+    const qs = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => {
+      if (v != null && v !== "") qs.set(k, String(v));
+    });
+    const qstr = qs.toString();
+    return request<{ total: number; items: GhostPredictionRecord[] }>(
+      `/api/v1/ghost/predictions${qstr ? `?${qstr}` : ""}`,
+      { signal }
+    );
+  },
+  fetchGhostLocalLoss: (
+    params: {
+      region?: string;
+      species_id?: string;
+      partition?: string;
+      change_category?: string;
+      limit?: number;
+    } = {},
+    signal?: AbortSignal
+  ) => {
+    const qs = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => {
+      if (v != null && v !== "") qs.set(k, String(v));
+    });
+    const qstr = qs.toString();
+    return request<{
+      total: number;
+      category_counts: Record<string, number>;
+      items: GhostLocalLossRecord[];
+    }>(`/api/v1/ghost/local-loss${qstr ? `?${qstr}` : ""}`, { signal });
+  },
+  fetchGhostUncertainty: (
+    params: { region?: string; wave?: string; partition?: string; limit?: number } = {},
+    signal?: AbortSignal
+  ) => {
+    const qs = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => {
+      if (v != null && v !== "") qs.set(k, String(v));
+    });
+    const qstr = qs.toString();
+    return request<{ total: number; items: GhostUncertaintyRecord[] }>(
+      `/api/v1/ghost/uncertainty${qstr ? `?${qstr}` : ""}`,
+      { signal }
+    );
   },
 };
 

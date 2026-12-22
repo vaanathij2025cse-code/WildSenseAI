@@ -235,6 +235,15 @@ class Settings(BaseModel):
     ghost_max_uncompressed_bytes: int = Field(default=104857600, ge=1024, le=1073741824)
     ghost_max_files: int = Field(default=20, ge=1, le=100)
     ghost_max_csv_rows: int = Field(default=250000, ge=1, le=2000000)
+    ghost_models_dir: Path = Field(
+        default_factory=lambda: _resolve_path("models/ghost_population")
+    )
+    ghost_optimization_config_path: Path = Field(
+        default_factory=lambda: _resolve_path("configs/ghost_optimization.json")
+    )
+    ghost_eval_dir: Path = Field(
+        default_factory=lambda: _resolve_path("evaluation/results")
+    )
 
     @field_validator("audio_analysis_mode")
     @classmethod
@@ -462,6 +471,15 @@ class Settings(BaseModel):
             ),
             "ghost_max_files": int(os.getenv("GHOST_MAX_FILES", "20")),
             "ghost_max_csv_rows": int(os.getenv("GHOST_MAX_CSV_ROWS", "250000")),
+            "ghost_models_dir": _resolve_path(
+                os.getenv("GHOST_MODELS_DIR", "models/ghost_population")
+            ),
+            "ghost_optimization_config_path": _resolve_path(
+                os.getenv("GHOST_OPTIMIZATION_CONFIG_PATH", "configs/ghost_optimization.json")
+            ),
+            "ghost_eval_dir": _resolve_path(
+                os.getenv("GHOST_EVAL_DIR", "evaluation/results")
+            ),
         }
         return cls(**kwargs)
 

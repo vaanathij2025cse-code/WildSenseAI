@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 import json
 from pathlib import Path
 from typing import Any
@@ -15,6 +16,12 @@ from backend.engines.ghost_engine import (
     ARTIFACT_SURVEYS,
     run_ghost_pipeline,
     sha256_file,
+)
+from backend.engines.ghost_intelligence_engine import check_artifact_staleness
+from backend.engines.ghost_optimizer import (
+    compute_site_priorities,
+    load_optimization_config,
+    optimize_field_verification,
 )
 
 
@@ -258,8 +265,329 @@ class GhostPopulationService:
         return {"total": total, "limit": limit, "offset": offset, "items": filtered[offset : offset + limit]}
 
     def get_permitted_report_path(self, report_name: str) -> Path | None:
+        eval_dir = self.settings.ghost_eval_dir
         mapping = {
             "data-quality": self.data_quality_path,
             "baseline": self.baseline_path,
+            "model-comparison": eval_dir / "ghost_model_comparison.json",
+            "evaluation": eval_dir / "ghost_evaluation.json",
+            "sampling-bias": eval_dir / "ghost_sampling_bias.json",
+            "verification-plan": eval_dir / "ghost_verification_plan.json",
         }
         return mapping.get(report_name.strip().lower())
+
+    @property
+    def eval_dir(self) -> Path:
+        return self.settings.ghost_eval_dir
+
+    def _load_csv_rows(self, path: Path) -> list[dict[str, Any]]:
+        if not path.is_file():
+            raise GhostDataNotReadyError(f"Ghost Population artifact not found: {path.name}")
+        mtime = path.stat().st_mtime
+        key = f"csv::{path.resolve()}"
+        cached = self._cache.get(key)
+        if cached and cached[0] == mtime:
+            return cached[1]
+        rows: list[dict[str, Any]] = []
+        with path.open("r", encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh):
+                parsed: dict[str, Any] = {}
+                for k, v in r.items():
+                    if v is None or v == "":
+                        parsed[k] = None
+                    elif v.startswith("{") or v.startswith("["):
+                        try:
+                            parsed[k] = json.loads(v)
+                        except json.JSONDecodeError:
+                            parsed[k] = v
+                    else:
+                        try:
+                            fv = float(v)
+                            parsed[k] = int(fv) if (fv.is_integer() and "." not in v and "e" not in v.lower()) else fv
+                        except ValueError:
+                            parsed[k] = v
+                rows.append(parsed)
+        self._cache[key] = (mtime, rows)
+        return rows
+
+    def _filter_sort_page(
+        self,
+        rows: list[dict[str, Any]],
+        *,
+        region: str | None = None,
+        species_id: str | None = None,
+        site_id: str | None = None,
+        wave: str | None = None,
+        partition: str | None = None,
+        change_category: str | None = None,
+        sort_by: str | None = None,
+        sort_dir: str = "desc",
+        limit: int = 50,
+        offset: int = 0,
+    ) -> dict[str, Any]:
+        filtered = rows
+        if region:
+            u = region.strip().upper()
+            filtered = [r for r in filtered if str(r.get("region", "")).upper() == u]
+        if species_id:
+            u = species_id.strip().upper()
+            filtered = [r for r in filtered if str(r.get("species_id", "")).upper() == u]
+        if site_id:
+            u = site_id.strip().upper()
+            filtered = [r for r in filtered if str(r.get("site_id", "")).upper() == u]
+        if wave:
+            u = wave.strip().upper()
+            filtered = [r for r in filtered if str(r.get("wave", "")).upper() == u]
+        if partition:
+            u = partition.strip().upper()
+            filtered = [
+                r
+                for r in filtered
+                if str(r.get("partition", r.get("split", ""))).upper() == u
+            ]
+        if change_category:
+            u = change_category.strip().lower()
+            filtered = [r for r in filtered if str(r.get("change_category", "")).lower() == u]
+
+        if sort_by and filtered and sort_by in filtered[0]:
+            rev = sort_dir.strip().lower() == "desc"
+            filtered = sorted(
+                filtered,
+                key=lambda x: (x.get(sort_by) is None, x.get(sort_by) if x.get(sort_by) is not None else 0),
+                reverse=rev,
+            )
+
+        total = len(filtered)
+        return {
+            "total": total,
+            "limit": limit,
+            "offset": offset,
+            "items": filtered[offset : offset + limit],
+        }
+
+    def get_model_comparison(self) -> dict[str, Any]:
+        data = dict(self._load_json(self.eval_dir / "ghost_model_comparison.json"))
+        data["staleness"] = check_artifact_staleness(self.processed_dir, self.settings.ghost_models_dir)
+        return data
+
+    def get_evaluation(self) -> dict[str, Any]:
+        data = dict(self._load_json(self.eval_dir / "ghost_evaluation.json"))
+        data["staleness"] = check_artifact_staleness(self.processed_dir, self.settings.ghost_models_dir)
+        return data
+
+    def get_trends(self) -> dict[str, Any]:
+        return self._load_json(self.eval_dir / "ghost_sampling_bias.json")
+
+    def list_predictions(
+        self,
+        *,
+        region: str | None = None,
+        species_id: str | None = None,
+        site_id: str | None = None,
+        wave: str | None = None,
+        partition: str | None = None,
+        sort_by: str | None = None,
+        sort_dir: str = "desc",
+        limit: int = 50,
+        offset: int = 0,
+    ) -> dict[str, Any]:
+        rows = self._load_csv_rows(self.eval_dir / "ghost_occupancy_predictions.csv")
+        return self._filter_sort_page(
+            rows,
+            region=region,
+            species_id=species_id,
+            site_id=site_id,
+            wave=wave,
+            partition=partition,
+            sort_by=sort_by,
+            sort_dir=sort_dir,
+            limit=limit,
+            offset=offset,
+        )
+
+    def get_occupancy_summary(
+        self,
+        *,
+        site_id: str | None = None,
+        species_id: str | None = None,
+        region: str | None = None,
+        partition: str | None = None,
+    ) -> dict[str, Any]:
+        rows = self._load_csv_rows(self.eval_dir / "ghost_occupancy_predictions.csv")
+        filtered = self._filter_sort_page(
+            rows,
+            site_id=site_id,
+            species_id=species_id,
+            region=region,
+            partition=partition,
+            limit=10000,
+            offset=0,
+        )["items"]
+        probs = [float(r["occupancy_probability"]) for r in filtered if r.get("occupancy_probability") is not None]
+        raw_det = [int(r["raw_detected_flag"]) for r in filtered if r.get("raw_detected_flag") is not None]
+        by_wave: dict[str, list[dict[str, Any]]] = {}
+        for r in filtered:
+            by_wave.setdefault(str(r["wave"]), []).append(r)
+        wave_summary = {}
+        for w in sorted(by_wave.keys()):
+            wl = by_wave[w]
+            wp = [float(x["occupancy_probability"]) for x in wl if x.get("occupancy_probability") is not None]
+            wd = [int(x["raw_detected_flag"]) for x in wl if x.get("raw_detected_flag") is not None]
+            wave_summary[w] = {
+                "count": len(wl),
+                "mean_occupancy_probability": round(sum(wp) / len(wp), 4) if wp else None,
+                "predicted_present_count": sum(1 for x in wl if x.get("predicted_presence") == 1),
+                "raw_detected_count": sum(wd),
+            }
+        return {
+            "count": len(filtered),
+            "mean_occupancy_probability": round(sum(probs) / len(probs), 4) if probs else None,
+            "predicted_present_count": sum(1 for r in filtered if r.get("predicted_presence") == 1),
+            "raw_detected_count": sum(raw_det),
+            "by_wave": wave_summary,
+        }
+
+    def list_local_loss(
+        self,
+        *,
+        region: str | None = None,
+        species_id: str | None = None,
+        site_id: str | None = None,
+        partition: str | None = None,
+        change_category: str | None = None,
+        sort_by: str | None = "loss_probability",
+        sort_dir: str = "desc",
+        limit: int = 50,
+        offset: int = 0,
+    ) -> dict[str, Any]:
+        rows = self._load_csv_rows(self.eval_dir / "ghost_local_loss.csv")
+        page = self._filter_sort_page(
+            rows,
+            region=region,
+            species_id=species_id,
+            site_id=site_id,
+            partition=partition,
+            change_category=change_category,
+            sort_by=sort_by,
+            sort_dir=sort_dir,
+            limit=limit,
+            offset=offset,
+        )
+        cat_counts: dict[str, int] = {}
+        for r in rows:
+            c = str(r.get("change_category", "unknown"))
+            cat_counts[c] = cat_counts.get(c, 0) + 1
+        page["category_counts"] = cat_counts
+        return page
+
+    def list_uncertainty(
+        self,
+        *,
+        region: str | None = None,
+        species_id: str | None = None,
+        site_id: str | None = None,
+        wave: str | None = None,
+        partition: str | None = None,
+        sort_by: str | None = "predictive_entropy",
+        sort_dir: str = "desc",
+        limit: int = 50,
+        offset: int = 0,
+    ) -> dict[str, Any]:
+        rows = self._load_csv_rows(self.eval_dir / "ghost_uncertainty.csv")
+        return self._filter_sort_page(
+            rows,
+            region=region,
+            species_id=species_id,
+            site_id=site_id,
+            wave=wave,
+            partition=partition,
+            sort_by=sort_by,
+            sort_dir=sort_dir,
+            limit=limit,
+            offset=offset,
+        )
+
+    def get_priority_list(
+        self,
+        *,
+        region: str | None = None,
+        limit: int = 60,
+        offset: int = 0,
+    ) -> dict[str, Any]:
+        plan = self._load_json(self.eval_dir / "ghost_verification_plan.json")
+        cands = plan.get("all_candidate_priorities", [])
+        if region:
+            u = region.strip().upper()
+            cands = [c for c in cands if c.get("region") == u]
+        return {
+            "total": len(cands),
+            "limit": limit,
+            "offset": offset,
+            "candidate_scope": plan.get("candidate_scope", "BLIND"),
+            "config": plan.get("config", {}),
+            "items": cands[offset : offset + limit],
+        }
+
+    def get_verification_plan(
+        self,
+        *,
+        budget: float | None = None,
+        scope: str | None = None,
+    ) -> dict[str, Any]:
+        base_plan = self._load_json(self.eval_dir / "ghost_verification_plan.json")
+        cfg = base_plan.get("config") or load_optimization_config(self.settings.ghost_optimization_config_path)
+        official_budget = float(cfg.get("official_budget", 30))
+        default_scope = str(cfg.get("default_candidate_scope", "BLIND")).upper()
+
+        req_budget = official_budget if budget is None else float(budget)
+        req_scope = default_scope if not scope else scope.strip().upper()
+
+        if abs(req_budget - official_budget) < 1e-9 and req_scope == default_scope:
+            return base_plan
+
+        # Re-run exact MILP only (no model retraining!) for dashboard budget/scope experiments
+        sites = self._load_json(self.processed_dir / ARTIFACT_SITES)
+        species = self._load_json(self.processed_dir / ARTIFACT_SPECIES)
+        species_map = {sp["species_id"]: sp for sp in species}
+        features = self._load_json(self.processed_dir / ARTIFACT_FEATURES)
+        predictions = self._load_csv_rows(self.eval_dir / "ghost_occupancy_predictions.csv")
+        local_losses = self._load_csv_rows(self.eval_dir / "ghost_local_loss.csv")
+        uncertainty_rows = self._load_csv_rows(self.eval_dir / "ghost_uncertainty.csv")
+        priorities = compute_site_priorities(
+            sites,
+            predictions,
+            local_losses,
+            uncertainty_rows,
+            features,
+            species_map,
+            cfg,
+            candidate_scope=req_scope,
+        )
+        plan = optimize_field_verification(
+            priorities,
+            budget=req_budget,
+            min_per_region=int(cfg.get("min_sites_per_region", 2)),
+            regions=cfg.get("regions", ["CENTRAL", "NORTH", "SOUTH"]),
+            candidate_scope=req_scope,
+        )
+        plan["config"] = cfg
+        plan["all_candidate_priorities"] = priorities
+        return plan
+
+    def get_export_path(self, artifact: str, fmt: str = "json") -> tuple[Path, str] | None:
+        key = artifact.strip().lower()
+        f = fmt.strip().lower()
+        mapping: dict[tuple[str, str], tuple[Path, str]] = {
+            ("data-quality", "json"): (self.data_quality_path, "application/json"),
+            ("baseline", "json"): (self.baseline_path, "application/json"),
+            ("model-comparison", "json"): (self.eval_dir / "ghost_model_comparison.json", "application/json"),
+            ("evaluation", "json"): (self.eval_dir / "ghost_evaluation.json", "application/json"),
+            ("sampling-bias", "json"): (self.eval_dir / "ghost_sampling_bias.json", "application/json"),
+            ("verification-plan", "json"): (self.eval_dir / "ghost_verification_plan.json", "application/json"),
+            ("verification-plan", "csv"): (self.eval_dir / "ghost_verification_plan.csv", "text/csv"),
+            ("predictions", "csv"): (self.eval_dir / "ghost_occupancy_predictions.csv", "text/csv"),
+            ("blind-predictions", "csv"): (self.eval_dir / "ghost_blind_predictions.csv", "text/csv"),
+            ("local-loss", "csv"): (self.eval_dir / "ghost_local_loss.csv", "text/csv"),
+            ("uncertainty", "csv"): (self.eval_dir / "ghost_uncertainty.csv", "text/csv"),
+        }
+        return mapping.get((key, f))
