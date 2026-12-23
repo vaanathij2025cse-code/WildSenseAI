@@ -115,6 +115,12 @@ def prepare(
                     else f"{count} Adaption AI exports verified locally"
                 )
     corpus = Corpus(provenance, quality, index if provenance.verified else None)
+    if not rows and any(path.is_file() for path in (
+        output / REPORT, output / "adaption_dataset_quality.json",
+        output / "adaption_integration_status.json", directory / RECEIPT,
+    )):
+        # Keep saved evidence and its receipt intact on a source-only installation.
+        return corpus
     report = evaluate(corpus)
     save_json(output / "adaption_dataset_quality.json", quality.model_dump())
     save_json(output / "adaption_integration_status.json", provenance.model_dump())

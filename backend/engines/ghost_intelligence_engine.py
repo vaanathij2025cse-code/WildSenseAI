@@ -38,6 +38,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from backend.engines.ghost_engine import (
+    sha256_file,
     ARTIFACT_DETECTOR,
     ARTIFACT_FEATURES,
     ARTIFACT_HABITAT,
@@ -1169,6 +1170,16 @@ def _run_sampling_bias_analysis(
     }
 
 
+def validate_partition(records, labels, sites):
+    keys = {(r["site_id"], r["species_id"], r["wave"]) for r in labels}
+    cal = {r["key"] for r in records if r["split"] == "CAL"}
+    if (keys != cal or len(keys) != len(labels)
+            or len({r["key"] for r in records}) != len(records)
+            or any(r["split"] not in {"CAL", "BLIND"} or
+                   sites[r["site_id"]]["split"] != r["split"] for r in records)):
+        raise ValueError("Expected unique CAL-only labels and disjoint BLIND complement")
+
+
 def run_ghost_intelligence_pipeline(
     *,
     processed_dir: Path,
@@ -1195,6 +1206,7 @@ def run_ghost_intelligence_pipeline(
     # Build expanded feature records (4,800 rows) + valid visits for cross-fitted likelihood ratios
     all_records = build_modeling_records(features, surveys, detector_outputs)
     all_records_map = {r["key"]: r for r in all_records}
+    validate_partition(all_records, ref_cal, sites_map)
     visits, pair_to_visit_idx = _build_visit_table(
         surveys, detector_outputs, species_map, hab_map, sites_map, ref_cal_map
     )
@@ -1617,7 +1629,7 @@ def run_ghost_intelligence_pipeline(
     }
 
 
-def check_artifact_staleness(processed_dir: Path, models_dir: Path) -> dict[str, Any]:
+def check_artifact_staleness(processed_dir: Path, models_dir: Path, archive: Path | None = None) -> dict[str, Any]:
     """Check whether saved Ghost Population model artifacts match current dataset & feature schema."""
     meta_path = models_dir / "model_metadata.json"
     manifest_path = processed_dir / ARTIFACT_MANIFEST
@@ -1627,8 +1639,12 @@ def check_artifact_staleness(processed_dir: Path, models_dir: Path) -> dict[str,
         return {"is_stale": True, "reason": "processed_manifest_missing"}
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if archive is None:
+        archive = processed_dir.parent / "raw/PS2_THE_GHOST_POPULATION_Datasets_Final.zip"
+    if not archive.is_file() or sha256_file(archive) != manifest.get("zip_sha256"):
+        return {"is_stale": True, "reason": "archive_missing_or_changed"}
     if meta.get("dataset_zip_sha256") != manifest.get("zip_sha256"):
         return {"is_stale": True, "reason": "dataset_checksum_changed"}
     if meta.get("feature_schema_hash") != FEATURE_SCHEMA_HASH:
         return {"is_stale": True, "reason": "feature_schema_changed"}
-    return {"is_stale": False, "reason": "up_to_date", "model_version": meta.get("model_version")}
+    return {"is_stale": False, "reason": "up_to_date", "trained_at": meta.get("trained_at"), "model_version": meta.get("model_version")}

@@ -136,3 +136,14 @@ def test_discovery_evaluate_requires_prepared_splits(tmp_path: Path) -> None:
     with TestClient(app) as client:
         resp = client.post("/api/v1/discovery/evaluate", json={"split": "test", "save_report": False})
         assert resp.status_code == 400
+
+
+def test_image_without_executable_pipeline_returns_503(tmp_path):
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.new("RGB", (64, 64)).save(buf, format="PNG")
+    cfg = _make_settings(tmp_path, speciesnet_enabled=False, yolo_model_path=tmp_path / "missing.pt")
+    with TestClient(create_app(cfg)) as client:
+        response = client.post("/api/v1/discovery/analyze",
+                               files={"image": ("test.png", buf.getvalue(), "image/png")})
+        assert response.status_code == 503

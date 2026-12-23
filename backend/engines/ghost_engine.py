@@ -40,6 +40,15 @@ EXPECTED_UNIQUE_COUNTS: dict[str, int] = {
     "reference_occupancy.csv": 2400,
 }
 
+REQUIRED_COLUMNS = {
+    "detector_outputs.csv": "survey_id species_id reported_detection model_score event_count".split(),
+    "habitat_by_wave.csv": "site_id wave canopy_fraction fragmentation disturbance_index water_availability".split(),
+    "reference_occupancy.csv": "site_id species_id wave occupied".split(),
+    "sites.csv": "site_id region elevation_m initial_canopy initial_isolation audit_cost".split(),
+    "species.csv": "species_id guild audio_suitability camera_suitability conservation_weight".split(),
+    "surveys.csv": "survey_id site_id wave replicate modality scheduled_minutes active_minutes noise_index obstruction_index rain_index firmware time_of_day".split(),
+}
+
 MISSING_TOKENS = {"", "na", "n/a", "null", "none", "nan", "-"}
 TRUE_TOKENS = {"1", "1.0", "true", "t", "yes", "y"}
 FALSE_TOKENS = {"0", "0.0", "false", "f", "no", "n"}
@@ -165,7 +174,9 @@ def _parse_non_negative_int(raw: str | None, field: str) -> tuple[int | None, li
         return None, [f"{field}_non_numeric"]
     if val < 0:
         return None, [f"{field}_negative"]
-    return int(round(val)), []
+    if not val.is_integer():
+        return None, [f"{field}_fractional"]
+    return int(val), []
 
 
 def safe_read_zip_csvs(
@@ -238,19 +249,31 @@ def safe_read_zip_csvs(
             raise GhostIngestionError(f"ZIP archive missing required CSV files: {missing}")
 
         for name in EXPECTED_CSV_FILES:
-            raw_bytes = zf.read(found_names[name])
-            file_checksums[name] = sha256_bytes(raw_bytes)
-            text = raw_bytes.decode("utf-8-sig")
-            reader = csv.DictReader(io.StringIO(text))
-            if not reader.fieldnames:
-                raise GhostIngestionError(f"CSV file has no header row: {name}")
-            rows: list[dict[str, str]] = []
-            for row in reader:
-                if len(rows) >= max_csv_rows:
-                    raise GhostIngestionError(
-                        f"CSV {name} exceeds row limit ({max_csv_rows})."
-                    )
-                rows.append({(k or "").strip(): (v if v is not None else "") for k, v in row.items()})
+            try:
+                raw_bytes = zf.read(found_names[name])
+                file_checksums[name] = sha256_bytes(raw_bytes)
+                reader = csv.DictReader(io.StringIO(raw_bytes.decode("utf-8-sig")), strict=True)
+                columns = [c.strip() for c in (reader.fieldnames or [])]
+                if not all(columns) or len(set(columns)) != len(columns):
+                    raise GhostIngestionError(f"Blank or duplicate CSV header in {name}")
+                missing_columns = sorted(set(REQUIRED_COLUMNS[name]) - set(columns))
+                if missing_columns:
+                    raise GhostIngestionError(f"Missing columns in {name}: {missing_columns}")
+                reader.fieldnames = columns
+                identifiers = [c for c in REQUIRED_COLUMNS[name] if c.endswith("_id") or c == "wave"]
+                rows: list[dict[str, str]] = []
+                for row in reader:
+                    if len(rows) >= max_csv_rows:
+                        raise GhostIngestionError(f"CSV {name} exceeds row limit ({max_csv_rows}).")
+                    if None in row or None in row.values():
+                        raise GhostIngestionError(f"Invalid field count in {name} line {reader.line_num}")
+                    if any(_is_missing_token(row[c]) for c in identifiers):
+                        raise GhostIngestionError(f"Empty key in {name} line {reader.line_num}")
+                    rows.append(row)
+                if not rows:
+                    raise GhostIngestionError(f"No data rows in {name}")
+            except (UnicodeDecodeError, csv.Error, zipfile.BadZipFile, RuntimeError) as exc:
+                raise GhostIngestionError(f"Cannot read {name} as a UTF-8 CSV") from exc
             raw_tables[name] = rows
 
     return zip_digest, file_checksums, raw_tables
@@ -665,6 +688,8 @@ def clean_ghost_dataset(
         if "event_count_negative" in eflags:
             bump("detector_outputs.csv", "event_count_negative", "Negative event_count set to null and flagged.")
 
+        if "event_count_fractional" in eflags:
+            bump("detector_outputs.csv", "event_count_fractional", "Fractional event count retained as null.")
         det_parsed.append(
             {
                 "survey_id": srvid,

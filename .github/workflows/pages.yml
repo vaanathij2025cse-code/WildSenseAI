@@ -1,0 +1,45 @@
+name: Publish saved results
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: public-demo
+      - name: Verify and stage only the reviewed saved-results page
+        run: |
+          test -f public-demo/index.html && test ! -L public-demo/index.html
+          mkdir "$RUNNER_TEMP/site"
+          install -m 0644 public-demo/index.html "$RUNNER_TEMP/site/index.html"
+          cd "$RUNNER_TEMP/site"
+          echo "829499614b05a86edabb548117a6480e28d54944ecbd69f6cb6391da8b105ebb  index.html" | sha256sum --check
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy saved results to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

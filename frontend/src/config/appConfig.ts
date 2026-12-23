@@ -63,7 +63,7 @@ export const appConfig: AppConfig = {
   versionLabel: "Offline Field Stack v1.0",
   defaultAnalysisMode: "wildlife_discovery",
   defaultMonitoringProfile: "biodiversity_monitoring",
-  defaultSensorZone: "wetland-north",
+  defaultSensorZone: "",
   defaultConfidenceThreshold: 0.25,
   defaultRequestTimeoutMs: 180000, // Generous CPU inference timeout (3 min for SpeciesNet/video)
   terms: {

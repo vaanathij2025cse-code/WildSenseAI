@@ -1,3 +1,4 @@
+import {usePilot} from "./usePilot";
 import { useEffect, useRef, useState } from "react";
 import { API_BASE_URL } from "../services/apiClient";
 import { Card } from "./ui";
@@ -52,21 +53,24 @@ export function DiscoveryLab({kind}:{kind:"audio"|"image"}) {
   const [catalog,setCatalog]=useState<Catalog>(), [data,setData]=useState<Sample>();
   const [id,select]=useState(""), [filter,change]=useState("all"), [error,fail]=useState("");
   const [summary,setSummary]=useState<Summary[]>([]);
+  const ready=usePilot();
   const sound=kind==="audio";
   useEffect(()=>{
     const c=new AbortController();
+    if(!ready)return;
     get<Catalog>("clusters?kind="+kind,c.signal).then(v=>{
       setCatalog(v);select(v.points.find(p=>p.split==="test")?.id || v.points[0].id);
     }).catch(e=>!c.signal.aborted && fail(e.message));
     if(sound) get<{summary:Summary[]}>("robustness",c.signal).then(v=>setSummary(v.summary)).catch(e=>!c.signal.aborted && fail(e.message));
     return ()=>c.abort();
-  },[kind,sound]);
+  },[kind,sound,ready]);
   useEffect(()=>{
     if(!id)return;
     const c=new AbortController();setData(undefined);fail("");
     get<Sample>((sound?"acoustic":"visual")+"-similarity",c.signal,id).then(setData).catch(e=>!c.signal.aborted && fail(e.message));
     return ()=>c.abort();
   },[id,sound]);
+  if(!ready)return <Card>Restore datasets/pilot and run scripts/prepare_discovery_intelligence.py for live similarity.</Card>;
   const p=catalog?.points.find(v=>v.id===id);
   const group=catalog?.groups.find(g=>g.ids.includes(id));
   const points=catalog?.points.filter(v=>filter==="all" || String(v.cluster)===filter) || [];

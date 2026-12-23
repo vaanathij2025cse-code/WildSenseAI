@@ -190,3 +190,14 @@ def test_research_api_endpoints_and_honest_states(tmp_path: Path) -> None:
         assert exp.status_code == 200
         assert exp.json()["preserved_decision_category"] == "environmental_noise"
         assert exp.json()["reasoning_source"] == "local_baseline"
+
+
+def test_empty_evaluation_preserves_saved_reports(tmp_path):
+    from backend.services.research_import import prepare, REPORT
+    cfg = _settings(tmp_path)
+    saved = tmp_path / REPORT
+    for path in (saved, cfg.adaption_evaluation_path):
+        path.write_bytes(b"saved evidence")
+    assert not prepare(cfg).provenance.verified
+    assert ScientificReasoningService(cfg).run_evaluation().report_path is None
+    assert saved.read_bytes() == cfg.adaption_evaluation_path.read_bytes() == b"saved evidence"

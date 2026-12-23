@@ -8,7 +8,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from backend.core.config import Settings, get_settings
-from backend.engines.dataset_engine import safe_path
+from backend.engines.dataset_engine import DatasetError, safe_path
 
 router = APIRouter()
 
@@ -43,14 +43,21 @@ def status(settings: Settings = Depends(get_settings)):
     weights["megadetector"] = worker and any(package.glob("*MegaDetector*.pt"))
     weights["speciesnet"] = worker and weights["speciesnet"] and any(package.glob("always_crop*.pt"))
     counts = {}
+    media_ready = False
     if (root / "catalog.json").is_file():
-        items = load(root / "catalog.json")
-        counts = {kind:sum(r["kind"] == kind for r in items.values()) for kind in ("image","audio")}
+        try:
+            items = load(root / "catalog.json")
+            counts = {kind: sum(r["kind"] == kind for r in items.values()) for kind in ("image", "audio")}
+            media_ready = all(counts.values()) and all(
+                safe_path(settings.datasets_dir, row["path"]).is_file() for row in items.values())
+        except (HTTPException, DatasetError, KeyError, AttributeError, TypeError):
+            # A broken pilot must not hide independent model availability.
+            counts = {}
     candidates = None
     if (settings.project_root / "evaluation/results/discovery_clusters.json").exists():
         candidates = sum(p["decision"]=="potentially_unfamiliar_biology"
                          for group in report(settings,"clusters").values() for p in group["points"])
-    return dict(ready=all((root / name).is_file() for name in
+    return dict(ready=media_ready and all((root / name).is_file() for name in
                          ("features.npz", "catalog.json", "masked-mel-v1.pt")),
                 models=weights, counts=counts, candidates=candidates,
                 version="pilot-v2", dimensions={"masked_mel":128, "yamnet":1024, "yolo11n":256})

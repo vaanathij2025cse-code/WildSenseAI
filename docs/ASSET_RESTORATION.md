@@ -2,6 +2,8 @@
 
 ## Release sequence
 
+For a source-only demonstration, open [the offline results page](../public-demo/index.html) or [the aggregate report](../evaluation/results/final_summary.json). An installed model can analyse its own supported uploads without pilot media. Missing Adaption provenance leaves local rules active.
+
 Complete [installation](INSTALLATION.md) first. Use a separate reproduction checkout. Preparation and training commands write local artifacts and can replace reports. Skip rebuilding an already restored installation.
 
 1. Review the [model inventory](MODEL_INVENTORY.md) and follow the complete [pinned download block](DATASET_ACQUISITION.md) through `scripts/restore_models.py`. This installer only verifies and installs staged files. The preceding download block needs network access or an authorized cache.
@@ -17,22 +19,27 @@ uv pip install --python .venv_speciesnet/Scripts/python.exe speciesnet==5.0.6 to
 & $py scripts/prepare_discovery_intelligence.py --threads 2 --epochs 12
 ```
 
-3. Supply the organizer ZIP unchanged at `datasets/ghost_population/raw/PS2_THE_GHOST_POPULATION_Datasets_Final.zip`. Place the authorized, original Adaption export at `datasets/adaption_reasoning/wildlife_eco_intelligence.jsonl`. Create parent directories as needed. Only confirm origin when independently known. Neither file is available through Git. Run each corresponding block only with that input.
+3. Check the organizer archive with `Get-FileHash -Algorithm SHA256`. The [saved run](../evaluation/results/ghost_evaluation.json) used `cc5dfdde8e29bfee61c97bd6eaff807b1d61e50f390a42802ff867a7c0db2fe6`. A download ending in ` (1).zip` may be copied under the canonical name only after matching the digest. Preserve any conflicting original. Rebuild in the order below if the archive changes. Historical nested scores without a matching training timestamp remain separate.
+
+4. Supply the organizer ZIP unchanged at `datasets/ghost_population/raw/PS2_THE_GHOST_POPULATION_Datasets_Final.zip`. Place the authorized, original Adaption exports (`wildlife_eco_intelligence.jsonl` and `wildsense_rare_ecological_scenarios.jsonl`) at `datasets/adaption_reasoning/`. Create parent directories as needed. Check both hashes against the [saved source digests](../evaluation/results/adaption_integration_status.json). Use an existing verified import where available. The confirmation flag below is a personal attestation for the original operator only. Skip that command without independent provenance. Neither dataset is available through Git. Run each corresponding block only with that input.
 
 ```powershell
 & $py scripts/prepare_ghost_dataset.py
 & $py scripts/train_ghost_models.py
-& $py scripts/audit_ghost_validation.py
+& $py -m scripts.audit_ghost_validation
 ```
 
 ```powershell
-& $py scripts/prepare_adaption_dataset.py --input datasets/adaption_reasoning/wildlife_eco_intelligence.jsonl --confirm-adaption
+& $py scripts/prepare_adaption_dataset.py `
+  --input datasets/adaption_reasoning/wildlife_eco_intelligence.jsonl `
+  --input datasets/adaption_reasoning/wildsense_rare_ecological_scenarios.jsonl `
+  --confirm-adaption
 & $py scripts/demo_adaption.py --ghost SITE-113 SP07
 & $py scripts/check_readiness.py --require-full
 & $py -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-Check exit codes after each step. Stop on a failed checksum or failed import. Restart the application after restoration. See [reproduction checks](REPRODUCIBILITY.md) for expected outcomes. The inventory checks asset presence and plan constraints. Run actual media to verify inference.
+Check exit codes after each step. Stop on a failed checksum or failed import. Restart the application after restoration. See [reproduction checks](EVALUATOR_GUIDE.md) for expected outcomes. The inventory checks asset presence and plan constraints. Run actual media to verify inference.
 
 Only placeholders ship in `models/`, `sample_inputs/` and `datasets/`. Work from the repository root with an authorized offline backup or a separately acquired, trusted copy of the exact release. Preserve filenames, attribution files and release metadata. Keep weights, private coordinates and third-party media outside Git. A clone is enough for the unit suite after installing dependencies.
 

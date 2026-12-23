@@ -417,6 +417,7 @@ class AdaptionClient:
         json_body: dict[str, Any] | None = None,
         params: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
+        self._require_key()
         try:
             with self._client() as client:
                 resp = client.request(

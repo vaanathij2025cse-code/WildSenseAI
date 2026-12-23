@@ -145,9 +145,11 @@ def compute_site_priorities(
         # Component 6: expected information value (uncertainty * conservation relevance)
         raw_info = raw_unc * (1.0 + raw_cons)
 
-        cost = float(s.get("audit_cost") if s.get("audit_cost") is not None else 1.0)
-        if not math.isfinite(cost) or cost <= 0:
-            cost = 1.0
+        # Unknown costs cannot support a budget guarantee.
+        try:
+            cost = validated_cost(s.get("audit_cost"))
+        except ValueError:
+            continue
 
         raw_rows.append(
             {
@@ -244,6 +246,8 @@ def solve_greedy_baseline(
     regions: list[str] | None = None,
 ) -> dict[str, Any]:
     """Feasible greedy baseline: first satisfy region minimums using lowest cost-per-utility, then fill."""
+    for candidate in candidates:
+        validated_cost(candidate.get("audit_cost"))
     req_regions = regions or sorted({c["region"] for c in candidates})
     chosen_ids: set[str] = set()
     chosen: list[dict[str, Any]] = []
@@ -300,6 +304,8 @@ def solve_exhaustive_search(
     """Exact brute-force solver for small unit-test fixtures (n <= 18)."""
     if len(candidates) > 18:
         raise ValueError("Exhaustive search is only intended for small test fixtures (n <= 18).")
+    for candidate in candidates:
+        validated_cost(candidate.get("audit_cost"))
     req_regions = regions or sorted({c["region"] for c in candidates})
     best_util = -1.0
     best_subset: list[dict[str, Any]] = []
@@ -330,6 +336,12 @@ def solve_exhaustive_search(
     }
 
 
+def validated_cost(value):
+    if isinstance(value, bool) or not isinstance(value, (float, int)) or not math.isfinite(value) or value <= 0:
+        raise ValueError("Expected a finite positive audit cost")
+    return float(value)
+
+
 def optimize_field_verification(
     candidates: list[dict[str, Any]],
     *,
@@ -339,6 +351,8 @@ def optimize_field_verification(
     candidate_scope: str = "BLIND",
 ) -> dict[str, Any]:
     """Solve the exact constrained site-selection problem using scipy.optimize.milp."""
+    for candidate in candidates:
+        validated_cost(candidate.get("audit_cost"))
     req_regions = regions or sorted({c["region"] for c in candidates})
     n = len(candidates)
 

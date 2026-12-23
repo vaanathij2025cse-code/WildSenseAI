@@ -1,6 +1,6 @@
 # Phase 2B · Reproduce the public pilot
 
-Run in PowerShell from the repository root after [main environment setup](../README.md). The active checkout is a local Windows worktree at `E:\WildlifeAI\WildSenseAI`. The original `C:\Users\Vaanathi\WildSense-AI` was unavailable. No organizer archive was found in the repository or the available attachment. The current public pilot is separate from any future organizer evaluation.
+Run in PowerShell from the repository root after [main environment setup](../README.md). The public media pilot is separate from the organizer Ghost survey archive.
 
 ## Import the reviewed selection
 
