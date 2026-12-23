@@ -1,6 +1,6 @@
 # Ghost Population Bonus Mission — Phase 4A
 
-**Namespace:** `ghost_population` (independent of the core WildSense pilot benchmark and Phase 3 BioNovel test set).  
+**Namespace:** `ghost_population` (independent of the core EchoSpoor pilot benchmark and Phase 3 BioNovel test set).<br>
 **Mission Source:** `docs/PS2_THE_GHOST_POPULATION_Participant_Mission.pdf` (*THE GHOST POPULATION — Sampling-Bias Correction & Ecological Intelligence*).  
 **Processing Mode:** 100% offline.
 

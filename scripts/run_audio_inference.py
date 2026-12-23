@@ -1,4 +1,4 @@
-"""Standalone CLI script to run WildSense AI offline acoustic preprocessing and YAMNet inference."""
+"""Standalone CLI script to run EchoSpoor offline acoustic preprocessing and YAMNet inference."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from backend.services.audio_service import AudioService
 def build_parser() -> argparse.ArgumentParser:
     """Create CLI argument parser for standalone acoustic analysis."""
     parser = argparse.ArgumentParser(
-        description="Run WildSense AI offline acoustic analysis and YAMNet classification."
+        description="Run EchoSpoor offline acoustic analysis and YAMNet classification."
     )
     parser.add_argument(
         "--input",

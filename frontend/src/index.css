@@ -57,5 +57,5 @@ main { overflow-wrap:anywhere; }
   aside,header,nav,button,audio,video,canvas,.field-report img {display:none!important}
   body:has(.field-report) #root *:not(:has(.field-report)):not(.field-report):not(.field-report *) {display:none!important}
   .field-report {break-inside:avoid; margin-bottom:1cm}
-  .field-report:before {content:"WildSense AI / Observation report";font-size:18pt;font-weight:bold}
+  .field-report:before {content:"EchoSpoor / Observation report";font-size:18pt;font-weight:bold}
 }

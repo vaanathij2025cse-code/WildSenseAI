@@ -1,4 +1,4 @@
-# WildSense AI — Model & Sample Data Provenance Inventory
+# EchoSpoor — Model & Sample Data Provenance Inventory
 
 The twelve sizes and SHA-256 digests below were checked against the official files in Phase 2B. Historical performance estimates and sample references are separate from [measured pilot results](RUNTIME_VERIFICATION.md).
 

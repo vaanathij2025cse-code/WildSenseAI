@@ -1,6 +1,6 @@
-# WildSense AI
+# EchoSpoor – Multimodal Biodiversity Discovery, Open-Set Species Recognition & Ecological Intelligence
 
-**Multimodal Biodiversity Discovery & Ecological Intelligence**<br>
+**Every Echo. Every Trace. A Discovery.**<br>
 **Ooty Hacks 2026 · Team RudhraX · Team ID: `OTY228`**
 
 Start with the [Final Submission Summary](docs/FINAL_SUBMISSION.md), [5-minute evaluator guide](docs/EVALUATOR_GUIDE.md), [local product demonstration](docs/PRODUCT_DEMO.md), and [installation guide](docs/INSTALLATION.md). The [demo picker](http://127.0.0.1:8000/analyze#demo) runs local inference on selected pilot media once assets are restored.
@@ -57,7 +57,7 @@ flowchart LR
 
 ## Screenshots
 
-Historical walkthrough from a restored workstation. Use the linked aggregate reports for current metrics.
+EchoSpoor running on a restored workstation. Use the linked aggregate reports for current metrics.
 
 | Home | Live Demo (`/analyze#demo`) | Research Lab (`/research`) |
 |---|---|---|
@@ -106,7 +106,7 @@ Rare-category strict Recall@3 (`n=16`) improved from **`2/16` → `5/16`**. See 
 
 [Phase 6 discovery laboratory and reproduction commands](docs/DISCOVERY_INTELLIGENCE.md) cover masked acoustic training, noise experiments, visual similarity, candidate groups and the [Adaption comparison](docs/ADAPTION_AI_INTEGRATION.md). The original recognition workflow remains active.
 
-WildSense AI is a local FastAPI and SQLite application with a twelve-page React and TypeScript dashboard. It processes images, sampled video frames and audio, correlates evidence by time and place, and stores observations for review. Saved records support verification, exports, configurable alerts and biodiversity summaries.
+EchoSpoor is a local FastAPI and SQLite application with a twelve-page React and TypeScript dashboard. It processes images, sampled video frames and audio, correlates evidence by time and place, and stores observations for review. Saved records support verification, exports, configurable alerts and biodiversity summaries.
 
 YOLO11n detects broad object classes. MegaDetector and SpeciesNet handle camera-trap images. YAMNet provides sound categories and acoustic embeddings, and BirdNET v2.4 produces species candidates. Similarity search, DBSCAN and Isolation Forest help inspect recordings. An outlier or cluster alone does not establish an unfamiliar species.
 

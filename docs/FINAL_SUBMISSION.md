@@ -1,4 +1,8 @@
-# WildSense AI — Final Submission Summary
+# EchoSpoor – Multimodal Biodiversity Discovery, Open-Set Species Recognition & Ecological Intelligence
+
+**Every Echo. Every Trace. A Discovery.**
+
+## Final Submission Summary
 
 **Event:** Ooty Hacks 2026<br>
 **Team:** RudhraX (`OTY228`)<br>
@@ -7,7 +11,7 @@
 
 ## Executive Summary
 
-WildSense AI is an offline-first multimodal biodiversity discovery and ecological intelligence platform built with FastAPI, SQLite, and a 12-page React/TypeScript dashboard. It combines camera-trap and acoustic recognition (YOLO11n, MegaDetector v5a, SpeciesNet v4, YAMNet, BirdNET v2.4) with self-supervised masked spectrogram representation learning, open-set discovery (`BioNovel`), and spatio-temporal multimodal fusion. For the **Ghost Population** bonus mission, it separates real local species decline from sampling bias across 120 sites and 57,600 detector outputs using site-grouped occupancy modeling, uncertainty quantification, and an exact MILP optimizer allocating a 30-unit field verification budget across 20 unique `BLIND` sites. Finally, an offline **Adaption AI** retrieval engine integrates two genuine synthetic exports (1,500 generated rows, 1,064 validated and indexed) with independent SHA-256 provenance, cross-dataset deduplication, and row-level source attribution to deliver grounded, abstention-safe investigation recommendations without altering model verdicts or field allocations.
+EchoSpoor is an offline-first multimodal biodiversity discovery and ecological intelligence platform built with FastAPI, SQLite, and a 12-page React/TypeScript dashboard. It combines camera-trap and acoustic recognition (YOLO11n, MegaDetector v5a, SpeciesNet v4, YAMNet, BirdNET v2.4) with self-supervised masked spectrogram representation learning, open-set discovery (`BioNovel`), and spatio-temporal multimodal fusion. For the **Ghost Population** bonus mission, it separates real local species decline from sampling bias across 120 sites and 57,600 detector outputs using site-grouped occupancy modeling, uncertainty quantification, and an exact MILP optimizer allocating a 30-unit field verification budget across 20 unique `BLIND` sites. Finally, an offline **Adaption AI** retrieval engine integrates two genuine synthetic exports (1,500 generated rows, 1,064 validated and indexed) with independent SHA-256 provenance, cross-dataset deduplication, and row-level source attribution to deliver grounded, abstention-safe investigation recommendations without altering model verdicts or field allocations.
 
 ## Problem Statement
 
@@ -15,7 +19,7 @@ Conservation monitoring faces two linked failure modes: (1) unfamiliar biologica
 
 ## Proposed Solution
 
-WildSense AI pairs deterministic evidence-first pipelines with a human-in-the-loop research dashboard:
+EchoSpoor pairs deterministic evidence-first pipelines with a human-in-the-loop research dashboard:
 - **Mission 02 (Discovery Intelligence):** Integrates pretrained vision/acoustic models with a local reference index, a 128-D self-supervised masked Mel-spectrogram encoder, visual similarity search, DBSCAN/Isolation Forest analytics, and four-way open-set routing (`known_species`, `potentially_unfamiliar_biology`, `environmental_noise`, `ambiguous`).
 - **Bonus Mission (The Ghost Population):** Cleans and joins survey/effort/habitat/detector tables (`CAL`/`BLIND` strictly isolated), estimates effort-adjusted occupancy and W0–W3 local-loss probabilities with bootstrap intervals, and solves an exact MILP plan within the 30-unit budget and ≥2 sites per region.
 - **Adaption AI Research Assistant:** Retrieves only controlled investigation methods from validated synthetic Adaption AI exports using offline TF-IDF cosine similarity, strictly keeping recommendations read-only and abstention-safe.

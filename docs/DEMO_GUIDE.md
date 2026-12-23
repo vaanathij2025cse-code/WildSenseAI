@@ -1,4 +1,4 @@
-# WildSense AI — Live Demonstration Guide
+# EchoSpoor — Live Demonstration Guide
 
 All demonstrations below run **100% offline** on Windows CPU using locally stored model weights (`models/`) and licensed open sample media (`sample_inputs/`). Never fabricate model outputs or claim synthetic combinations represent the same physical wildlife event.
 

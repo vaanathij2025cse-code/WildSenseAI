@@ -1,6 +1,6 @@
-# WildSense AI — Architecture Overview
+# EchoSpoor — Architecture Overview
 
-WildSense AI is structured as a modular multimodal wildlife intelligence platform designed to adapt rapidly during a 24-hour hackathon without rewriting core plumbing.
+EchoSpoor is structured as a modular multimodal wildlife intelligence platform designed to adapt rapidly during a 24-hour hackathon without rewriting core plumbing.
 
 ## Core Design Principles
 

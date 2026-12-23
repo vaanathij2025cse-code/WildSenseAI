@@ -1,6 +1,6 @@
-# WildSense AI — Hackathon Adaptation Guide
+# EchoSpoor — Hackathon Adaptation Guide
 
-WildSense AI separates reusable AI inference engines from problem-specific rules, label mappings, and frontend presentation so you can adapt cleanly within 30 minutes once tomorrow's prompt is revealed.
+EchoSpoor separates reusable AI inference engines from problem-specific rules, label mappings, and frontend presentation so you can adapt cleanly within 30 minutes once tomorrow's prompt is revealed.
 
 ---
 

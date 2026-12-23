@@ -77,9 +77,9 @@ def _resolve_sqlite_path() -> Path:
 
 
 class Settings(BaseModel):
-    """Typed, centralized settings for the WildSense AI backend."""
+    """Typed, centralized settings for the EchoSpoor backend."""
 
-    app_name: str = Field(default="WildSense AI")
+    app_name: str = Field(default="EchoSpoor")
     app_version: str = Field(default="0.1.0")
     environment: str = Field(default="development")
     debug: bool = Field(default=False)
@@ -282,7 +282,7 @@ class Settings(BaseModel):
 
         default_cors = ["http://localhost:5173", "http://127.0.0.1:5173"]
         kwargs: dict[str, Any] = {
-            "app_name": os.getenv("APP_NAME", "WildSense AI"),
+            "app_name": os.getenv("APP_NAME", "EchoSpoor"),
             "app_version": os.getenv("APP_VERSION", "0.1.0"),
             "environment": os.getenv("APP_ENV", "development"),
             "debug": _parse_bool(os.getenv("DEBUG"), default=False),

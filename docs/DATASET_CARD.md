@@ -1,4 +1,4 @@
-# WildSense local dataset card
+# EchoSpoor local dataset card
 
 ## Purpose and current inventory
 

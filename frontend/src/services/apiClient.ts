@@ -161,7 +161,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
       );
     }
     throw new ApiError(
-      err instanceof Error ? err.message : "Network error connecting to WildSense AI backend.",
+      err instanceof Error ? err.message : "Network error connecting to EchoSpoor backend.",
       0
     );
   } finally {

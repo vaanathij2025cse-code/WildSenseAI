@@ -1,6 +1,6 @@
-# Five minutes with WildSense AI
+# Five minutes with EchoSpoor
 
-WildSense helps an observer decide what to investigate when a recording is unfamiliar or a species stops appearing in survey data. Without assets, open [the standalone results page](../public-demo/index.html) locally or use the [illustrated tour](../README.md#screenshots), [aggregate results](../evaluation/results/final_summary.json) and [case evidence](../evaluation/results/adaption_project_examples.json). Live analysis requires [restoration](ASSET_RESTORATION.md) in advance.
+EchoSpoor helps an observer decide what to investigate when a recording is unfamiliar or a species stops appearing in survey data. Without assets, open [the standalone results page](../public-demo/index.html) locally or use the [illustrated tour](../README.md#screenshots), [aggregate results](../evaluation/results/final_summary.json) and [case evidence](../evaluation/results/adaption_project_examples.json). Live analysis requires [restoration](ASSET_RESTORATION.md) in advance.
 
 Install Python 3.11, uv and Node with npm, then [install dependencies and build](INSTALLATION.md). From the repository root in PowerShell run
 

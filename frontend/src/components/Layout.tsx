@@ -97,9 +97,7 @@ export function Layout() {
         {!collapsed && (
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-600/20 text-emerald-400 ring-1 ring-emerald-500/30">
-                <Trees className="h-4 w-4" />
-              </span>
+              <img src="/echospoor.svg" alt="" className="h-8 w-8" />
               <span className="truncate text-sm font-bold tracking-tight text-slate-50">
                 {appConfig.appName}
               </span>

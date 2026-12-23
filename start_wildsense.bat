@@ -8,14 +8,14 @@ cd /d "%REPO_ROOT%"
 if not exist "logs" mkdir "logs"
 if not exist "data" mkdir "data"
 
-echo [WildSense AI] Running offline environment check...
+echo [EchoSpoor] Running offline environment check...
 powershell -NoProfile -ExecutionPolicy Bypass -File "%REPO_ROOT%\scripts\check_environment.ps1"
 if errorlevel 1 (
     echo [ERROR] Pre-flight check failed. Startup aborted without installing or downloading assets.
     exit /b 1
 )
 
-echo [WildSense AI] Starting offline backend + SPA server on http://127.0.0.1:8000 ...
+echo [EchoSpoor] Starting offline backend + SPA server on http://127.0.0.1:8000 ...
 set "HF_HUB_OFFLINE=1"
 set "TRANSFORMERS_OFFLINE=1"
 
@@ -25,8 +25,8 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo [WildSense AI] Waiting for http://127.0.0.1:8000/api/health readiness...
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$ready = $false; for ($i=0; $i -lt 30; $i++) { try { $r = Invoke-RestMethod -Uri 'http://127.0.0.1:8000/api/health' -TimeoutSec 2; if ($r.status -eq 'ok') { $ready = $true; break } } catch {}; Start-Sleep -Seconds 1 }; if (-not $ready) { Write-Host '[ERROR] Backend failed to become healthy within 30s. Check logs\wildsense_backend.err.log.' -ForegroundColor Red; exit 1 }; Write-Host '[OK] WildSense AI is healthy at http://127.0.0.1:8000' -ForegroundColor Green"
+echo [EchoSpoor] Waiting for http://127.0.0.1:8000/api/health readiness...
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ready = $false; for ($i=0; $i -lt 30; $i++) { try { $r = Invoke-RestMethod -Uri 'http://127.0.0.1:8000/api/health' -TimeoutSec 2; if ($r.status -eq 'ok') { $ready = $true; break } } catch {}; Start-Sleep -Seconds 1 }; if (-not $ready) { Write-Host '[ERROR] Backend failed to become healthy within 30s. Check logs\wildsense_backend.err.log.' -ForegroundColor Red; exit 1 }; Write-Host '[OK] EchoSpoor is healthy at http://127.0.0.1:8000' -ForegroundColor Green"
 if errorlevel 1 (
     call "%REPO_ROOT%\stop_wildsense.bat"
     exit /b 1
@@ -36,6 +36,6 @@ if /i "%1"=="--no-browser" goto :done
 start "" "http://127.0.0.1:8000"
 
 :done
-echo [WildSense AI] Startup complete. Logs: logs\wildsense_backend.out.log ^& logs\wildsense_backend.err.log
-echo [WildSense AI] Run stop_wildsense.bat to cleanly stop WildSense processes.
+echo [EchoSpoor] Startup complete. Logs: logs\wildsense_backend.out.log ^& logs\wildsense_backend.err.log
+echo [EchoSpoor] Run stop_wildsense.bat to cleanly stop EchoSpoor processes.
 exit /b 0

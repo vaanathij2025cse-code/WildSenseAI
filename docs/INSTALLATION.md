@@ -1,4 +1,4 @@
-# Install WildSense AI
+# Install EchoSpoor
 
 Start at the repository root on Windows with Git, uv, a 64-bit Python 3.11 interpreter and Node with npm. Tested with Python 3.11.9, Node 26.13.1 and npm 11.20.0. Allow network access for dependency installation or supply populated caches. In PowerShell run
 
