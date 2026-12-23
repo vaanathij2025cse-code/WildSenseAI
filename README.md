@@ -1,11 +1,15 @@
 # WildSense AI
 
-**Multimodal Biodiversity Discovery & Ecological Intelligence**  
+**Multimodal Biodiversity Discovery & Ecological Intelligence**<br>
 **Ooty Hacks 2026 · Team RudhraX · Team ID: `OTY228`**
 
 Start with the [Final Submission Summary](docs/FINAL_SUBMISSION.md), [5-minute evaluator guide](docs/EVALUATOR_GUIDE.md), [local product demonstration](docs/PRODUCT_DEMO.md), and [installation guide](docs/INSTALLATION.md). The [demo picker](http://127.0.0.1:8000/analyze#demo) runs local inference on selected pilot media once assets are restored.
 
-## Source-only clone vs. full local inference
+## Fresh installation
+
+Open the [offline results page](public-demo/index.html) in a browser or inspect [saved aggregate results](evaluation/results/final_summary.json) directly or use [Saved results](http://127.0.0.1:8000/saved-results) on the local server. These are historical measurements. The home screen checks local assets separately. Choose Analyse for your own files, Ghost for the synthetic survey or Research for guidance. More pages contains the remaining routes. Restore only the [assets](docs/ASSET_RESTORATION.md) needed for your workflow. Leave unknown sensor, time and location fields empty.
+
+## Local capabilities
 
 | Capability | Fresh clone (source-only) | After restoring local assets |
 |---|---|---|
@@ -53,6 +57,8 @@ flowchart LR
 
 ## Screenshots
 
+Historical walkthrough from a restored workstation. Use the linked aggregate reports for current metrics.
+
 | Home | Live Demo (`/analyze#demo`) | Research Lab (`/research`) |
 |---|---|---|
 | ![Home dashboard](docs/images/home.png) | ![Live demo](docs/images/demo.png) | ![Research Lab](docs/images/research.png) |
@@ -65,21 +71,21 @@ flowchart LR
 
 1. Run the [Windows setup](#windows-development-setup) below and start `python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000` (use `--port 8010` if `8000` is busy).
 2. Open `http://127.0.0.1:8000/api/health` to confirm API and SQLite initialization.
-3. Follow the timed walkthrough in [docs/EVALUATOR_GUIDE.md](docs/EVALUATOR_GUIDE.md): `/analyze#demo` (0–1 min) → spectrogram & acoustic neighbors (1–2 min) → unfamiliar zebra & frozen groups (2–3 min) → `/ghost` `SOUTH` trend & `CENTRAL SITE-113 SP07` (3–4 min) → `/ghost?tab=verification` & `/research` (4–5 min).
+3. With the pilot, Ghost and Adaption assets restored, follow the timed walkthrough in [docs/EVALUATOR_GUIDE.md](docs/EVALUATOR_GUIDE.md): `/analyze#demo` (0–1 min) → spectrogram & acoustic neighbors (1–2 min) → unfamiliar zebra & frozen groups (2–3 min) → `/ghost` `SOUTH` trend & `CENTRAL SITE-113 SP07` (3–4 min) → `/ghost?tab=verification` & `/research` (4–5 min).
 
 ## Key Scientific & Evaluation Results
 
 All figures below are read directly from tracked reports under [evaluation/results/](evaluation/results/final_summary.json):
 
-- **Pilot biodiversity dataset:** 69 eligible records (`32` audio, `28` image, `9` tabular; `43` reference / `13` calibration / `13` test). Open-set 4-way test subset (`n=12`): `8/12` previous vs. `6/12` predicted (known species was `0/3` previously, `1/3` predicted; exploratory visual retrieval `n=3`: R@1 `66.7%`, R@3 `100%`).
-- **Ghost Population (`CAL`, 60 sites, `n=2,400` site-species-wave rows):** Site-grouped 5-fold logistic occupancy achieved **AUC `0.942`**, accuracy **`86.7%`**, Brier **`0.095`** (vs. naive Brier `0.255`). W0–W3 local-loss F1: `0.661` (nested `0.657`, `n=600`). Official `BLIND` MILP verification plan: **20 unique sites**, cost **`30.0 / 30.0`**, regional counts `CENTRAL 6`, `NORTH 9`, `SOUTH 5` (`≥ 2` per region).
+- **Pilot biodiversity dataset:** 69 eligible records (`32` audio, `28` image, `9` tabular; `43` reference / `13` calibration / `13` test). The [original four-way evaluation](evaluation/results/open_set_evaluation.json) scored 8/12, including 0/3 known. The [experimental rerun](evaluation/results/discovery_recognition.json) scored 6/12, including 1/3 known, on the same inspected subset. One unlabelled item was excluded. Visual retrieval reached 2/3 at rank one and 3/3 at rank three.
+- **Ghost Population (`CAL`, 60 sites, `n=2,400` site-species-wave rows):** Site-grouped 5-fold logistic occupancy achieved **AUC `0.942`**, Brier **`0.095`** (vs. naive Brier `0.255`). W0–W3 local-loss F1: `0.661` (nested `0.657`, `n=600`). Official `BLIND` MILP verification plan: **20 unique sites**, cost **`30.0 / 30.0`**, regional counts `CENTRAL 6`, `NORTH 9`, `SOUTH 5` (`≥ 2` per region).
 - **Combined Adaption AI retrieval (34 independent scenarios, 32 retrieval cases, `K=3`, threshold `0.12`):**
 
-| Configuration | Total rows | Accepted / Indexed | Rejected | Recall@1 | Recall@3 | Retrieval coverage | Expected method | Abstention | Unsupported claims |
+| Configuration | Total rows | Accepted / Indexed | Rejected | Recall@1 | Recall@3 | Retrieval coverage | Expected method | Correct abstention decisions | Unsupported claims per 34 cases |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Rule-based baseline | 0 | 0 | 0 | n/a | n/a | n/a | 71.88% (23/32) | 100% (34/34) | 0 |
-| First export only | 1,000 | 626 | 374 | 25.00% (8/32) | 28.12% (9/32) | 46.88% (15/32) | 84.38% (27/32) | 100% (34/34) | 0 |
-| Second export only | 500 | 438 | 62 | 12.50% (4/32) | 15.62% (5/32) | 25.00% (8/32) | 75.00% (24/32) | 100% (34/34) | 0 |
+| Historical first export only | 1,000 | 626 | 374 | 25.00% (8/32) | 28.12% (9/32) | 46.88% (15/32) | 84.38% (27/32) | 100% (34/34) | 0 |
+| Historical second export only | 500 | 438 | 62 | 12.50% (4/32) | 15.62% (5/32) | 25.00% (8/32) | 75.00% (24/32) | 100% (34/34) | 0 |
 | **Combined (retained)** | **1,500** | **1,064** | **436** | **31.25% (10/32)** | **31.25% (10/32)** | **43.75% (14/32)** | **81.25% (26/32)** | **100% (34/34)** | **0** |
 
 Rare-category strict Recall@3 (`n=16`) improved from **`2/16` → `5/16`**. See [adaption_dataset_comparison.json](evaluation/results/adaption_dataset_comparison.json) for per-case diffs and honest IDF-shift trade-offs (1-case borderline drop on cases 8 and 17).
@@ -269,9 +275,10 @@ Independent offline ecological intelligence namespace (`ghost_population`) for s
 
 **Windows PowerShell Reproduction:**
 ```powershell
-Set-Location E:\WildlifeAI\WildSenseAI
+# From an isolated copy with the verified archive
 .\.venv\Scripts\python.exe scripts\prepare_ghost_dataset.py
 .\.venv\Scripts\python.exe scripts\train_ghost_models.py
+.\.venv\Scripts\python.exe -m scripts.audit_ghost_validation
 ```
 
 Documentation:

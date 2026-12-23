@@ -1,6 +1,10 @@
 """Run with python -m scripts.audit_ghost_validation. Never writes production models."""
 import json
 from pathlib import Path
+import sys
+
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import numpy as np
 from sklearn.metrics import brier_score_loss, f1_score, precision_score, recall_score
@@ -19,8 +23,9 @@ def audit(directory):
     labels = {(r["site_id"], r["species_id"], r["wave"]): int(r["occupied"])
               for r in read(g.ARTIFACT_REF_CAL)}
     surveys, outputs = read(g.ARTIFACT_SURVEYS), read(g.ARTIFACT_DETECTOR)
-    records = [r for r in g.build_modeling_records(read(g.ARTIFACT_FEATURES), surveys, outputs)
-               if r["split"] == "CAL"]
+    all_records = g.build_modeling_records(read(g.ARTIFACT_FEATURES), surveys, outputs)
+    g.validate_partition(all_records, read(g.ARTIFACT_REF_CAL), sites)
+    records = [r for r in all_records if r["split"] == "CAL"]
     by_key = {r["key"]: r for r in records}
     groups = np.array([r["site_id"] for r in records])
     y = np.array([labels[r["key"]] for r in records])
@@ -77,7 +82,14 @@ def audit(directory):
 
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]
-    report = audit(root / "datasets/ghost_population/processed")
+    from backend.core.config import get_settings
+    cfg = get_settings()
+    state = g.check_artifact_staleness(cfg.ghost_population_processed_dir, cfg.ghost_models_dir,
+                                       cfg.ghost_population_zip_path)
+    if state["is_stale"] or not state.get("trained_at"):
+        raise SystemExit("Prepare and train on the current archive before auditing")
+    report = audit(cfg.ghost_population_processed_dir)
+    report["training_run"] = state["trained_at"]
     print(report)
     (root / "evaluation/results/ghost_nested_validation.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8")

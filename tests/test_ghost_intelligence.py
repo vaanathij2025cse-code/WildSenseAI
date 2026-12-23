@@ -86,6 +86,16 @@ def test_real_predictions_grid_probabilities_and_isolation():
         blind_only = list(csv.DictReader(fh))
     assert len(blind_only) == 2400
     assert all(r["partition"] == "BLIND" for r in blind_only)
+    from backend.engines.ghost_engine import ARTIFACT_REF_CAL
+    import json
+    labels = json.loads((settings.ghost_population_processed_dir / ARTIFACT_REF_CAL).read_bytes())
+
+    def grid(records):
+        return {(r["site_id"], r["species_id"], r["wave"]) for r in records}
+
+    assert grid(labels) == grid(r for r in rows if r["partition"] == "CAL")
+    assert grid(blind_only) == keys - grid(labels)
+    assert not ({r["site_id"] for r in labels} & {r["site_id"] for r in blind_only})
 
 
 def test_no_target_or_id_leakage_in_feature_schema():
@@ -229,19 +239,22 @@ def test_ghost_report_compatibility(monkeypatch, tmp_path):
     from backend.services import ghost_service as service
 
     monkeypatch.setattr(service.GhostPopulationService, "eval_dir", property(lambda self: tmp_path))
-    settings = SimpleNamespace(ghost_population_processed_dir=tmp_path, ghost_models_dir=tmp_path)
+    settings = SimpleNamespace(ghost_population_zip_path=tmp_path/"raw.zip", ghost_population_processed_dir=tmp_path, ghost_models_dir=tmp_path)
     api = service.GhostPopulationService(settings)
-    status = {"is_stale": False}
+    status = {"is_stale": False, "trained_at": "run1"}
     monkeypatch.setattr(service, "check_artifact_staleness", lambda *_: status)
     (tmp_path / "ghost_evaluation.json").write_text(
-        '{"dataset_zip_sha256":"abc","selected_model":"logistic_regression"}')
+        '{"generated_at":"run1","dataset_zip_sha256":"abc","selected_model":"logistic_regression"}')
     assert "nested_validation" not in api.get_evaluation()
     import json
     (tmp_path / "ghost_nested_validation.json").write_text(json.dumps({
         "dataset_zip_sha256": "abc", "family": "logistic_regression",
-        "feature_schema_hash": service.FEATURE_SCHEMA_HASH, "loss_f1": 0.5,
+        "training_run": "run1", "feature_schema_hash": service.FEATURE_SCHEMA_HASH, "loss_f1": 0.5,
     }))
     assert api.get_evaluation()["nested_validation"]["loss_f1"] == 0.5
+    status["trained_at"] = "run2"
+    assert "nested_validation" not in api.get_evaluation()
+    status["trained_at"] = "run1"
     status["is_stale"] = True
     assert "nested_validation" not in api.get_evaluation()
     path = tmp_path / "ghost_sampling_bias.json"

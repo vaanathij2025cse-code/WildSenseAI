@@ -83,7 +83,7 @@ class GhostPopulationService:
         if not all((self.eval_dir / f"ghost_{name}.csv").is_file()
                    for name in ("occupancy_predictions", "local_loss", "uncertainty")):
             return "pending_phase_4b"
-        check = check_artifact_staleness(self.processed_dir, self.settings.ghost_models_dir)
+        check = check_artifact_staleness(self.processed_dir, self.settings.ghost_models_dir, self.zip_path)
         return "stale" if check["is_stale"] else "ready"
 
     def get_status(self) -> dict[str, Any]:
@@ -102,13 +102,16 @@ class GhostPopulationService:
                 zip_sha = manifest.get("zip_sha256")
             except Exception:
                 zip_sha = None
-        elif zip_present:
+        if zip_present:
             try:
-                zip_sha = sha256_file(self.zip_path)
-            except Exception:
+                actual = sha256_file(self.zip_path)
+                processed_ok = processed_ok and actual == zip_sha
+                zip_sha = actual
+            except OSError:
+                processed_ok = False
                 zip_sha = None
 
-        if processed_ok and dq_present and bl_present:
+        if zip_present and processed_ok and dq_present and bl_present:
             status = "ready"
             message = "Ghost Population dataset ingested, cleaned, and naive CAL baseline ready."
             if corrected == "ready":
@@ -377,16 +380,20 @@ class GhostPopulationService:
 
     def get_model_comparison(self) -> dict[str, Any]:
         data = dict(self._load_json(self.eval_dir / "ghost_model_comparison.json"))
-        data["staleness"] = check_artifact_staleness(self.processed_dir, self.settings.ghost_models_dir)
+        data["staleness"] = check_artifact_staleness(self.processed_dir, self.settings.ghost_models_dir, self.zip_path)
         return data
 
     def get_evaluation(self) -> dict[str, Any]:
         data = dict(self._load_json(self.eval_dir / "ghost_evaluation.json"))
-        data["staleness"] = check_artifact_staleness(self.processed_dir, self.settings.ghost_models_dir)
+        data["staleness"] = check_artifact_staleness(self.processed_dir, self.settings.ghost_models_dir, self.zip_path)
+        data.pop("nested_validation", None)
         path = self.eval_dir / "ghost_nested_validation.json"
         if path.is_file() and not data["staleness"]["is_stale"]:
             audit = self._load_json(path)
-            if (audit.get("dataset_zip_sha256") == data.get("dataset_zip_sha256")
+            if (data.get("generated_at")
+                    and data["generated_at"] == data["staleness"].get("trained_at")
+                    and audit.get("training_run") == data["generated_at"]
+                    and audit.get("dataset_zip_sha256") == data.get("dataset_zip_sha256")
                     and audit.get("family") == data.get("selected_model")
                     and audit.get("feature_schema_hash") == FEATURE_SCHEMA_HASH):
                 data["nested_validation"] = audit

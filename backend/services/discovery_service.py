@@ -464,6 +464,12 @@ class DiscoveryService:
                 model_versions["audio"] = f"unavailable:{type(exc).__name__}"
                 warnings.append(f"Audio analysis fallback triggered due to missing/failing model: {exc}")
 
+        if audio_features is None and not any(
+            name in model_versions and not str(model_versions[name]).startswith("unavailable:")
+            for name in ("speciesnet", "yolo11n")
+        ):
+            raise ModelNotFoundError("No local model or signal pipeline ran. Restore the required assets.")
+
         # 3. Optional Isolation Forest anomaly scoring if a compatible baseline exists
         if audio_embedding is not None:
             baselines = self.anomaly_engine.list_baselines()
@@ -779,6 +785,8 @@ class DiscoveryService:
         if req.run_robustness_checks:
             experiments.update(self._run_controlled_robustness_checks(target_rows, snapshot, policy))
 
+        if req.save_report and not evaluable_truth_pairs:
+            raise InvalidMediaError("No labelled media for this split. Saved results are unchanged.")
         report_rel = "evaluation/results/open_set_evaluation.json"
         response = DiscoveryEvaluationResponse(
             split=req.split,

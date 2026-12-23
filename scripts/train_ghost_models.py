@@ -27,6 +27,10 @@ def main() -> int:
     print(f"Eval dir      : {settings.ghost_eval_dir}")
     print(f"Opt config    : {settings.ghost_optimization_config_path}")
 
+    from backend.engines.ghost_engine import ARTIFACT_MANIFEST, sha256_file
+    manifest = json.loads((settings.ghost_population_processed_dir / ARTIFACT_MANIFEST).read_bytes())
+    if manifest["zip_sha256"] != sha256_file(settings.ghost_population_zip_path):
+        raise SystemExit("Archive changed. Prepare the dataset again.")
     res = run_ghost_intelligence_pipeline(
         processed_dir=settings.ghost_population_processed_dir,
         models_dir=settings.ghost_models_dir,

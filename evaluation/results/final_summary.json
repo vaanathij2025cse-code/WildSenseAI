@@ -83,7 +83,7 @@
     "metric_name": "previous_correct",
     "value": 8,
     "dataset_scope": "Labelled test subset",
-    "evaluation_method": "Four-way recognition, previous",
+    "evaluation_method": "Original four-way recognition",
     "sample_count": 12,
     "evidence_source": "evaluation/results/discovery_recognition.json",
     "limitations": "Previously inspected, one unlabelled exclusion. No acoustic species holdout."
@@ -109,7 +109,7 @@
       }
     },
     "dataset_scope": "Labelled test subset",
-    "evaluation_method": "Four-way recognition, previous",
+    "evaluation_method": "Original four-way recognition",
     "sample_count": 12,
     "evidence_source": "evaluation/results/discovery_recognition.json",
     "limitations": "Previously inspected, one unlabelled exclusion. No acoustic species holdout."
@@ -118,7 +118,7 @@
     "metric_name": "predicted_correct",
     "value": 6,
     "dataset_scope": "Labelled test subset",
-    "evaluation_method": "Four-way recognition, predicted",
+    "evaluation_method": "Experimental four-way recognition",
     "sample_count": 12,
     "evidence_source": "evaluation/results/discovery_recognition.json",
     "limitations": "Previously inspected, one unlabelled exclusion. No acoustic species holdout."
@@ -144,7 +144,7 @@
       }
     },
     "dataset_scope": "Labelled test subset",
-    "evaluation_method": "Four-way recognition, predicted",
+    "evaluation_method": "Experimental four-way recognition",
     "sample_count": 12,
     "evidence_source": "evaluation/results/discovery_recognition.json",
     "limitations": "Previously inspected, one unlabelled exclusion. No acoustic species holdout."
@@ -195,7 +195,7 @@
     "limitations": "BLIND outcomes unavailable"
   },
   {
-    "metric_name": "accuracy",
+    "metric_name": "cal_occupancy_accuracy",
     "value": 0.866667,
     "dataset_scope": "CAL, 60 sites",
     "evaluation_method": "Site-grouped five-fold logistic out-of-fold scores vs detection rule on CAL",
@@ -282,100 +282,100 @@
   {
     "metric_name": "rows",
     "value": 1500,
-    "dataset_scope": "Two team-supplied Adaption exports (combined)",
-    "evaluation_method": "Schema, safety, split, dedup and method checks",
+    "dataset_scope": "Combined Adaption exports, 1500 synthetic rows",
+    "evaluation_method": "Schema and quality checks",
     "sample_count": 1500,
     "evidence_source": "evaluation/results/adaption_dataset_quality.json",
-    "limitations": "Synthetic scenarios across wildlife_eco_intelligence.jsonl (1000) and wildsense_rare_ecological_scenarios.jsonl (500)"
+    "limitations": "Synthetic guidance only. No expert review or field outcomes."
   },
   {
     "metric_name": "accepted",
     "value": 1064,
-    "dataset_scope": "Two team-supplied Adaption exports (combined)",
-    "evaluation_method": "Schema, safety, split, dedup and method checks",
+    "dataset_scope": "Combined Adaption exports, 1500 synthetic rows",
+    "evaluation_method": "Schema and quality checks",
     "sample_count": 1500,
     "evidence_source": "evaluation/results/adaption_dataset_quality.json",
-    "limitations": "Synthetic scenarios; 626 from first export and 438 from second export; 0 duplicates"
+    "limitations": "Synthetic guidance only. No expert review or field outcomes."
   },
   {
     "metric_name": "rejected",
     "value": 436,
-    "dataset_scope": "Two team-supplied Adaption exports (combined)",
-    "evaluation_method": "Schema, safety, split, dedup and method checks",
+    "dataset_scope": "Combined Adaption exports, 1500 synthetic rows",
+    "evaluation_method": "Schema and quality checks",
     "sample_count": 1500,
     "evidence_source": "evaluation/results/adaption_dataset_quality.json",
-    "limitations": "Synthetic scenarios; 374 from first export and 62 from second export"
+    "limitations": "Synthetic guidance only. No expert review or field outcomes."
   },
   {
     "metric_name": "indexed",
     "value": 1064,
-    "dataset_scope": "Two team-supplied Adaption exports (combined)",
-    "evaluation_method": "Local import receipt",
+    "dataset_scope": "Combined Adaption exports, 1500 synthetic rows",
+    "evaluation_method": "Saved local import record",
     "sample_count": 1500,
     "evidence_source": "evaluation/results/adaption_integration_status.json",
-    "limitations": "Operator-confirmed origin"
+    "limitations": "Synthetic guidance only. No expert review or field outcomes."
   },
   {
     "metric_name": "baseline_method",
     "value": 0.71875,
-    "dataset_scope": "32 eligible of 34 independent prompts",
-    "evaluation_method": "Automated expected-method comparison (rule baseline)",
+    "dataset_scope": "32 eligible of 34 fixed scenarios / rules",
+    "evaluation_method": "expected_method_coverage (23/32)",
     "sample_count": 32,
     "evidence_source": "evaluation/results/adaption_retrieval_evaluation.json",
-    "limitations": "No expert review or field outcomes"
+    "limitations": "Synthetic guidance only. No expert review or field outcomes."
   },
   {
     "metric_name": "assisted_method",
     "value": 0.8125,
-    "dataset_scope": "32 eligible of 34 independent prompts (combined 1064)",
-    "evaluation_method": "Automated expected-method comparison",
+    "dataset_scope": "32 eligible of 34 fixed scenarios / combined",
+    "evaluation_method": "expected_method_coverage (26/32)",
     "sample_count": 32,
     "evidence_source": "evaluation/results/adaption_retrieval_evaluation.json",
-    "limitations": "No expert review or field outcomes; 1-case IDF-shift regression vs first-only 0.84375"
-  },
-  {
-    "metric_name": "first_only_assisted_method",
-    "value": 0.84375,
-    "dataset_scope": "32 eligible of 34 independent prompts (historical first-only 626)",
-    "evaluation_method": "Automated expected-method comparison",
-    "sample_count": 32,
-    "evidence_source": "evaluation/results/adaption_dataset_comparison.json",
-    "limitations": "Historical single-export comparison; no expert review"
+    "limitations": "Synthetic guidance only. No expert review or field outcomes."
   },
   {
     "metric_name": "relevant_at_1",
     "value": 0.3125,
-    "dataset_scope": "32 eligible of 34 independent prompts (combined 1064)",
-    "evaluation_method": "Automated expected-method comparison",
+    "dataset_scope": "32 eligible of 34 fixed scenarios / combined",
+    "evaluation_method": "relevant_at_one (10/32)",
     "sample_count": 32,
     "evidence_source": "evaluation/results/adaption_retrieval_evaluation.json",
-    "limitations": "Up from 0.25 on first-only; no expert review or field outcomes"
+    "limitations": "Synthetic guidance only. No expert review or field outcomes."
   },
   {
     "metric_name": "relevant_at_3",
     "value": 0.3125,
-    "dataset_scope": "32 eligible of 34 independent prompts (combined 1064)",
-    "evaluation_method": "Automated expected-method comparison",
+    "dataset_scope": "32 eligible of 34 fixed scenarios / combined",
+    "evaluation_method": "relevant_at_k (10/32)",
     "sample_count": 32,
     "evidence_source": "evaluation/results/adaption_retrieval_evaluation.json",
-    "limitations": "Up from 0.28125 on first-only; no expert review or field outcomes"
+    "limitations": "Synthetic guidance only. No expert review or field outcomes."
   },
   {
     "metric_name": "retrieval_coverage",
     "value": 0.4375,
-    "dataset_scope": "32 eligible of 34 independent prompts (combined 1064)",
-    "evaluation_method": "Automated retrieval coverage",
+    "dataset_scope": "32 eligible of 34 fixed scenarios / combined",
+    "evaluation_method": "retrieval_coverage (14/32)",
     "sample_count": 32,
     "evidence_source": "evaluation/results/adaption_retrieval_evaluation.json",
-    "limitations": "Down from 0.46875 on first-only (1-case borderline IDF shift); no expert review"
+    "limitations": "Synthetic guidance only. No expert review or field outcomes."
+  },
+  {
+    "metric_name": "first_only_assisted_method",
+    "value": 0.84375,
+    "dataset_scope": "32 eligible of 34 fixed scenarios / historical first export only",
+    "evaluation_method": "Expected method coverage",
+    "sample_count": 32,
+    "evidence_source": "evaluation/results/adaption_dataset_comparison.json",
+    "limitations": "Synthetic guidance only. No expert review or field outcomes."
   },
   {
     "metric_name": "rare_category_relevant_at_3",
     "value": 0.3125,
-    "dataset_scope": "16 rare-category retrieval prompts (combined 1064)",
-    "evaluation_method": "Automated strict category + method Recall@3",
+    "dataset_scope": "Combined Adaption exports, 1500 synthetic rows",
+    "evaluation_method": "Rare category and method match at three",
     "sample_count": 16,
     "evidence_source": "evaluation/results/adaption_dataset_comparison.json",
-    "limitations": "Improved from 2/16 (0.125) on first-only to 5/16 (0.3125) combined; no expert review"
+    "limitations": "Synthetic guidance only. No expert review or field outcomes."
   }
 ]

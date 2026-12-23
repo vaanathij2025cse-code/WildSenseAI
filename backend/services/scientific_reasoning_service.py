@@ -536,6 +536,7 @@ class ScientificReasoningService:
         """Evaluate baseline (and Adaption-enhanced if available) on isolated reasoning_eval.jsonl."""
         eval_path = self.dataset_dir / "reasoning_eval.jsonl"
         eval_rows = self._load_jsonl(eval_path)
+        save_report = save_report and bool(eval_rows)
         manifest = self._load_manifest()
 
         baseline = self._evaluate_corpus(eval_rows, use_adapted_only=False)

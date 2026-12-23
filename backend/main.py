@@ -139,6 +139,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     if assets_dir.is_dir():
         app.mount("/assets", StaticFiles(directory=assets_dir), name="frontend-assets")
 
+    @app.get("/saved-results", include_in_schema=False)
+    def saved_results():
+        page = resolved_settings.project_root / "public-demo/index.html"
+        if page.is_file():
+            return FileResponse(page)
+        return FileResponse(resolved_settings.project_root / "evaluation/results/final_summary.json")
+
+    @app.get("/restore", include_in_schema=False)
+    def restoration():
+        return FileResponse(resolved_settings.project_root / "docs/ASSET_RESTORATION.md", media_type="text/plain")
+
     @app.get("/", include_in_schema=False)
     def root():
         index_file = dist_dir / "index.html"

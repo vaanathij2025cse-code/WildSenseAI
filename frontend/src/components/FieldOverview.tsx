@@ -20,15 +20,14 @@ function useData<T>(load:()=>Promise<T>){
 }
 const pct=(v?:number|null)=>v==null?"Unavailable":(100*v).toFixed(2)+"%";
 const routes=[
-  {icon:ScanSearch,to:"/analyze",name:"Analyse Wildlife",text:"Identify species and compare field media."},
-  {icon:Trees,to:"/biodiversity",name:"Explore Biodiversity",text:"Review recorded species and patterns."},
-  {icon:ChartNoAxesCombined,to:"/ghost",name:"Investigate Ghost Populations",text:"Compare survey effort and occupancy."},
+  {icon:ScanSearch,to:"/analyze",name:"Analyse",text:"Identify species and compare field media."},
+  {icon:ChartNoAxesCombined,to:"/ghost",name:"Ghost",text:"Compare survey effort and occupancy."},
+  {icon:Trees,to:"/research",name:"Research",text:"Review recommendations and evidence."},
 ];
 export function Welcome(){
   const {value}=useData(()=>Promise.all([get<Status>("representation-status").catch(()=>null),
-      apiClient.fetchGhostOverview().catch(()=>null),apiClient.fetchResearchStatus().catch(()=>null)]));
+      apiClient.fetchGhostStatus().catch(()=>null),apiClient.fetchResearchStatus().catch(()=>null)]));
   const [st,ghost,res]=value??[];
-  const models=Object.values(st?.models??{});
   return <section className="space-y-4">
     <div className="rounded-2xl border border-[#3d6652] bg-[#122f24] p-5 sm:p-7">
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -37,17 +36,19 @@ export function Welcome(){
           <h2 className="mt-2 text-2xl font-semibold leading-tight text-[#faf7eb]">Multimodal Biodiversity Discovery &amp; Ecological Intelligence</h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-200">WildSense AI analyses wildlife images, recordings and ecological surveys to identify biodiversity patterns, investigate unfamiliar observations and distinguish ecological decline from monitoring bias.</p>
         </div>
-        <Link className="action primary" to="/analyze#demo">Explore Demo <ArrowUpRight size={16}/></Link>
+        {st?.ready && <Link className="action primary" to="/analyze#demo">Explore Demo <ArrowUpRight size={16}/></Link>}
       </div>
       <div className="mt-5 grid gap-3 md:grid-cols-3">{routes.map(r=><Link key={r.to} className="rounded-xl bg-[#f3f3e9] p-4 text-[#133b31] transition-colors hover:bg-emerald-100" to={r.to}>
         <r.icon size={20}/><h3 className="mt-3 font-semibold">{r.name}</h3><p className="mt-1 text-xs leading-relaxed text-[#37534d]">{r.text}</p></Link>)}</div>
     </div>
     <div className="grid gap-3 text-sm sm:grid-cols-2 xl:grid-cols-4">
-      <Link to="/settings" className="panel-inset"><strong>Offline assets</strong><p>{st?models.filter(Boolean).length+" / "+models.length+" pretrained models · "+(st.ready?"Index ready":"Index incomplete"):"Checking local assets"}</p></Link>
-      <Link to="/acoustic" className="panel-inset"><strong>Wildlife pilot</strong><p>{st?.counts.audio??"—"} recordings · {st?.counts.image??"—"} images</p><p>{st?.candidates??"—"} candidate unfamiliar observations</p></Link>
-      <Link to="/ghost" className="panel-inset"><strong>Synthetic surveys</strong><p>{ghost?.total_sites??"—"} sites · {ghost?.total_species??"—"} species</p></Link>
+      <Link to="/settings" className="panel-inset"><strong>Local model files</strong>
+        {st ? Object.entries(st.models).map(([name,ok])=><p key={name}>{name} {ok?"available":"missing"}</p>) : " Status unavailable"}</Link>
+      <Link to="/acoustic" className="panel-inset"><strong>Wildlife pilot</strong><p>{st?.ready?"Ready":"Unavailable"}</p></Link>
+      <Link to="/ghost" className="panel-inset"><strong>Ghost synthetic surveys</strong><p>{ghost?.corrected_occupancy_status==="pending_phase_4b"?"Unprepared":ghost?.corrected_occupancy_status??"Unavailable"}</p></Link>
       <Link to="/research" className="panel-inset"><strong>Adaption AI</strong><p>{res?.research_dataset.verified?res.research_dataset.indexed_rows+" synthetic examples indexed":"No verified index available"}</p></Link>
     </div>
+    <p><a className="underline" href="/saved-results">Saved aggregate results (no live inference)</a> &middot; <a className="underline" href="/restore">Restore models and datasets</a></p>
     <h2 className="font-semibold">Local observation history</h2>
   </section>;
 }

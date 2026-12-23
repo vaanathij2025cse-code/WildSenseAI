@@ -1,3 +1,4 @@
+import {usePilot} from "../components/usePilot";
 import { DemoPicker, FieldReport, compareFile, type Review } from "../components/FieldWorkspace";
 import React, { useEffect, useRef, useState } from "react";
 import { AlertTriangle, CheckCircle2, Play, RotateCcw, StopCircle, Zap } from "lucide-react";
@@ -44,13 +45,14 @@ const MODE_DESCRIPTIONS: Record<
 };
 
 export function AnalyzePage() {
+  const pilotReady=usePilot();
   const { pushToast } = useToast();
   const [mode, setMode] = useState<AnalysisMode>(appConfig.defaultAnalysisMode);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [videoFile, setVideoFile] = useState<File | null>(null);
   const [audioFile, setAudioFile] = useState<File | null>(null);
 
-  const [sensorId, setSensorId] = useState("node-01");
+  const [sensorId, setSensorId] = useState("");
   const [sensorZone, setSensorZone] = useState(appConfig.defaultSensorZone);
   const [captureTimestamp, setCaptureTimestamp] = useState("");
   const [latitude, setLatitude] = useState("");
@@ -118,11 +120,22 @@ export function AnalyzePage() {
       ].filter(j=>j.image||j.video||j.audio) : [{image:imageFile,video:videoFile,audio:audioFile,title:sharedSessionConfirmed?"Confirmed session":"Observation"}];
       for (const job of jobs) {
       const matches:Review["matches"]=[];
-      if(job.image){setStageText("Comparing wildlife image with local references...");matches.push(await compareFile("image",job.image,controller.signal))}
-      if(job.audio){setStageText("Computing log-Mel, YAMNet and masked Mel features...");matches.push(await compareFile("audio",job.audio,controller.signal))}
+      if (pilotReady) {
+        for (const kind of ["image", "audio"] as const) {
+          const file = job[kind];
+          if (!file) continue;
+          setStageText(`Comparing ${kind} with local references...`);
+          try {
+            matches.push(await compareFile(kind, file, controller.signal));
+          } catch (error) {
+            if (controller.signal.aborted) throw error;
+            matches.push(null);
+          }
+        }
+      }
       const res = await orchestrateMultimodalAnalysis(
         {
-          mode,
+          mode, pilotReady,
           image: job.image,
           video: job.video,
           audio: job.audio,
@@ -171,10 +184,10 @@ export function AnalyzePage() {
 
   return (
     <div className="space-y-6">
-      <DemoPicker disabled={running} choose={(kind,file)=>{
+      {pilotReady ? <DemoPicker disabled={running} choose={(kind,file)=>{
         reset();setSaveResults(false);setMode(kind==="image"?"fast":"deep_analysis");
         if(kind==="image")setImageFile(file);else setAudioFile(file);
-      }}/>
+      }}/> : <p className="panel-inset">Local uploads work with the corresponding installed model. Restore datasets/pilot and run scripts/prepare_discovery_intelligence.py for demos and reference matches. <a className="underline" href="/saved-results">Saved aggregate results</a></p>}
       {separate && <p role="status" className="panel-inset text-amber-200">These files will be analysed independently. Confirm a shared session only if they document the same event.</p>}
       {/* Analysis Mode Selector */}
       <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
@@ -260,7 +273,7 @@ export function AnalyzePage() {
       <Card>
         <SectionHeader
           title="Observation details and analysis settings"
-          subtitle="Explicit capture metadata prevents false simultaneous-recording assumptions during fusion"
+          subtitle="Optional capture metadata. Leave unknown fields blank."
         />
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <label className="text-xs">

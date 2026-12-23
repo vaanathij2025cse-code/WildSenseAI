@@ -1,8 +1,8 @@
 # WildSense AI — Final Submission Summary
 
-**Event:** Ooty Hacks 2026  
-**Team:** RudhraX (`OTY228`)  
-**Repository:** https://github.com/vaanathij2025cse-code/WildSenseAI  
+**Event:** Ooty Hacks 2026<br>
+**Team:** RudhraX (`OTY228`)<br>
+**Repository:** https://github.com/vaanathij2025cse-code/WildSenseAI<br>
 **Docs:** [README](../README.md) · [Evaluator Guide](EVALUATOR_GUIDE.md) · [Installation](INSTALLATION.md) · [Asset Restoration](ASSET_RESTORATION.md)
 
 ## Executive Summary

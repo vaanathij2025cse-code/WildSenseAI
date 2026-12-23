@@ -778,6 +778,7 @@ export async function orchestrateMultimodalAnalysis(
     image?: File | null;
     video?: File | null;
     audio?: File | null;
+    pilotReady?: boolean;
     context: ObservationContext;
     confidenceThreshold: number;
     saveResults: boolean;
@@ -906,6 +907,10 @@ export async function orchestrateMultimodalAnalysis(
     }
   }
 
+  if (!yoloImage && !yoloVideo && !wildlife && !audio && !birdnet) {
+    throw new Error(nonFatalWarnings.join(" ") || "No analysis pipeline ran. Check local models and file type.");
+  }
+
   // Multimodal Evidence Fusion (fuses collected visual/acoustic events + signal summary cleanly)
   if (collectedEvents.length > 0 || audio?.summary_features) {
     params.onStage?.("Fusing multimodal evidence & resolving taxonomy...");
@@ -925,7 +930,7 @@ export async function orchestrateMultimodalAnalysis(
 
   // Optional Phase 6A ML Checks in Deep Analysis when real YAMNet embedding & baselines exist
   const meanEmb = audio?.recording_summary?.mean_embedding;
-  if (params.mode === "deep_analysis" && meanEmb && meanEmb.length === 1024) {
+  if (params.pilotReady && params.mode === "deep_analysis" && meanEmb && meanEmb.length === 1024) {
     params.onStage?.("Querying acoustic similarity & anomaly baseline...");
     try {
       const embRecord = {

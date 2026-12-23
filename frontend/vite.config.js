@@ -11,6 +11,8 @@ export default defineConfig(({ mode }) => {
     server: {
       port: 5173,
       proxy: {
+        "/saved-results": backendUrl,
+        "/restore": backendUrl,
         "/api": {
           target: backendUrl,
           changeOrigin: true,
