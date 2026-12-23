@@ -6,7 +6,7 @@ $ErrorActionPreference = "Stop"
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 Set-Location $RepoRoot
 
-Write-Host "=== WildSense AI Environment Pre-Flight Check ===" -ForegroundColor Cyan
+Write-Host "=== EchoSpoor Environment Pre-Flight Check ===" -ForegroundColor Cyan
 Write-Host "Repository: $RepoRoot"
 
 $failures = @()

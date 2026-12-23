@@ -1,4 +1,4 @@
-# WildSense AI local demonstration
+# EchoSpoor local demonstration
 
 Run in PowerShell on the restored Windows workstation.
 

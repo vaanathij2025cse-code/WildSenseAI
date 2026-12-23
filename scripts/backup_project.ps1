@@ -12,7 +12,7 @@ if (-not $Destination) {
     $Destination = Join-Path $RepoRoot "backups\wildsense_backup_$ts"
 }
 
-Write-Host "=== WildSense AI Backup ===" -ForegroundColor Cyan
+Write-Host "=== EchoSpoor Backup ===" -ForegroundColor Cyan
 Write-Host "Source     : $RepoRoot"
 Write-Host "Destination: $Destination"
 

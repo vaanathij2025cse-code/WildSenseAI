@@ -51,7 +51,7 @@ def _save_state(dataset_dir: Path, payload: dict[str, Any]) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="WildSense AI Phase 4 Adaption AI Pipeline (estimate-first, approval-gated)."
+        description="EchoSpoor Phase 4 Adaption AI Pipeline (estimate-first, approval-gated)."
     )
     parser.add_argument(
         "--mode",

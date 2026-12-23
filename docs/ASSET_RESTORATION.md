@@ -1,4 +1,4 @@
-# Restore a local WildSense installation
+# Restore a local EchoSpoor installation
 
 ## Release sequence
 

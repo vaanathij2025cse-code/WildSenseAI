@@ -22,7 +22,7 @@ def _check_file(rel: str) -> tuple[bool, str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Verify WildSense AI offline readiness.")
+    parser = argparse.ArgumentParser(description="Verify EchoSpoor offline readiness.")
     parser.add_argument(
         "--verify-inference",
         action="store_true",
@@ -125,7 +125,7 @@ def main() -> int:
         b_res = BirdNetService(settings).analyze_audio_bytes(probe_audio.read_bytes(), filename=probe_audio.name, confidence_threshold=0.25)
         checks.append(("Offline Inference: BirdNET V2.4", len(b_res.predictions) >= 1, f"top={b_res.predictions[0].scientific_name if b_res.predictions else 'none'} ({b_res.inference_latency_ms} ms)"))
 
-    print("\n=== WildSense AI Offline Readiness Report ===")
+    print("\n=== EchoSpoor Offline Readiness Report ===")
     failed = 0
     for label, passed, detail in checks:
         tag = "PASS" if passed else "FAIL"

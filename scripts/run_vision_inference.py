@@ -1,4 +1,4 @@
-"""Standalone CLI script to run WildSense AI YOLO11n inference offline."""
+"""Standalone CLI script to run EchoSpoor YOLO11n inference offline."""
 
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ from backend.services.vision_service import VisionService
 def build_parser() -> argparse.ArgumentParser:
     """Create CLI argument parser for standalone image/video inference."""
     parser = argparse.ArgumentParser(
-        description="Run WildSense AI YOLO11n object detection on an image or video."
+        description="Run EchoSpoor YOLO11n object detection on an image or video."
     )
     parser.add_argument(
         "--input",

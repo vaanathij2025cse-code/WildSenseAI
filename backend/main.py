@@ -1,5 +1,5 @@
 
-"""FastAPI application factory and entrypoint for WildSense AI."""
+"""FastAPI application factory and entrypoint for EchoSpoor."""
 
 from __future__ import annotations
 
@@ -49,7 +49,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
-    """Create and configure the WildSense AI FastAPI application."""
+    """Create and configure the EchoSpoor FastAPI application."""
     resolved_settings = settings or get_settings()
 
     app = FastAPI(
@@ -156,7 +156,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if index_file.is_file():
             return FileResponse(index_file)
         return {
-            "project": "WildSense AI",
+            "project": "EchoSpoor",
             "status": "running",
             "message": "Wildlife Intelligence API is ready",
         }

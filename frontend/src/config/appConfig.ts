@@ -25,6 +25,7 @@ export interface NavItemConfig {
 
 export interface AppConfig {
   appName: string;
+  fullTitle: string;
   tagline: string;
   versionLabel: string;
   defaultAnalysisMode: AnalysisMode;
@@ -58,8 +59,9 @@ export interface AppConfig {
 }
 
 export const appConfig: AppConfig = {
-  appName: "WildSense AI",
-  tagline: "Multimodal Biodiversity Discovery & Ecological Intelligence",
+  appName: "EchoSpoor",
+  fullTitle: "EchoSpoor – Multimodal Biodiversity Discovery, Open-Set Species Recognition & Ecological Intelligence",
+  tagline: "Every Echo. Every Trace. A Discovery.",
   versionLabel: "Offline Field Stack v1.0",
   defaultAnalysisMode: "wildlife_discovery",
   defaultMonitoringProfile: "biodiversity_monitoring",

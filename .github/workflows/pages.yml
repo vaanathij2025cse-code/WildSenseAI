@@ -25,7 +25,7 @@ jobs:
           mkdir "$RUNNER_TEMP/site"
           install -m 0644 public-demo/index.html "$RUNNER_TEMP/site/index.html"
           cd "$RUNNER_TEMP/site"
-          echo "829499614b05a86edabb548117a6480e28d54944ecbd69f6cb6391da8b105ebb  index.html" | sha256sum --check
+          echo "4ac41e5b60fabc96439a209e6f951be770e1bcddfce93461d973424845db990a  index.html" | sha256sum --check
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: ${{ runner.temp }}/site

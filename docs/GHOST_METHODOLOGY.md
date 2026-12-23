@@ -1,7 +1,7 @@
 # Ghost Population Methodology (Phases 4B–4D)
 
 ## 1. Problem Formulation
-WildSense AI estimates the probability of species presence across all `(site_id, species_id, wave)` combinations under uneven survey effort, sensor firmware shifts, and environmental interference:
+EchoSpoor estimates the probability of species presence across all `(site_id, species_id, wave)` combinations under uneven survey effort, sensor firmware shifts, and environmental interference:
 
 $$P(\text{occupied} = 1 \mid \text{observations}, \text{survey effort}, \text{interference}, \text{habitat}, \text{sensor metadata})$$
 

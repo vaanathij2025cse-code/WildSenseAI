@@ -15,7 +15,7 @@ The local feature works without a key. The importer, demo, research APIs and cha
 For an existing checkout, start at the repository root. A new checkout requires the local Phase 5 commit to have been shared by the team. The following setup uses Python 3.11, Node 22 or newer and registry access or a prepared package cache.
 
 ```powershell
-git clone --branch feature/beyond-the-canopy https://github.com/vaanathij2025cse-code/WildSenseAI.git
+git clone https://github.com/vaanathij2025cse-code/WildSenseAI.git
 Set-Location .\WildSenseAI
 py -3.11 -m venv .venv
 $py = '.\.venv\Scripts\python.exe'

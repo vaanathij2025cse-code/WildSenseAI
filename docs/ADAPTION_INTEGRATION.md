@@ -1,8 +1,8 @@
-# Adaption AI Integration — WildSense AI (Phase 4)
+# Adaption AI Integration — EchoSpoor (Phase 4)
 
 ## 1. Purpose and Scope
 
-WildSense AI uses **Adaption Labs** (`https://docs.adaptionlabs.ai/`) strictly for **scientific reasoning dataset optimization and grounding support** powering the **Scientific Investigation Copilot** (`/research` and `/api/v1/research/*`).
+EchoSpoor uses **Adaption Labs** (`https://docs.adaptionlabs.ai/`) strictly for **scientific reasoning dataset optimization and grounding support** powering the **Scientific Investigation Copilot** (`/research` and `/api/v1/research/*`).
 
 - Adaption does **not** replace YOLO11n, MegaDetector v5a, SpeciesNet v4.0.3a, YAMNet, or BirdNET V2.4.
 - Adaption does **not** override the deterministic **BioNovel Open-Set Engine** (`known_species`, `potentially_unfamiliar_biology`, `environmental_noise`, `ambiguous`).

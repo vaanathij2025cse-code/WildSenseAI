@@ -1,4 +1,5 @@
 import {useState,useEffect} from "react";
+import {appConfig} from "../config/appConfig";
 import {Link} from "react-router-dom";
 import {ScanSearch,Trees,ChartNoAxesCombined,ArrowUpRight} from "lucide-react";
 import {apiClient,API_BASE_URL} from "../services/apiClient";
@@ -32,9 +33,9 @@ export function Welcome(){
     <div className="rounded-2xl border border-[#3d6652] bg-[#122f24] p-5 sm:p-7">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-widest text-emerald-200">WILDSENSE AI</p>
-          <h2 className="mt-2 text-2xl font-semibold leading-tight text-[#faf7eb]">Multimodal Biodiversity Discovery &amp; Ecological Intelligence</h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-200">WildSense AI analyses wildlife images, recordings and ecological surveys to identify biodiversity patterns, investigate unfamiliar observations and distinguish ecological decline from monitoring bias.</p>
+          <p className="text-xs font-semibold tracking-widest text-emerald-200">{appConfig.tagline}</p>
+          <h2 className="mt-2 text-2xl font-semibold leading-tight text-[#faf7eb]">{appConfig.fullTitle}</h2>
+          <p className="mt-3 text-sm leading-relaxed text-slate-200">EchoSpoor analyses wildlife images, recordings and ecological surveys to identify biodiversity patterns, investigate unfamiliar observations and distinguish ecological decline from monitoring bias.</p>
         </div>
         {st?.ready && <Link className="action primary" to="/analyze#demo">Explore Demo <ArrowUpRight size={16}/></Link>}
       </div>
